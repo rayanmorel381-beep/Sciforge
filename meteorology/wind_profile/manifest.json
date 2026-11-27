@@ -43,8 +43,8 @@
         "name": "SciForge and source maintainers"
       }
     ],
-    "conditions": "Review source attribution before publication",
-    "license": "MIT for the dataset project; see individual notices for third-party material",
+    "conditions": "Retain the license reference for every use or modification, including partial or internal use; review third-party notices",
+    "license": "SciForge Dataset: MIT with mandatory traceability condition (LICENSE section 5); see individual notices for third-party material",
     "redistribution": "conditional"
   },
   "schema_version": 1,

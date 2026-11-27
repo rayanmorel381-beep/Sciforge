@@ -1,27 +1,27 @@
 <p align="center"><img src="https://raw.githubusercontent.com/rayanmorel381-beep/Sciforge/main/Sciforge.png" alt="SciForge" width="200"></p>
 
-# SciForge Dataset — MIT
+# SciForge Dataset — MIT avec clause de traçabilité / MIT with a traceability condition
 
 ## Champ d’application / Scope
 
-FR — L’intégralité du projet dataset/ est distribuée sous licence MIT.
+FR — L’intégralité du projet dataset/ est distribuée sous la présente licence fondée sur la MIT, avec la condition obligatoire de l’article 5.
 Cette concession couvre les droits de Rayan sur tout son contenu, y compris
 le code Rust du générateur dans src/, les contrôles et tests, les manifestes
 Cargo, les schémas, la documentation, le catalogue, les données et les rapports.
-Dans la traduction française ci-dessous, le terme « Logiciel » désigne l’ensemble des éléments du projet dataset/ énumérés ci-dessus. La licence MIT s’applique exclusivement au projet dataset/. Tout SciForge hors de dataset/ reste soumis aux conditions restrictives qui lui sont applicables. L’application conserve sa licence propriétaire.
+Dans la traduction française ci-dessous, le terme « Logiciel » désigne l’ensemble des éléments du projet dataset/ énumérés ci-dessus. La présente licence s’applique exclusivement au projet dataset/. Tout SciForge hors de dataset/ reste soumis aux conditions restrictives qui lui sont applicables. L’application conserve sa licence propriétaire.
 
-EN — The entire dataset/ project is distributed under the MIT License.
+EN — The entire dataset/ project is distributed under this MIT-based license, including the mandatory condition in section 5.
 This grant covers Rayan’s rights in all its contents, including the Rust
 generator in src/, validation code and tests, Cargo manifests, schemas,
 documentation, catalogue, data and reports. “Software” in the MIT text
-includes all these materials. The MIT License applies exclusively to the dataset/ project. All of SciForge outside dataset/ remains subject to its applicable restrictive terms. The application retains its proprietary license.
+includes all these materials. This license applies exclusively to the dataset/ project. All of SciForge outside dataset/ remains subject to its applicable restrictive terms. The application retains its proprietary license.
 
 ## 1. Exemples / Examples
 
 FR — Vous pouvez adapter le générateur, publier votre propre version des
-contrôles, réutiliser un schéma ou redistribuer une série calculée sous MIT.
+contrôles, réutiliser un schéma ou redistribuer une série calculée sous la présente licence.
 EN — You may adapt the generator, publish your own version of the validation
-code, reuse a schema or redistribute a computed series under MIT.
+code, reuse a schema or redistribute a computed series under this license.
 
 ## 2. Réutilisation et redistribution / Reuse and redistribution
 
@@ -65,7 +65,7 @@ FR — Rayan administre la branche officielle « datasets ». Une proposition
 de correction, un fork ou une publication dérivée ne confère aucun droit
 d’écriture, de fusion ou de publication dans cette branche. Toute modification
 du dépôt officiel requiert son accord explicite. Cette règle d’administration
-n’ajoute aucune condition à la réutilisation des copies sous MIT. L’accord
+n’ajoute aucune condition à la réutilisation des copies conformément à la présente licence. L’accord
 donné pour publier une révision officielle ne vaut pas approbation des
 copies modifiées par des tiers.
 
@@ -73,10 +73,47 @@ EN — Rayan administers the official “datasets” branch. Proposing a correct
 making a fork or publishing a derivative grants no right to write to, merge
 into or publish on that branch. Any change to the official repository requires
 his explicit approval. This administrative rule adds no condition to reuse
-of MIT-licensed copies. Approval of an official revision does not endorse
+of copies under this license. Approval of an official revision does not endorse
 third-party modifications.
 
-## Licence MIT — traduction française informative
+## 5. Condition obligatoire de traçabilité / Mandatory traceability condition
+
+FR — Toute personne qui utilise ou modifie tout ou partie du projet dataset/,
+même un seul élément, doit consigner une référence de provenance dès cette
+utilisation ou modification. Cette obligation s’applique aussi aux usages
+internes, privés, commerciaux et sans redistribution. La référence indique
+« SciForge Dataset », le SHA complet du commit d’origine, le chemin de
+l’élément (ou « projet entier »), et le lien vers le fichier LICENSE à ce
+commit. Pour une collection, indiquez aussi son identifiant et sa version.
+En cas de modification, décrivez brièvement ce qui a changé ; sinon, indiquez
+« aucune modification ». Modèle de lien, où SHA désigne le commit d’origine :
+https://github.com/rayanmorel381-beep/Sciforge/blob/SHA/LICENSE
+
+Conservez cette référence avec la copie, le travail ou le résultat concerné,
+par exemple dans ses métadonnées, sa documentation ou un journal interne qui
+permet de le retrouver sans ambiguïté. Une entrée commune peut couvrir des
+usages répétés si elle identifie clairement les travaux concernés. Lors
+d’une transmission, joignez la référence à l’élément transmis ou à sa
+documentation. Un usage interne peut être documenté exclusivement en interne.
+Aucun envoi de données personnelles ou confidentielles à Rayan n’est requis.
+
+EN — Anyone using or modifying any part of dataset/, even a single item, must
+record a provenance reference at the time of use or modification. This also
+applies to internal, private and commercial use and to use without
+redistribution. Record “SciForge Dataset”, the full original commit SHA,
+the item path (or “entire project”), and the link to LICENSE at that commit.
+For a collection, also record its ID and version. Briefly describe any changes
+or state “unmodified”. Use the license URL above, replacing SHA with the
+original commit identifier.
+
+Keep the reference with the relevant copy, work or result, for example in
+its metadata, documentation or an internal log that unambiguously identifies
+it. A shared entry may cover repeated uses if it clearly identifies the works
+concerned. When transferring an item, include the reference with the item or
+its accompanying documentation. Internal use may be documented entirely
+internally. No personal or confidential information need be sent to Rayan.
+
+## Concession fondée sur la MIT — traduction française informative
 
 Copyright (c) 2026 Rayan
 
@@ -85,7 +122,7 @@ associés (le « Logiciel ») reçoit gratuitement l’autorisation de disposer 
 Logiciel sans restriction, notamment de l’utiliser, le copier, le modifier, le
 fusionner, le publier, le distribuer, le concéder en sous-licence ou en vendre
 des copies, et d’autoriser les personnes auxquelles le Logiciel est fourni à
-faire de même, sous la condition suivante.
+faire de même, sous réserve de la condition suivante et de l’article 5 ci-dessus.
 
 La notice de copyright ci-dessus et la présente notice d’autorisation doivent
 figurer dans toutes les copies ou parties substantielles du Logiciel.
@@ -98,7 +135,7 @@ DE DOMMAGES OU DE TOUTE AUTRE RESPONSABILITÉ, DANS LE CADRE D’UNE ACTION
 CONTRACTUELLE, DÉLICTUELLE OU AUTRE, DÉCOULANT DU LOGICIEL, DE SON UTILISATION
 OU DE TOUTE AUTRE OPÉRATION PORTANT SUR CELUI-CI, OU EN LIEN AVEC EUX.
 
-## MIT License — English text
+## MIT-based grant — English text
 
 Copyright (c) 2026 Rayan
 
@@ -107,7 +144,7 @@ of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+furnished to do so, subject to section 5 above and the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.

@@ -6,11 +6,11 @@
 
 La branche orpheline `datasets` du dépôt GitHub `rayanmorel381-beep/Sciforge` publie les données scientifiques de SciForge. Elle possède son propre historique et son propre cycle de publication. Le moteur et le hub restent sur `main`. Le générateur Rust de cette branche utilise le hub pour calculer les résultats et les comparer aux références documentées.
 
-**Consulter les données.** Le hub identifie le commit de `datasets`, lit le [catalogue](catalogue.json), puis récupère les ressources demandées à cette même révision. Aucun clonage ni téléchargement préalable de la collection complète n’est nécessaire. Les données sont distribuées depuis GitHub, séparément des crates sur crates.io et de l’arbre source de `main`. Une copie locale, une redistribution ou un usage commercial des données couvertes par la MIT sont autorisés.
+**Consulter les données.** Le hub identifie le commit de `datasets`, lit le [catalogue](catalogue.json), puis récupère les ressources demandées à cette même révision. Aucun clonage ni téléchargement préalable de la collection complète n’est nécessaire. Les données sont distribuées depuis GitHub, séparément des crates sur crates.io et de l’arbre source de `main`. Une copie locale, une redistribution ou un usage commercial des données couvertes par cette licence sont autorisés.
 
 **Auditer un résultat.** Conservez le SHA du commit consulté. Retrouvez le fichier et son empreinte dans le catalogue, vérifiez son [schéma](schemas/), puis consultez les [références](references/), le [rapport par profil](review.json) et le [journal des exécutions](benchmark-report.jsonl). Le [code du générateur](src/) et le [rapport de mise à jour](update-report.json) sont consultables à la même révision.
 
-**Droits et dépôt officiel.** Tout le projet `dataset/` relève de la [licence MIT](LICENSE), y compris le générateur Rust, ses tests, les schémas, la documentation et les données. La licence MIT s’applique exclusivement au projet dataset/. Tout SciForge hors de dataset/ reste soumis aux conditions restrictives qui lui sont applicables. L’application conserve sa licence propriétaire. Conservez la notice de copyright et le texte de permission lors de la redistribution. Les éléments tiers conservent leurs propres conditions. Rayan administre le dépôt officiel et son accord explicite est requis pour y apporter une modification. Cette règle concerne l’écriture dans le dépôt officiel. Chacun peut modifier et redistribuer sa propre copie du projet dataset sous MIT.
+**Droits et dépôt officiel.** Tout le projet `dataset/` relève de la [licence MIT avec clause de traçabilité](LICENSE), y compris le générateur Rust, ses tests, les schémas, la documentation et les données. Cette licence s’applique exclusivement au projet dataset/. Tout SciForge hors de dataset/ reste soumis aux conditions restrictives qui lui sont applicables. L’application conserve sa licence propriétaire. Conservez la notice de copyright et le texte de permission lors de la redistribution. Les éléments tiers conservent leurs propres conditions. Rayan administre le dépôt officiel et son accord explicite est requis pour y apporter une modification. Cette règle concerne l’écriture dans le dépôt officiel. Chacun peut modifier et redistribuer sa propre copie du projet dataset en conservant la référence obligatoire.
 
 ### Contenu d’une publication
 
@@ -33,7 +33,7 @@ Le catalogue couvre sept domaines : astronomie, biologie, chimie, géologie, m
 
 ### Référence de provenance
 
-Pour documenter une utilisation ou une modification, même partielle, indiquez la collection, sa version, le SHA complet de la branche `datasets`, le chemin de la ressource et la licence à cette révision. Pour une version modifiée, décrivez les lignes, champs ou opérations concernés. Cette référence peut figurer dans le manifeste d’un dérivé, les métadonnées d’un export ou une notice accompagnant les résultats.
+Toute utilisation ou modification, même partielle ou interne, impose de conserver une référence à la licence (article 5). Pour une collection, indiquez son identifiant et sa version. Dans tous les cas, indiquez le SHA complet de la branche `datasets`, le chemin de la ressource et la licence à cette révision. Pour une version modifiée, décrivez les lignes, champs ou opérations concernés. Cette référence peut figurer dans le manifeste d’un dérivé, les métadonnées d’un export ou une notice accompagnant les résultats.
 
 `SciForge Dataset | collection : <id>@<version> | révision : <SHA> | ressource : <chemin> | modifications : <description ou aucune> | licence : https://github.com/rayanmorel381-beep/Sciforge/blob/<SHA>/LICENSE`
 
@@ -45,11 +45,11 @@ Le workflow de `main` assemble temporairement les sources du moteur et du géné
 
 The orphan `datasets` branch of the `rayanmorel381-beep/Sciforge` GitHub repository publishes SciForge scientific data. It has its own history and release cycle. The engine and hub live on `main`. The Rust generator on this branch uses the hub to compute results and compare them with documented references.
 
-**Accessing data.** The hub resolves `datasets` to a commit, reads the [catalogue](catalogue.json), and retrieves requested resources at that same revision. Users can access individual resources without first cloning or downloading the entire collection. GitHub serves the data separately from the crates on crates.io and the source tree on `main`. Local copies, redistribution and commercial use of MIT-covered data are permitted.
+**Accessing data.** The hub resolves `datasets` to a commit, reads the [catalogue](catalogue.json), and retrieves requested resources at that same revision. Users can access individual resources without first cloning or downloading the entire collection. GitHub serves the data separately from the crates on crates.io and the source tree on `main`. Local copies, redistribution and commercial use of data covered by this license are permitted.
 
 **Auditing a result.** Record the commit SHA. Locate the file and its digest in the catalogue, check its [schema](schemas/), then consult the [references](references/), [per-profile review](review.json) and [run reports](benchmark-report.jsonl). The [generator source](src/) and [update report](update-report.json) are available at the same revision.
 
-**Rights and official repository.** The entire `dataset/` project is [MIT-licensed](LICENSE), including the Rust generator, tests, schemas, documentation and data. The MIT License applies exclusively to the dataset/ project. All of SciForge outside dataset/ remains subject to its applicable restrictive terms. The application retains its proprietary license. Retain the copyright and permission notices when redistributing it. Third-party material retains its own terms. Rayan administers the official repository and requires explicit approval for changes to it. This governs write access to the official repository. Anyone may modify and redistribute their own copy of the dataset project under MIT.
+**Rights and official repository.** The entire `dataset/` project is [licensed under MIT with a mandatory traceability condition](LICENSE), including the Rust generator, tests, schemas, documentation and data. This license applies exclusively to the dataset/ project. All of SciForge outside dataset/ remains subject to its applicable restrictive terms. The application retains its proprietary license. Retain the copyright and permission notices when redistributing it. Third-party material retains its own terms. Rayan administers the official repository and requires explicit approval for changes to it. This governs write access to the official repository. Anyone may modify and redistribute their own copy of the dataset project with the required provenance reference.
 
 ### What a publication contains
 
@@ -72,7 +72,7 @@ The catalogue covers astronomy, biology, chemistry, geology, mathematics, meteor
 
 ### Provenance reference
 
-To document use or modification of any portion, record the collection ID and version, the full commit SHA from the `datasets` branch, the resource path and the license at that revision. For modified material, identify the affected rows, fields or operations. The reference can accompany a derivative manifest, export metadata or a notice distributed with the results.
+Every use or modification, including partial or internal use, requires a retained license reference (section 5). For a collection, include its ID and version. In all cases, record the full commit SHA from the `datasets` branch, the resource path and the license at that revision. For modified material, identify the affected rows, fields or operations. The reference can accompany a derivative manifest, export metadata or a notice distributed with the results.
 
 `SciForge Dataset | collection: <id>@<version> | revision: <SHA> | resource: <path> | changes: <description or none> | license: https://github.com/rayanmorel381-beep/Sciforge/blob/<SHA>/LICENSE`
 
