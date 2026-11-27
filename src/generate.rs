@@ -216,7 +216,7 @@ impl Batch<'_> {
             resources.push(json!({"id":name,"path":name,"encoding":{"media_type":media},"integrity":{"sha256":hash(&b),"size":b.len()},"structures":[{"document":{"media_type":media,"language":"und"}}],"profiles":[id]}));
         }
         resources.sort_by_key(|v| v["path"].as_str().unwrap_or("").to_string());
-        let mut manifest = json!({"schema_version":1,"id":id.replace('/',"-"),"version":"1","title":id,"description":method,"nature":if mode=="simulated"{"scientific_product"}else if mode=="measured"{"observations"}else{"reference_table"},"production":mode,"sources":crate::sources::manifest_sources(&id)?,"rights":{"license":"See SciForge and individual source notices","redistribution":"conditional","conditions":"Review source attribution before publication","attribution":[{"name":"SciForge and source maintainers"}]},"resources":resources});
+        let mut manifest = json!({"schema_version":1,"id":id.replace('/',"-"),"version":"1","title":id,"description":method,"nature":if mode=="simulated"{"scientific_product"}else if mode=="measured"{"observations"}else{"reference_table"},"production":mode,"sources":crate::sources::manifest_sources(&id)?,"rights":{"license":"MIT for the dataset project; see individual notices for third-party material","redistribution":"conditional","conditions":"Review source attribution before publication","attribution":[{"name":"SciForge and source maintainers"}]},"resources":resources});
         if mode == "derived" {
             manifest["derivation"] =
                 json!({"inputs":[],"steps":[{"method":method,"version":"1","parameters":{}}]});

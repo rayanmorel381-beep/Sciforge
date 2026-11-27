@@ -2,6 +2,7 @@
 name = "sciforge-dataset"
 version = "0.0.5"
 edition = "2024"
+license = "MIT"
 publish = false
 
 [dependencies]

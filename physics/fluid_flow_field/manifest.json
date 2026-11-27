@@ -100,7 +100,7 @@
       }
     ],
     "conditions": "Review source attribution before publication",
-    "license": "See SciForge and individual source notices",
+    "license": "MIT for the dataset project; see individual notices for third-party material",
     "redistribution": "conditional"
   },
   "schema_version": 1,

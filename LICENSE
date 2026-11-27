@@ -4,38 +4,29 @@
 
 ## Champ d’application / Scope
 
-FR — Rayan accorde la licence MIT ci-dessous sur les éléments originaux du
-dataset dont il détient les droits, notamment les données, schémas et rapports
-qu’il publie dans la branche datasets. Dans ce texte, « Software » désigne
-aussi ces éléments. La licence du code source de SciForge est distincte et
-ne s’applique pas aux éléments du dataset ainsi concédés sous MIT. Le code
-du générateur, du hub et du moteur est exclu de la présente concession.
-Les éléments de tiers restent soumis aux conditions de leurs titulaires.
+FR — L’intégralité du projet dataset/ est distribuée sous licence MIT.
+Cette concession couvre les droits de Rayan sur tout son contenu, y compris
+le code Rust du générateur dans src/, les contrôles et tests, les manifestes
+Cargo, les schémas, la documentation, le catalogue, les données et les rapports.
+Le terme « Software » du texte MIT englobe tous ces éléments. Le reste de
+SciForge, notamment sciforge-hub et sciforge-lib, relève de la licence
+distincte de SciForge. Appeler ces dépendances depuis le générateur ne change
+la licence d’aucun des deux projets.
 
-EN — Rayan grants the MIT License below for the original dataset material
-in which he holds the rights, including the data, schemas and reports he
-publishes on the datasets branch. “Software” in the license text includes
-this material. The separate SciForge source-code license does not apply
-to dataset material licensed here under MIT. The generator, hub and engine
-source code are outside this grant. Third-party material remains subject
-to its rights holders’ terms.
+EN — The entire dataset/ project is distributed under the MIT License.
+This grant covers Rayan’s rights in all its contents, including the Rust
+generator in src/, validation code and tests, Cargo manifests, schemas,
+documentation, catalogue, data and reports. “Software” in the MIT text
+includes all these materials. The rest of SciForge, including sciforge-hub
+and sciforge-lib, is governed by the separate SciForge license. Calling
+those dependencies from the generator does not change either project’s license.
 
-## 1. Éléments couverts / Covered material
+## 1. Exemples / Examples
 
-FR — La concession porte sur les droits détenus par Rayan dans la sélection
-et l’organisation du catalogue, les schémas originaux, les séries calculées
-originales et la rédaction originale des rapports d’audit. Elle s’applique à
-ces éléments lorsqu’ils sont repris isolément, dans une collection dérivée ou
-dans un produit tiers. Le format du fichier (CSV, JSON ou JSONL) ne détermine
-pas ses droits. Un même rapport peut combiner un calcul SciForge et une valeur
-de référence provenant d’un tiers.
-
-EN — The grant covers Rayan’s rights in the selection and arrangement of the
-catalogue, original schemas, original computed series and original text of
-audit reports. It applies to those materials individually, in a derived
-collection or in a third-party product. File format (CSV, JSON or JSONL) does
-not determine rights. A single report may contain both a SciForge calculation
-and a third party’s reference value.
+FR — Vous pouvez adapter le générateur, publier votre propre version des
+contrôles, réutiliser un schéma ou redistribuer une série calculée sous MIT.
+EN — You may adapt the generator, publish your own version of the validation
+code, reuse a schema or redistribute a computed series under MIT.
 
 ## 2. Réutilisation et redistribution / Reuse and redistribution
 
@@ -81,19 +72,14 @@ d’écriture, de fusion ou de publication dans cette branche. Toute modificatio
 du dépôt officiel requiert son accord explicite. Cette règle d’administration
 n’ajoute aucune condition à la réutilisation des copies sous MIT. L’accord
 donné pour publier une révision officielle ne vaut pas approbation des
-copies modifiées par des tiers. La présence du générateur Rust dans cette
-branche ne place pas son code sous la présente MIT. Réciproquement, les
-restrictions de la licence SciForge portant sur le code ne s’étendent pas
-aux données concédées ici sous MIT.
+copies modifiées par des tiers.
 
 EN — Rayan administers the official “datasets” branch. Proposing a correction,
 making a fork or publishing a derivative grants no right to write to, merge
 into or publish on that branch. Any change to the official repository requires
 his explicit approval. This administrative rule adds no condition to reuse
 of MIT-licensed copies. Approval of an official revision does not endorse
-third-party modifications. Hosting the Rust generator on this branch does
-not license its code under this MIT grant. Conversely, the restrictions of
-the SciForge source-code license do not extend to data licensed here under MIT.
+third-party modifications.
 
 ## Licence MIT — traduction française informative
 

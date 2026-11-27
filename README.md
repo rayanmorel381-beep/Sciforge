@@ -10,7 +10,7 @@ La branche orpheline `datasets` du dépôt GitHub `rayanmorel381-beep/Sciforge` 
 
 **Auditer un résultat.** Conservez le SHA du commit consulté. Retrouvez le fichier et son empreinte dans le catalogue, vérifiez son [schéma](schemas/), puis consultez les [références](references/), le [rapport par profil](review.json) et le [journal des exécutions](benchmark-report.jsonl). Le [code du générateur](src/) et le [rapport de mise à jour](update-report.json) sont consultables à la même révision.
 
-**Droits et dépôt officiel.** Rayan distribue ses données originales sous la [licence MIT](LICENSE). Conservez la notice de copyright et le texte de permission lors de la redistribution. Les éléments tiers conservent leurs propres conditions. Rayan administre le dépôt officiel et son accord explicite est requis pour y apporter une modification. Cette règle concerne l’écriture dans le dépôt officiel. Chacun peut modifier et redistribuer sa propre copie des données sous MIT.
+**Droits et dépôt officiel.** Tout le projet `dataset/` relève de la [licence MIT](LICENSE), y compris le générateur Rust, ses tests, les schémas, la documentation et les données. Le reste de SciForge, dont le hub et la bibliothèque de calcul, conserve sa licence restrictive. Conservez la notice de copyright et le texte de permission lors de la redistribution. Les éléments tiers conservent leurs propres conditions. Rayan administre le dépôt officiel et son accord explicite est requis pour y apporter une modification. Cette règle concerne l’écriture dans le dépôt officiel. Chacun peut modifier et redistribuer sa propre copie du projet dataset sous MIT.
 
 ### Contenu d’une publication
 
@@ -43,7 +43,7 @@ The orphan `datasets` branch of the `rayanmorel381-beep/Sciforge` GitHub reposit
 
 **Auditing a result.** Record the commit SHA. Locate the file and its digest in the catalogue, check its [schema](schemas/), then consult the [references](references/), [per-profile review](review.json) and [run reports](benchmark-report.jsonl). The [generator source](src/) and [update report](update-report.json) are available at the same revision.
 
-**Rights and official repository.** Rayan releases his original dataset material under the [MIT License](LICENSE). Retain the copyright and permission notices when redistributing it. Third-party material retains its own terms. Rayan administers the official repository and requires explicit approval for changes to it. This governs write access to the official repository. Anyone may modify and redistribute their own copy of MIT-covered data.
+**Rights and official repository.** The entire `dataset/` project is [MIT-licensed](LICENSE), including the Rust generator, tests, schemas, documentation and data. The rest of SciForge, including the hub and scientific library, retains its restrictive license. Retain the copyright and permission notices when redistributing it. Third-party material retains its own terms. Rayan administers the official repository and requires explicit approval for changes to it. This governs write access to the official repository. Anyone may modify and redistribute their own copy of the dataset project under MIT.
 
 ### What a publication contains
 
