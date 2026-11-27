@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chemistry/reaction_stoichiometry",
+  "type": "object",
+  "properties": {
+    "reaction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "species": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signed_coefficient": {
+      "$ref": "../sciforge_scalar.schema.json"
+    }
+  },
+  "required": [
+    "reaction",
+    "species",
+    "phase",
+    "signed_coefficient"
+  ],
+  "additionalProperties": false
+}

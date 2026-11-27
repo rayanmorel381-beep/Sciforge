@@ -1,0 +1,116 @@
+{
+  "description": "Nonsymmetric linear system",
+  "id": "maths-linear_system-numpy-solve",
+  "nature": "reference_table",
+  "production": "compiled",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "e6cc33bc8de188f18002ed346a6fd5ea496f2cd7226856da30dec8d34f911bd2",
+        "size": 131
+      },
+      "path": "data.csv",
+      "profiles": [
+        "maths/linear_system"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "matrix.json",
+      "integrity": {
+        "sha256": "60fbaf3242336d5cb4398746bb88eb3178a61c8c31b31ef75455e55174e20b0b",
+        "size": 95
+      },
+      "path": "matrix.json",
+      "profiles": [
+        "maths/linear_system"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "rhs.json",
+      "integrity": {
+        "sha256": "a0bb796d4256c04f6087ba34c29ec52d58ca663623283278e4dd74b0262c1b92",
+        "size": 74
+      },
+      "path": "rhs.json",
+      "profiles": [
+        "maths/linear_system"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "solution.json",
+      "integrity": {
+        "sha256": "d064504f8ae50b7ad2d65c19689a9cc02b39a5536c5421e9e087f68a97923106",
+        "size": 75
+      },
+      "path": "solution.json",
+      "profiles": [
+        "maths/linear_system"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "Nonsymmetric linear system"
+      }
+    ],
+    "conditions": "Review source terms before publication",
+    "license": "See cited source",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "revision": "Worked examples",
+      "title": "Nonsymmetric linear system",
+      "uri": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html"
+    }
+  ],
+  "title": "Nonsymmetric linear system",
+  "version": "1"
+}

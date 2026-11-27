@@ -1,0 +1,2665 @@
+{
+  "astronomy/light_curve": {
+    "run_binding_sha256": {"data.csv": "99db290153f8de2f7930821fe87e907c309f082fcc310d729ca9807d0a4cc512"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/exposure/value"], "prescribed uncertainty or resolution": ["/uncertainty/magnitude"]},
+    "unbound_numeric_limits": {"/exposure/value": 301, "/uncertainty/magnitude": 301},
+    "required_field_replays": {"/measurement/value": 301},
+    "scope": "Uniform stellar disk; straight central chord at 0.01 stellar radii/s",
+    "production": "simulated",
+    "records": 301,
+    "range": {
+      "/measurement/value": [
+        0.989999999997581,
+        1.0,
+        "1"
+      ]
+    },
+    "assets": []
+  },
+  "astronomy/transit_event": {
+    "run_binding_sha256": {"data.csv": "3cdd7f929320cb71ca18bc16f0ee92078cc047616a85bd656d47cbc152eb1990"},
+    "unbound_numeric_origins": {"prescribed uncertainty or resolution": ["/uncertainty/magnitude"]},
+    "unbound_numeric_limits": {"/uncertainty/magnitude": 1},
+    "required_field_replays": {"/depth/value": 1, "/duration/value": 1},
+    "scope": "First-to-fourth contact for the same central chord",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": []
+  },
+  "astronomy/filter_response": {
+    "run_binding_sha256": {
+      "data.csv": "481cdd159eb938060d985430f5b8289e1183cd60ede689e425b79092165d8e37",
+      "sdss2010-r.json": "165d8b4a40caa56636ffa97a21b6c24b6b600ef86c11ff1101bba7761a5bc086"
+    },
+    "unbound_numeric_origins": {
+      "prescribed simulation input": [
+        "/coordinate/value"
+      ],
+      "transcribed public input": [
+        "sdss2010-r.json#/airmass",
+        "sdss2010-r.json#/samples/*/angstrom"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "/coordinate/value": 301,
+      "sdss2010-r.json#/airmass": 1,
+      "sdss2010-r.json#/samples/*/angstrom": 41
+    },
+    "required_field_replays": {
+      "/response": 301
+    },
+    "scope": "Gaussian optical passband centred at 550 nm with sigma=25 nm",
+    "production": "simulated",
+    "records": 301,
+    "range": {
+      "/coordinate/value": [
+        400.0,
+        700.0,
+        "nm"
+      ],
+      "/response": [
+        1.522997974471263e-08,
+        1.0,
+        null
+      ]
+    },
+    "assets": [
+      "sdss2010-r.json"
+    ],
+    "public_comparison": {
+      "status": "published SDSS instrument throughput compared",
+      "scope": "SDSS 2.5 m r band, airmass 1.3: 41 held-out samples; the independent Gaussian control applies only to the synthetic passband."
+    },
+    "required_asset_replays": {
+      "sdss2010-r.json": 41
+    }
+  },
+  "astronomy/body_properties": {
+    "run_binding_sha256": {"data.csv": "d494dff14bd042858bfbdb15a3fbbdc4fafa7dc21c3da5c182469d8bd1093639"},
+    "unbound_numeric_limits": {},
+    "required_field_replays": {"/mass/value": 38, "/radius/value": 38, "/rotation_period/value": 9},
+    "scope": "Named Solar System bodies with mass and radius in SciForge; rotation periods are durations where supplied",
+    "production": "compiled",
+    "records": 38,
+    "range": {},
+    "assets": [],
+    "public_comparison": {
+      "status": "Earth: independent radius, mass and rotation checks; other bodies: SciForge property consistency",
+      "reason": "EPSG constrains the arithmetic mean radius. JPL Earth mass uncertainty is 0.00028e24 kg; local rotation period resolution is 0.1 s.",
+      "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html"
+    }
+  },
+  "astronomy/redshift_distance": {
+    "run_binding_sha256": {"data.csv": "a647c96d52f302333b70470127d8265fc6e7d06c3c94440178117b2fb2185ed8", "public-replay.json": "b92205bf2669c95db4ef95620dedf219470c43eab4efab95ca3c1e68ed89b136"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/redshift"], "prescribed uncertainty or resolution": ["/uncertainty/magnitude"], "transcribed public input": ["public-replay.json#/*/inputs/h0", "public-replay.json#/*/inputs/omega_de", "public-replay.json#/*/inputs/omega_k", "public-replay.json#/*/inputs/omega_m", "public-replay.json#/*/inputs/omega_r", "public-replay.json#/*/inputs/z"]},
+    "unbound_numeric_limits": {"/redshift": 104, "/uncertainty/magnitude": 104, "public-replay.json#/*/inputs/h0": 1, "public-replay.json#/*/inputs/omega_de": 1, "public-replay.json#/*/inputs/omega_k": 1, "public-replay.json#/*/inputs/omega_m": 1, "public-replay.json#/*/inputs/omega_r": 1, "public-replay.json#/*/inputs/z": 1},
+    "required_field_replays": {"/distance/value": 104},
+    "scope": "Milne model and four flat Lambda-CDM distances with zero radiation",
+    "production": "simulated",
+    "records": 104,
+    "range": {
+      "/distance/value": [
+        43.04163146999999,
+        58968.58680376055,
+        "Mpc"
+      ],
+      "/redshift": [
+        0.01,
+        6.0,
+        null
+      ]
+    },
+    "assets": ["public-replay.json"],
+    "required_asset_replays": {"public-replay.json": 1},
+    "public_comparison": {
+      "status": "four published flat Lambda-CDM distances replayed",
+      "worked_case_resource": "public-replay.json",
+      "reason": "Flat-reference rows use the entire Astropy table at H0=67.4, Omega_m=0.315, Omega_de=0.685, without radiation. Milne rows have a separate analytic control."
+    }
+  },
+  "astronomy/rotation_curve": {
+    "run_binding_sha256": {"data.csv": "79eb7edeee0a7939a05b3f7acc8396919265318f55f824d60c71e2f6892554d3"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/distance/value", "/inclination/value", "/radius/value"], "prescribed uncertainty or resolution": ["/uncertainty/magnitude"]},
+    "unbound_numeric_limits": {"/distance/value": 80, "/inclination/value": 80, "/radius/value": 80, "/uncertainty/magnitude": 80},
+    "required_field_replays": {"/velocity/value": 80},
+    "scope": "Circular test particles orbiting a point mass with GM=4.30091e5 kpc (km/s)^2",
+    "production": "simulated",
+    "records": 80,
+    "range": {
+      "/radius/value": [
+        0.5,
+        40.0,
+        "kpc"
+      ],
+      "/velocity/value": [
+        103.69317721046068,
+        927.4599721820883,
+        "km/s"
+      ]
+    },
+    "assets": []
+  },
+  "astronomy/orbital_elements": {
+    "run_binding_sha256": {"data.csv": "1fa7cdbb25a041b28731a494131910a96dfc6c9c8b89decde142aa3808e7125a"},
+    "unbound_numeric_origins": {"fixed elements for the circular orbit family; published ephemeris elements are replayed": ["/anomaly/value", "/ascending_node/value", "/eccentricity", "/inclination/value", "/periapsis_argument/value"]},
+    "unbound_numeric_limits": {"/anomaly/value": 32, "/ascending_node/value": 32, "/eccentricity": 32, "/inclination/value": 32, "/periapsis_argument/value": 32},
+    "required_field_replays": {
+      "/eccentricity": 24,
+      "/inclination/value": 24,
+      "/ascending_node/value": 24,
+      "/periapsis_argument/value": 24,
+      "/anomaly/value": 24,
+      "/semimajor_axis/value": 56
+    },
+    "scope": "Circular orbit family and Table 1 elements for eight bodies at three epochs",
+    "production": "simulated",
+    "records": 56,
+    "range": {
+      "/semimajor_axis/value": [
+        0.25,
+        30.0699884875,
+        "au"
+      ]
+    },
+    "assets": [],
+    "public_comparison": {
+      "status": "published inputs replayed for named reference cases",
+      "scope": "JPL fitted elements, not observations",
+      "source": "https://ssd.jpl.nasa.gov/planets/approx_pos.html"
+    }
+  },
+  "astronomy/astrometric_catalogue": {
+    "run_binding_sha256": {
+      "data.csv": "0dc06c569de4313b67b45c06f0f0b87ebdc6f3a5e4588c2fc145c93a04a142d1",
+      "public-replay.json": "a74aa190966fab34376097debcc78bf72b71bac6783818fc9b1de8aa9c8685ae"
+    },
+    "unbound_numeric_origins": {
+      "prescribed simulation input": [
+        "/dec/value",
+        "/proper_motion_dec/value",
+        "/proper_motion_ra/value"
+      ],
+      "prescribed uncertainty or resolution": [
+        "/uncertainty/magnitude"
+      ],
+      "transcribed public input": [
+        "public-replay.json#/*/inputs/parallax_arcsec"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "/dec/value": 36,
+      "/proper_motion_dec/value": 36,
+      "/proper_motion_ra/value": 36,
+      "/uncertainty/magnitude": 36,
+      "public-replay.json#/*/inputs/parallax_arcsec": 22
+    },
+    "required_field_replays": {
+      "/parallax/value": 36,
+      "/ra/value": 36
+    },
+    "scope": "Model sources equally spaced along celestial equator, distances 10\u2013360 pc",
+    "production": "simulated",
+    "records": 36,
+    "range": {
+      "/parallax/value": [
+        2.7777777777777777,
+        100.0,
+        "mas"
+      ],
+      "/ra/value": [
+        0.0,
+        350.0,
+        "deg"
+      ]
+    },
+    "assets": [
+      "public-replay.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "worked_case_resource": "public-replay.json",
+      "reason": "Twenty Hipparcos stellar parallaxes compared with all printed distances in Stellar Positions, Distances, and Motions. The table derives the distances from the parallaxes; this checks the conversion, not observation accuracy.",
+      "primary_simulation_limit": "No physical measurement corresponds to the virtual equatorial source grid."
+    },
+    "required_asset_replays": {
+      "public-replay.json": 22
+    }
+  },
+  "astronomy/observatory": {
+    "run_binding_sha256": {"data.csv": "4b28b7aae543291a225427ba2d00e8ab32a94966e60f99f010d2e2dbd9609bc5"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/altitude/value"]},
+    "unbound_numeric_limits": {"/altitude/value": 12},
+    "required_field_replays": {"/position/components": 12},
+    "scope": "Ideal ground observers on the equator of a spherical Earth",
+    "production": "simulated",
+    "records": 12,
+    "range": {},
+    "assets": [],
+    "public_comparison": {
+      "status": "partial: WGS 84 mean radius only",
+      "reason": "Virtual sites lie on a sphere, with no physical station codes or ellipsoidal datum.",
+      "source": "EPSG:7030 v12.004, archived local ellipsoid parameters"
+    }
+  },
+  "astronomy/sky_image": {
+    "run_binding_sha256": {
+      "data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "pixels.json": "dd93ef9cef9619abaa80ebbe7b067dba15ca9dbb6096e4910bd2ec2a6d0ee09f",
+      "space-math-coadd.json": "4e55a9661d565711afd98b751c400d88333bf8cd440d8f13f197fe7201127056"
+    },
+    "unbound_numeric_origins": {
+      "prescribed simulation input": [
+        "/exposure/value"
+      ],
+      "dimension or experiment design count": [
+        "/height",
+        "/width",
+        "pixels.json#/shape/*"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "/exposure/value": 1,
+      "/height": 1,
+      "/width": 1,
+      "pixels.json#/shape/*": 2
+    },
+    "required_asset_replays": {
+      "pixels.json": 1089,
+      "space-math-coadd.json": 5
+    },
+    "scope": "Gaussian point spread function sigma=2 pixels sampled at pixel centres",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "pixels.json",
+      "space-math-coadd.json"
+    ],
+    "public_comparison": {
+      "status": "published nine-frame stack replayed",
+      "scope": "NASA numerical teaching series and OpenCV model. No observational detector calibration is claimed."
+    }
+  },
+  "astronomy/spectrum": {
+    "run_binding_sha256": {"data.csv": "36fe3a12e4aad81b99c4f33d99ca63cccc1e35b305eb7929b8d0d6c9c53442e0"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/coordinate/value"], "prescribed uncertainty or resolution": ["/resolution/value"]},
+    "unbound_numeric_limits": {"/coordinate/value": 581, "/resolution/value": 581},
+    "required_field_replays": {"/flux/value": 581},
+    "scope": "Planck spectral radiance, uniform blackbody at 5772 K",
+    "production": "simulated",
+    "records": 581,
+    "range": {
+      "/coordinate/value": [
+        100.0,
+        3000.0,
+        "nm"
+      ],
+      "/flux/value": [
+        559101558.6749309,
+        82430806291218.45,
+        "W/m2/m"
+      ]
+    },
+    "assets": []
+  },
+  "astronomy/stellar_evolution_track": {
+    "run_binding_sha256": {"data.csv": "a39a9f82779651b0f325db2b662db97140748b7415f2b50906df390425017a98"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/age/value", "/initial_mass/value", "/temperature/value"]},
+    "unbound_numeric_limits": {"/age/value": 101, "/initial_mass/value": 101, "/temperature/value": 101},
+    "required_field_replays": {"/luminosity/value": 101},
+    "scope": "Idealized constant-temperature contracting photosphere; radius decreases from 2 to 1 solar radii over one Myr",
+    "production": "simulated",
+    "records": 101,
+    "range": {
+      "/age/value": [
+        0.0,
+        1000000.0,
+        "yr"
+      ],
+      "/luminosity/value": [
+        8.828879159174767e+25,
+        3.531551663669907e+26,
+        "W"
+      ]
+    },
+    "assets": []
+  },
+  "astronomy/time_corrections": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"tabulated time offset or defining constant": ["/correction/value"]},
+    "unbound_numeric_limits": {"/correction/value": 29},
+    "field_origin_scope": "Tabulated historical offsets and a defining TT offset. Epochs are converted from the NTP timestamps in leap-seconds.list.",
+    "scope": "Historical UTC to TAI step offsets and defining TT minus TAI offset",
+    "production": "compiled",
+    "records": 29,
+    "range": {
+      "/correction/value": [
+        10.0,
+        37.0,
+        "s"
+      ]
+    },
+    "assets": []
+  },
+  "astronomy/ephemeris": {
+    "run_binding_sha256": {"data.csv": "f7d785c4c05a1de2be25376796dbb34c3cfd6303a7be25373430d34f48854468"},
+    "unbound_numeric_limits": {},
+    "required_field_replays": {"/position/components": 1992, "/velocity/components": 1992},
+    "scope": "SciForge heliocentric states at 365.25-day intervals around J2000",
+    "production": "simulated",
+    "records": 1992,
+    "range": {},
+    "assets": []
+  },
+  "biology/taxonomic_reference": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_limits": {},
+    "field_origin_scope": "Taxonomic names, identifiers and rank transcribed from NCBI Taxonomy.",
+    "scope": "NCBI Taxonomy 3702: accepted species and selected basionym",
+    "production": "compiled",
+    "records": 1,
+    "range": {},
+    "assets": [],
+    "public_comparison": {
+      "status": "verified selected fields",
+      "reason": "Taxid 3702, accepted binomial, species rank and basionym; synonyms are a selection.",
+      "source": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=3702"
+    }
+  },
+  "biology/abundance_sample": {
+    "run_binding_sha256": {"data.csv": "4e626983c2c833c972dc054368fb2f6da609386e0631b0b3e28b212a732e94b2"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/effort/value", "/surveyed_extent/value"]},
+    "unbound_numeric_limits": {"/effort/value": 24, "/surveyed_extent/value": 24},
+    "required_field_replays": {"/abundance/value": 24},
+    "scope": "Deterministic virtual quadrats; count=(7*plot index) mod 11",
+    "production": "simulated",
+    "records": 24,
+    "range": {
+      "/abundance/value": [
+        0.0,
+        10.0,
+        "individuals"
+      ]
+    },
+    "assets": [],
+    "public_comparison": {
+      "status": "contextual comparison with a different observed system",
+      "reason": "East Lansing natural stands; densities can differ between habitats. Each model plot is one square metre.",
+      "required_reference": "A versioned Arabidopsis thaliana quadrat survey with plot IDs, individual counts including zeros, plot area in m², observation effort and survey date.",
+      "source": "https://doi.org/10.1111/eva.12610",
+      "benchmarks": [
+        {
+          "field": "/abundance/value",
+          "selector": "max",
+          "public_value": 769,
+          "unit": "individuals",
+          "label": "Maximum model count on 1 m² versus lower observed density on a 1 m² basis",
+          "per_area": "surveyed_extent",
+          "result_unit": "individuals/m2"
+        }
+      ]
+    }
+  },
+  "biology/ecological_observation": {
+    "run_binding_sha256": {"data.csv": "c122d65cb9d004d09bccaba349eee788185efbcf427176d9a4649401355163f1", "palmer-islands.json": "336c1d48ffe8b557edb96e2eacf59504855fca636943ab6adbf1711654bf019f"},
+    "unbound_numeric_limits": {
+      "palmer-islands.json#/islands/*/records_by_species/*": 9
+    },
+    "required_field_replays": {
+      "/detection": 24
+    },
+    "scope": "Presence from corresponding virtual quadrat counts",
+    "production": "simulated",
+    "records": 24,
+    "range": {},
+    "assets": [
+      "palmer-islands.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "palmer-islands.json",
+      "reason": "Recorded species richness on three Palmer Archipelago islands based on all 344 observations, compared against the published species lists.",
+      "primary_simulation_limit": "Virtual garden quadrats form a separate simulation."
+    },
+    "required_asset_replays": {
+      "palmer-islands.json": 3
+    },
+    "unbound_numeric_origins": {
+      "transcribed public input": [
+        "palmer-islands.json#/islands/*/records_by_species/*"
+      ]
+    }
+  },
+  "biology/biodiversity_traits": {
+    "run_binding_sha256": {"data.csv": "dad3d37b0862792f9bee35b9f0d96e4e6287fbea009a286a46a8a8f4e8723f2e"},
+    "unbound_numeric_limits": {},
+    "required_field_replays": {"/value/value": 24},
+    "scope": "Prescribed rosette diameter trajectory; illustrative model, no observed plant",
+    "production": "simulated",
+    "records": 24,
+    "range": {
+      "/value/value": [
+        0.011,
+        0.034,
+        "m"
+      ]
+    },
+    "assets": [],
+    "public_comparison": {
+      "status": "contextual comparison with a different observed system",
+      "reason": "Table 1, Col-0 at four weeks, n=5, SD 5.6 mm. Model day 24 has no known age after sowing.",
+      "required_reference": "A longitudinal Arabidopsis phenotyping table with plant/accession ID, age and age origin, rosette diameter and units, growth conditions and measurement protocol.",
+      "source": "https://doi.org/10.1093/aob/mct209",
+      "benchmarks": [
+        {
+          "field": "/value/value",
+          "selector": "max",
+          "public_value": 0.0574,
+          "unit": "m",
+          "label": "Largest simulated diameter versus observed mean at four weeks"
+        }
+      ]
+    }
+  },
+  "biology/phenology_event": {
+    "run_binding_sha256": {
+      "data.csv": "6a562cc599c4d66b4f362c67f17d8c39d8c8173b6096db7ae092a34e5ad4f0b4",
+      "public-replay.json": "5ecc080c9f917e4702ef1dab037c3a95d14a76827da247243626b8e7ac88ba92",
+      "tidal-basin.json": "1192cc0d7628236c94380c18b621e0c1083e3175916ae08eab6c672818605b56"
+    },
+    "unbound_numeric_origins": {
+      "transcribed public input": [
+        "public-replay.json#/*/inputs/base_temp",
+        "public-replay.json#/*/inputs/daily_mean_temp",
+        "tidal-basin.json#/seasons/*/puffy_white_march_day"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "public-replay.json#/*/inputs/base_temp": 1,
+      "public-replay.json#/*/inputs/daily_mean_temp": 1,
+      "tidal-basin.json#/seasons/*/puffy_white_march_day": 4
+    },
+    "required_field_replays": {
+      "/observed_from": 16,
+      "/observed_until": 16
+    },
+    "scope": "Virtual degree-day threshold 100 K d above 5 Celsius at constant daily mean temperature",
+    "production": "simulated",
+    "records": 16,
+    "range": {},
+    "assets": [
+      "public-replay.json",
+      "tidal-basin.json"
+    ],
+    "public_comparison": {
+      "status": "four held-out NPS flowering dates compared",
+      "scope": "2018-2022 stage lag predicts four later Tidal Basin seasons; chamber degree-day model remains a distinct calculation."
+    },
+    "required_asset_replays": {
+      "public-replay.json": 1,
+      "tidal-basin.json": 5
+    }
+  },
+  "biology/ecological_interactions": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_limits": {},
+    "field_origin_scope": "Specified participants and direction of a hypothetical food-web edge.",
+    "scope": "Hypothetical plant-herbivore food-web edge",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [],
+    "public_comparison": {
+      "status": "verified species-level association",
+      "reason": "Experimental larval feeding supports the direction of herbivory. Place and season remain simulated.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12178948/"
+    }
+  },
+  "biology/population_time_series": {
+    "run_binding_sha256": {"data.csv": "769dc4ae69606a9a0bbc5323543b108c19f75e6dfe087432bc90d24a6cf995be"},
+    "unbound_numeric_origins": {"prescribed uncertainty or resolution": ["/uncertainty/magnitude"]},
+    "unbound_numeric_limits": {"/uncertainty/magnitude": 101},
+    "required_field_replays": {"/abundance/value": 101},
+    "scope": "Continuous exponential population model with r=0.02 per day",
+    "production": "simulated",
+    "records": 101,
+    "range": {
+      "/abundance/value": [
+        100.0,
+        738.905609893065,
+        "individual equivalents"
+      ]
+    },
+    "assets": []
+  },
+  "biology/movement_track": {
+    "run_binding_sha256": {
+      "data.csv": "8798d3b2d44f636ecda3bd59acbe7062cc3190f86f0dc2be0181aafe58b9abad",
+      "brock-steps.json": "1083a79bb80b02c4cdb79425d79ccf78e8e3dc87d5a4f0179b5083a665ed1586"
+    },
+    "unbound_numeric_origins": {
+      "prescribed uncertainty or resolution": [
+        "/accuracy/value",
+        "/publishable_resolution/value"
+      ],
+      "transcribed public input": [
+        "brock-steps.json#/steps/*/start_xy_m/*",
+        "brock-steps.json#/steps/*/end_xy_m/*"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "/accuracy/value": 121,
+      "/publishable_resolution/value": 121,
+      "brock-steps.json#/steps/*/start_xy_m/*": 10,
+      "brock-steps.json#/steps/*/end_xy_m/*": 10
+    },
+    "required_field_replays": {
+      "/position/components": 121
+    },
+    "scope": "Constant-speed circular movement, radius 10 m and period 60 s",
+    "production": "simulated",
+    "records": 121,
+    "range": {},
+    "assets": [
+      "brock-steps.json"
+    ],
+    "public_comparison": {
+      "status": "distances between consecutive published fixes replayed",
+      "scope": "Five consecutive measured Brock steps checked against the printed adehabitatLT distances; the circular model is independently checked analytically."
+    },
+    "required_asset_replays": {
+      "brock-steps.json": 5
+    }
+  },
+  "biology/anthropometric_segments": {
+    "run_binding_sha256": {
+      "data.csv": "f3b8011d79ef2d9fc60b4a48dc6135e1727e44ea4421da07094fd13f110c97bf",
+      "dempster-radii.json": "0b69f58f60ccb3f1a79b3d6894915cd4c70b7d66a3ec9d1802d42df800f1711d"
+    },
+    "unbound_numeric_origins": {
+      "prescribed geometry or fixed vector components; calculated components are replayed separately": [
+        "/centre_of_mass/components/*",
+        "/inertia_origin/components/*",
+        "/inertia_tensor/values/*"
+      ],
+      "dimension or experiment design count": [
+        "/inertia_tensor/shape/*"
+      ],
+      "prescribed simulation input": [
+        "/length/value"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "/centre_of_mass/components/*": 40,
+      "/inertia_origin/components/*": 40,
+      "/inertia_tensor/shape/*": 40,
+      "/inertia_tensor/values/*": 140,
+      "/length/value": 20
+    },
+    "required_field_replays": {
+      "/centre_of_mass/components/0": 20,
+      "/inertia_origin/components/0": 20,
+      "/inertia_tensor/values/4": 20,
+      "/inertia_tensor/values/8": 20,
+      "/mass/value": 20
+    },
+    "scope": "Idealized uniform slender segment rotating about its centre; inertia in kg m2",
+    "production": "simulated",
+    "records": 20,
+    "range": {
+      "/length/value": [
+        0.21000000000000002,
+        0.4,
+        "m"
+      ],
+      "/mass/value": [
+        1.05,
+        2.0,
+        "kg"
+      ]
+    },
+    "assets": [
+      "dempster-radii.json"
+    ],
+    "public_comparison": {
+      "status": "compared 26 published endpoint radii of gyration",
+      "scope": "All available endpoint pairs in table 3.2. Remaining segments lack table radii. The original slender rod remains analytical."
+    },
+    "required_asset_replays": {
+      "dempster-radii.json": 26
+    }
+  },
+  "biology/physiological_series": {
+    "run_binding_sha256": {"data.csv": "8a670b9cf57980ca9b2e686a9540950379d55edc86e7b33b1ab0676ff48364f7"},
+    "unbound_numeric_limits": {},
+    "required_field_replays": {"/value/value": 501},
+    "scope": "Ideal periodic pressure waveform, baseline 95 mmHg and amplitude 20 mmHg",
+    "production": "simulated",
+    "records": 501,
+    "range": {
+      "/value/value": [
+        75.0,
+        115.0,
+        "mmHg"
+      ]
+    },
+    "assets": [],
+    "public_comparison": {
+      "status": "contextual comparison with a different observed system",
+      "reason": "Cohort means from arterial waveforms. These are peak and trough comparisons, not a matched subject or waveform.",
+      "required_reference": "A public calibrated arterial-pressure waveform with record/channel ID, mmHg scaling, sampling rate, time origin, measurement site and calibration metadata.",
+      "source": "https://www.mdpi.com/2673-2688/7/3/98",
+      "benchmarks": [
+        {
+          "field": "/value/value",
+          "selector": "max",
+          "public_value": 108.79,
+          "unit": "mmHg",
+          "label": "Simulated peak versus mean systolic pressure"
+        },
+        {
+          "field": "/value/value",
+          "selector": "min",
+          "public_value": 57.26,
+          "unit": "mmHg",
+          "label": "Simulated trough versus mean diastolic pressure"
+        }
+      ]
+    }
+  },
+  "biology/biostatistical_cohort_summary": {
+    "run_binding_sha256": {"data.csv": "435a5de774ce2bf28deda32e8f35da9015019452c6eb2acbc461b5b756a4a1b1", "plant-growth-results.json": "6da6cc3eefef04daf2a71b90f1bd71b897b3bc9329f1eec86389064b74064583"},
+    "unbound_numeric_origins": {"dimension or experiment design count": ["/denominator", "/sample_size"]},
+    "unbound_numeric_limits": {"/denominator": 1, "/sample_size": 1},
+    "required_field_replays": {
+      "/dispersion/magnitude": 1,
+      "/estimate/value": 1
+    },
+    "scope": "Mean and population SD across 24 simulated quadrat counts",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "plant-growth-results.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "plant-growth-results.json",
+      "primary_simulation_limit": "The denominator is the 24 synthetic quadrats; the Palmer cohort has a different population."
+    },
+    "required_asset_replays": {
+      "plant-growth-results.json": 6
+    }
+  },
+  "biology/biomechanics_force_plate": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"local fixture input": ["/centre_of_pressure/components/*", "/force/components/*", "/moment/components/*", "/moment_origin/components/*"]},
+    "unbound_numeric_limits": {"/centre_of_pressure/components/*": 9, "/force/components/*": 9, "/moment/components/*": 9, "/moment_origin/components/*": 9},
+    "field_origin_scope": "Forces, moments and positions read from the local synthetic force_plate.json trial.",
+    "scope": "SciForge synthetic horizontal impulse, synchronized laboratory frame",
+    "production": "simulated",
+    "records": 3,
+    "range": {},
+    "assets": []
+  },
+  "biology/biomechanics_kinematics": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"local fixture input": ["/orientation/*", "/position/components/*", "/sampling_rate/value"]},
+    "unbound_numeric_limits": {"/orientation/*": 12, "/position/components/*": 9, "/sampling_rate/value": 3},
+    "field_origin_scope": "Poses, times and sampling rate read from the local synthetic kinematics.json trial.",
+    "scope": "SciForge synthetic horizontal impulse, synchronized laboratory frame",
+    "production": "simulated",
+    "records": 3,
+    "range": {},
+    "assets": []
+  },
+  "biology/enzyme_kinetics": {
+    "run_binding_sha256": {"data.csv": "3e58e701ceb97908ce4a7dce6a15389b06342dc0fecf075b315841fb75ff847f"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/ph", "/substrate_concentration/value", "/temperature/value"], "index or discrete sampling coordinate": ["/replicate"]},
+    "unbound_numeric_limits": {"/ph": 101, "/replicate": 101, "/substrate_concentration/value": 101, "/temperature/value": 101},
+    "required_field_replays": {"/initial_rate/value": 101},
+    "scope": "Isothermal Michaelis-Menten initial rates",
+    "production": "simulated",
+    "records": 101,
+    "range": {
+      "/initial_rate/value": [
+        0.0,
+        0.9090909090909091,
+        "mmol/L/s"
+      ],
+      "/substrate_concentration/value": [
+        0.0,
+        10.0,
+        "mmol/L"
+      ]
+    },
+    "assets": []
+  },
+  "chemistry/heat_capacity_curve": {
+    "run_binding_sha256": {"data.csv": "27743acda39e5c43325fdd5027c20d25e02fd0da342e65110b8f5a08087a713e"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/temperature/value"]},
+    "unbound_numeric_limits": {"/temperature/value": 22},
+    "required_field_replays": {"/heat_capacity/value": 22},
+    "scope": "Classical dilute monatomic gas, molar heat capacity at constant pressure",
+    "production": "simulated",
+    "records": 22,
+    "range": {
+      "/temperature/value": [
+        275.0,
+        375.0,
+        "K"
+      ]
+    },
+    "assets": []
+  },
+  "chemistry/thermochemical_property": {
+    "run_binding_sha256": {"data.csv": "ee5991c0784b41b7dc8958d72ac4376e1df5c3ebff432c43893faa111b69c07c"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/temperature/value"]},
+    "unbound_numeric_limits": {"/temperature/value": 22},
+    "required_field_replays": {"/value/value": 22},
+    "scope": "Sensible molar enthalpy relative to 298.15 K for monatomic ideal helium",
+    "production": "simulated",
+    "records": 22,
+    "range": {
+      "/temperature/value": [
+        275.0,
+        375.0,
+        "K"
+      ],
+      "/value/value": [
+        -481.1995240256183,
+        1597.4161305126918,
+        "J/mol"
+      ]
+    },
+    "assets": []
+  },
+  "chemistry/equilibrium_constant": {
+    "run_binding_sha256": {"data.csv": "00a74f2837727d02820cfc2f16a2710941a464372dc9a8255f07486dfd88b514"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/temperature/value"]},
+    "unbound_numeric_limits": {"/temperature/value": 21},
+    "required_field_replays": {"/value": 21},
+    "scope": "Isomerization with constant standard Gibbs energy -5 kJ/mol",
+    "production": "simulated",
+    "records": 21,
+    "range": {
+      "/temperature/value": [
+        275.0,
+        375.0,
+        "K"
+      ],
+      "/value": [
+        4.971051566722931,
+        8.90639975287918,
+        null
+      ]
+    },
+    "assets": []
+  },
+  "chemistry/solution_composition": {
+    "run_binding_sha256": {"data.csv": "9b7a5ed4a10cdddf97a12935798974d71bee6fcc627db7fb13f36bb3e4a1e54e"},
+    "unbound_numeric_limits": {},
+    "required_field_replays": {
+      "/concentration/value": 101
+    },
+    "scope": "Ideal dilute sodium chloride solutions per litre of final solution; includes OpenStax sucrose preparation only",
+    "production": "simulated",
+    "records": 101,
+    "range": {
+      "/concentration/value": [
+        0.001,
+        0.3746478873239437,
+        "mol/L"
+      ]
+    },
+    "assets": [],
+    "public_comparison": {
+      "status": "published inputs replayed for named reference cases",
+      "scope": "OpenStax sucrose preparation only"
+    }
+  },
+  "chemistry/electrode_potential": {
+    "run_binding_sha256": {"data.csv": "6d563029a9de24a3b5574b61799a17f59938c736892c3943b117768134ab572b"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/temperature/value"]},
+    "unbound_numeric_limits": {"/temperature/value": 15},
+    "required_field_replays": {"/potential/value": 15},
+    "scope": "Ideal hydrogen electrode at unit hydrogen fugacity and 298.15 K",
+    "production": "simulated",
+    "records": 15,
+    "range": {
+      "/potential/value": [
+        -0.8282308955869525,
+        0.0,
+        "V"
+      ]
+    },
+    "assets": []
+  },
+  "chemistry/phase_equilibrium": {
+    "run_binding_sha256": {"data.csv": "6c83cec65e4ec8e88d9208f506ffe4e4aa7b4e5915a777b914c2176a29cfcec1"},
+    "unbound_numeric_origins": {"liquid composition input; vapour fraction is replayed": ["/component_fractions/A"], "prescribed simulation input": ["/temperature/value"]},
+    "unbound_numeric_limits": {"/component_fractions/A": 21, "/temperature/value": 42},
+    "required_field_replays": {"/component_fractions/A": 21, "/component_fractions/B": 42, "/pressure/value": 42},
+    "scope": "Ideal binary liquid, model pure-component vapor pressures 10 and 20 kPa at 300 K",
+    "production": "simulated",
+    "records": 42,
+    "range": {
+      "/pressure/value": [
+        10000.0,
+        20000.0,
+        "Pa"
+      ]
+    },
+    "assets": []
+  },
+  "chemistry/spectrum": {
+    "run_binding_sha256": {"data.csv": "7857a2f8c761dcd730ba7ab32670aebadf9700e4f40d8c4d23b3d680c1967a3f", "bk7-transmission.json": "7f46eb88060c39483abfa383f3d13f32c673d69e2f01932083dd7721f747ad51"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/coordinate/value"], "prescribed uncertainty or resolution": ["/resolution/value"], "transcribed public input": ["bk7-transmission.json#/*/wavelength_nm", "bk7-transmission.json#/*/internal_transmittance_10_mm"]},
+    "unbound_numeric_limits": {
+      "/coordinate/value": 101,
+      "/resolution/value": 101,
+      "bk7-transmission.json#/*/wavelength_nm": 25,
+      "bk7-transmission.json#/*/internal_transmittance_10_mm": 25
+    },
+    "required_field_replays": {
+      "/signal/value": 101
+    },
+    "scope": "Gaussian absorption band centred at 500 nm; sigma 10 nm",
+    "production": "simulated",
+    "records": 101,
+    "range": {
+      "/coordinate/value": [
+        450.0,
+        550.0,
+        "nm"
+      ],
+      "/signal/value": [
+        3.726653172078671e-06,
+        1.0,
+        "1"
+      ]
+    },
+    "assets": [
+      "bk7-transmission.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "bk7-transmission.json",
+      "reason": "All 25 wavelengths with published internal transmittance at both thicknesses; the 10 mm column is input, the 25 mm column is held out. At 300 nm the model misses the catalogue value beyond rounding tolerance.",
+      "primary_simulation_limit": "The primary synthetic spectrum is a separate Gaussian band."
+    },
+    "required_asset_replays": {
+      "bk7-transmission.json": 75
+    }
+  },
+  "chemistry/crystal_structure": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "public-replay.json": "e338d99b5f325ddd0ceb568e859a4d03f3a97bfb185424f1ace1e175d620957e"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/cell_angles/components/*", "/cell_lengths/components/*", "/occupancy", "/site_position/components/*"], "transcribed public input": ["public-replay.json#/*/inputs/a", "public-replay.json#/*/inputs/h", "public-replay.json#/*/inputs/k", "public-replay.json#/*/inputs/l"]},
+    "unbound_numeric_limits": {"/cell_angles/components/*": 6, "/cell_lengths/components/*": 6, "/occupancy": 2, "/site_position/components/*": 6, "public-replay.json#/*/inputs/a": 7, "public-replay.json#/*/inputs/h": 7, "public-replay.json#/*/inputs/k": 7, "public-replay.json#/*/inputs/l": 7},
+    "field_origin_scope": "Model unit cell, atom positions and occupancy specified as inputs.",
+    "scope": "Ideal CsCl prototype with specified 0.4 nm cubic lattice",
+    "production": "simulated",
+    "records": 2,
+    "range": {},
+    "assets": ["public-replay.json"],
+    "required_asset_replays": {"public-replay.json": 7},
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "worked_case_resource": "public-replay.json",
+      "source": "https://www.handbookofmineralogy.org/pdfs/halite.pdf",
+      "reason": "Six powder spacings within 0.001 angstrom; the (111) peak differs by 0.001514 angstrom. Measurement conditions are unspecified.",
+      "primary_simulation_limit": "The CsCl prototype fixes its lattice length; no temperature-specific diffraction refinement is archived."
+    }
+  },
+  "chemistry/acid_base_dissociation": {
+    "run_binding_sha256": {"data.csv": "225dd320ae71dcdf694ee7dd8a067576c6bb31cd35aff4ae9cb28a908816bbfd"},
+    "unbound_numeric_origins": {"index or discrete sampling coordinate": ["/dissociation_step"], "prescribed simulation input": ["/pka", "/temperature/value"]},
+    "unbound_numeric_limits": {"/dissociation_step": 14, "/pka": 12, "/temperature/value": 14},
+    "field_origin_scope": "Prescribed pKa sweep, single dissociation step and fixed temperature.",
+    "scope": "Model monoprotic acid family with specified Ka=10^-pKa at 298.15 K; includes Acetic and formic acid at 25 Celsius only",
+    "production": "simulated",
+    "records": 14,
+    "range": {
+      "/pka": [
+        1.0,
+        12.0,
+        null
+      ]
+    },
+    "assets": [],
+    "public_comparison": {
+      "status": "published inputs replayed for named reference cases",
+      "scope": "Acetic and formic acid at 25 Celsius only"
+    },
+    "required_field_replays": {
+      "/pka": 2
+    }
+  },
+  "chemistry/kinetic_rate_law": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "openstax-peroxide.json": "377dbd8657d2a06e79403ca308f1250d223863f9b5338f210432736c9599e862"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/rate_constant/value", "/reaction_orders/A", "/reaction_orders/H2O2"], "transcribed public input": ["openstax-peroxide.json#/*/hours"]},
+    "unbound_numeric_limits": {"/rate_constant/value": 2, "/reaction_orders/A": 1, "/reaction_orders/H2O2": 1, "openstax-peroxide.json#/*/hours": 5},
+    "field_origin_scope": "Specified first-order reaction and rate constant.",
+    "scope": "First-order irreversible isomerization",
+    "production": "simulated",
+    "records": 2,
+    "range": {},
+    "assets": [
+      "openstax-peroxide.json"
+    ],
+    "public_comparison": {
+      "status": "published inputs replayed for named reference cases",
+      "scope": "Five published peroxide concentrations at six-hour intervals"
+    },
+    "required_asset_replays": {
+      "openstax-peroxide.json": 5
+    }
+  },
+  "chemistry/concentration_time_series": {
+    "run_binding_sha256": {"data.csv": "6fd2107150d1a9dbfd583a398145e91f2657ca1205643c9eaf609c779f94fd48"},
+    "unbound_numeric_origins": {"prescribed uncertainty or resolution": ["/quantification_limit/value"], "index or discrete sampling coordinate": ["/replicate"], "prescribed simulation input": ["/temperature/value", "/time/value"]},
+    "unbound_numeric_limits": {"/quantification_limit/value": 601, "/replicate": 601, "/temperature/value": 601, "/time/value": 601},
+    "required_field_replays": {"/concentration/value": 601},
+    "scope": "First-order batch reactor with initial concentration 1 mol/L",
+    "production": "simulated",
+    "records": 601,
+    "range": {
+      "/concentration/value": [
+        0.0024787521766663585,
+        1.0,
+        "mol/L"
+      ],
+      "/time/value": [
+        0.0,
+        600.0,
+        "s"
+      ]
+    },
+    "assets": []
+  },
+  "chemistry/analytical_calibration": {
+    "run_binding_sha256": {"data.csv": "feaf960a8310c1c1156724a44284c4e4fd0bd1e7567b2e93b2950e62b89b1a0f"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/blank/value", "/concentration/value"], "index or discrete sampling coordinate": ["/replicate"]},
+    "unbound_numeric_limits": {"/blank/value": 101, "/concentration/value": 101, "/replicate": 101},
+    "required_field_replays": {"/signal/value": 101},
+    "scope": "Ideal Beer-Lambert calibration, 1 cm path, molar absorptivity 1000 L/mol/cm",
+    "production": "simulated",
+    "records": 101,
+    "range": {
+      "/concentration/value": [
+        0.0,
+        0.001,
+        "mol/L"
+      ],
+      "/signal/value": [
+        0.0,
+        1.0,
+        "1"
+      ]
+    },
+    "assets": []
+  },
+  "chemistry/species": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"specified chemical species or stoichiometry": ["/charge"]},
+    "unbound_numeric_limits": {"/charge": 3},
+    "field_origin_scope": "Formulas and reference charges of the three specified ions or molecules.",
+    "scope": "Water dissociation species",
+    "production": "compiled",
+    "records": 3,
+    "range": {
+      "/charge": [
+        -1,
+        1,
+        null
+      ]
+    },
+    "assets": [],
+    "public_comparison": {
+      "status": "verified all three identities",
+      "reason": "CID 962, 123332 and 961: formula and formal charge checked for each row.",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/961"
+    }
+  },
+  "chemistry/reaction_stoichiometry": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"specified chemical species or stoichiometry": ["/signed_coefficient"]},
+    "unbound_numeric_limits": {"/signed_coefficient": 3},
+    "field_origin_scope": "Specified signed coefficients in the water autoionization equation.",
+    "scope": "Conservation of atoms and charge in water autoionization",
+    "production": "compiled",
+    "records": 3,
+    "range": {
+      "/signed_coefficient": [
+        -2.0,
+        1.0,
+        null
+      ]
+    },
+    "assets": [],
+    "public_comparison": {
+      "status": "checked: normalised coefficients, atoms and charge",
+      "reason": "PubChem compound identities and charges constrain the balanced reaction for one water ion pair. Phase is aqueous; no equilibrium constant is tested.",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/123332"
+    }
+  },
+  "geology/discharge_series": {
+    "run_binding_sha256": {"data.csv": "a62d20e4619a7e805733107a707aff7a25b3a89733087189f0a74331d726e520"},
+    "unbound_numeric_limits": {},
+    "required_field_replays": {"/discharge_m3_s": 49},
+    "scope": "Steady uniform rectangular channel 4 m wide; hourly depth hydrograph, slope 0.001 and Manning n=0.03",
+    "production": "simulated",
+    "records": 49,
+    "range": {
+      "/discharge_m3_s": [
+        3.2182662837375338,
+        8.432740427115679,
+        null
+      ]
+    },
+    "assets": []
+  },
+  "geology/drainage_network": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/drainage_area/value", "/length/value", "/slope"]},
+    "unbound_numeric_limits": {"/drainage_area/value": 3, "/length/value": 3, "/slope": 3},
+    "field_origin_scope": "Specified network connectivity, reach lengths, slopes and basin areas.",
+    "scope": "Two headwaters meeting at a single outlet",
+    "production": "simulated",
+    "records": 3,
+    "range": {
+      "/drainage_area/value": [
+        1.0,
+        3.0,
+        "km2"
+      ]
+    },
+    "assets": [],
+    "public_comparison": {
+      "status": "contextual comparison with a different observed system",
+      "reason": "Goodwater Creek nested weirs drain 12, 31 and 73 km². Different topology and scale; only the outlet area is compared.",
+      "required_reference": "A versioned reach and catchment inventory for a named basin with reach IDs, upstream/downstream links, length, slope, contributing area and outlet coordinates.",
+      "source": "https://doi.org/10.2134/jeq2014.01.0008",
+      "benchmarks": [
+        {
+          "field": "/drainage_area/value",
+          "selector": "max",
+          "public_value": 73,
+          "unit": "km2",
+          "label": "Largest contributing area versus Goodwater Creek outlet weir"
+        }
+      ]
+    }
+  },
+  "geology/elevation_grid": {
+    "run_binding_sha256": {
+      "data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "grid.json": "4527f5b86bda55521050698891268aa73949d11d8cb96106f5f2ac5082052322",
+      "maunga-whau.json": "5311846a88f7ed424a51a726711cb047928ffd2b68971d6bd7774fc6681c69a3"
+    },
+    "unbound_numeric_origins": {
+      "prescribed uncertainty or resolution": [
+        "/resolution/value",
+        "maunga-whau.json#/spacing_m"
+      ],
+      "dimension or experiment design count": [
+        "grid.json#/shape/*",
+        "mask.json#/shape/*",
+        "maunga-whau.json#/shape/*",
+        "maunga-whau-mask.json#/shape/*"
+      ],
+      "prescribed simulation input": [
+        "grid.json#/spacing_m"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "/resolution/value": 2,
+      "grid.json#/shape/*": 2,
+      "grid.json#/spacing_m": 1,
+      "mask.json#/shape/*": 2,
+      "maunga-whau.json#/shape/*": 2,
+      "maunga-whau-mask.json#/shape/*": 2,
+      "maunga-whau.json#/spacing_m": 1
+    },
+    "required_asset_replays": {
+      "grid.json": 256,
+      "maunga-whau.json": 8
+    },
+    "scope": "Planar surface and Maunga Whau terrain interpolation",
+    "production": "simulated",
+    "records": 2,
+    "range": {},
+    "assets": [
+      "grid.json",
+      "mask.json",
+      "maunga-whau.json",
+      "maunga-whau-mask.json"
+    ],
+    "public_comparison": {
+      "status": "held-out published terrain heights compared",
+      "scope": "Eight interior heights from Maunga Whau; heights of the planar virtual surface remain analytical."
+    }
+  },
+  "geology/glacier_mass_balance": {
+    "run_binding_sha256": {"data.csv": "a0cab40ae046dd59dc88dacdc30df3712e4648cb3e7d40ff162c0bfb4557faf5", "hellstugubreen-2023-results.json": "57e73c8d9f48dd8855bf3356bee6b23a196da998bc6833b72d6bd0ced3443a5f"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/area/value"], "prescribed uncertainty or resolution": ["/uncertainty/magnitude"]},
+    "unbound_numeric_limits": {"/area/value": 21, "/uncertainty/magnitude": 21},
+    "required_field_replays": {
+      "/balance/value": 21
+    },
+    "scope": "Prescribed annual accumulation 1 m water equivalent; ablation sensitivity sweep",
+    "production": "simulated",
+    "records": 21,
+    "range": {
+      "/balance/value": [
+        -1.0,
+        1.0,
+        "m w.e."
+      ]
+    },
+    "assets": [
+      "hellstugubreen-2023-results.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "hellstugubreen-2023-results.json",
+      "primary_simulation_limit": "Accumulation and ablation are prescribed; no glacier identifier or observed year."
+    },
+    "required_asset_replays": {
+      "hellstugubreen-2023-results.json": 16
+    }
+  },
+  "geology/ground_displacement": {
+    "run_binding_sha256": {"data.csv": "7e1158005e36d554f8e1549b9fb485ccb6754f1f7ead5e356e35ca7fdfadfac9"},
+    "unbound_numeric_origins": {"prescribed geometry or fixed vector components; calculated components are replayed separately": ["/displacement/components/*"], "prescribed uncertainty or resolution": ["/uncertainty/magnitude"]},
+    "unbound_numeric_limits": {"/displacement/components/*": 102, "/uncertainty/magnitude": 52},
+    "required_field_replays": {"/displacement/components/0": 52, "/displacement/components/1": 1, "/displacement/components/2": 1},
+    "scope": "Constant velocity and NOAA HTDP Ridgecrest decade displacement",
+    "production": "simulated",
+    "records": 52,
+    "range": {},
+    "assets": [],
+    "public_comparison": {
+      "status": "NOAA HTDP decade displacement compared in all three components",
+      "reason": "RC1, NAD83, 2010 to 2020. Reconstructs the decade displacement; the two-day seismic displacement is an input."
+    }
+  },
+  "geology/instrument_response": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/sensitivity/value"]},
+    "unbound_numeric_limits": {"/sensitivity/value": 1},
+    "field_origin_scope": "Preset sensitivity of an ideal flat-gain instrument.",
+    "scope": "Ideal flat velocity-to-counts gain",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [],
+    "public_comparison": {
+      "status": "contextual comparison with a different observed system",
+      "reason": "20 Hz KS-54000, 2014-12-17 to 2018-07-09, stage 0 at 0.02 Hz. Model is flat.",
+      "required_reference": "A dated FDSN StationXML Response or calibration certificate for an identified channel: input/output units, sensitivity, reference frequency, stages and validity epoch.",
+      "source": "https://ds.iris.edu/mda/IU/ANMO/00/BHZ/",
+      "benchmarks": [
+        {
+          "field": "/sensitivity/value",
+          "selector": "max",
+          "public_value": 3404130000,
+          "unit": "count/(m/s)",
+          "label": "Ideal gain versus observed channel metadata at 0.02 Hz"
+        }
+      ]
+    }
+  },
+  "geology/radiometric_measurement": {
+    "run_binding_sha256": {"data.csv": "287c291e9f0ac2ab85ad2147f259d1fcb8a2b9ff2eebfd45193a920c773234d9"},
+    "unbound_numeric_origins": {"prescribed uncertainty or resolution": ["/uncertainty/magnitude"]},
+    "unbound_numeric_limits": {"/uncertainty/magnitude": 55},
+    "required_field_replays": {"/value": 55},
+    "scope": "Closed-system carbon-14 fraction remaining; 5730 year half-life",
+    "production": "simulated",
+    "records": 55,
+    "range": {
+      "/value": [
+        0.002361626465726062,
+        1.0,
+        null
+      ]
+    },
+    "assets": []
+  },
+  "geology/rock_composition": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/content/value"], "prescribed uncertainty or resolution": ["/detection_limit/value"]},
+    "unbound_numeric_limits": {"/content/value": 1, "/detection_limit/value": 1},
+    "field_origin_scope": "Specified pure-quartz endmember and detection limit.",
+    "scope": "Pure quartz endmember expressed as oxide mass fraction",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [],
+    "public_comparison": {
+      "status": "checked: ideal quartz oxide fraction",
+      "reason": "Pure SiO2 has an anhydrous SiO2 mass fraction of one. This check does not represent an assay of natural rock.",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/Quartz"
+    }
+  },
+  "geology/stratigraphic_column": {
+    "run_binding_sha256": {"data.csv": "adf6e7e0f589a6c74a93f876e7bab73347dab185c17b3a9a48f7354f90cc8113"},
+    "unbound_numeric_origins": {"index or discrete sampling coordinate": ["/layer_index"]},
+    "unbound_numeric_limits": {"/layer_index": 3},
+    "required_field_replays": {"/bottom/value": 3, "/top/value": 3},
+    "scope": "Prescribed horizontal sedimentary layers with depth increasing downward",
+    "production": "simulated",
+    "records": 3,
+    "range": {
+      "/bottom/value": [
+        10.0,
+        30.0,
+        "m"
+      ],
+      "/layer_index": [
+        1,
+        3,
+        null
+      ],
+      "/top/value": [
+        0.0,
+        20.0,
+        "m"
+      ]
+    },
+    "assets": [],
+    "public_comparison": {
+      "status": "depth-matched comparison across different sites",
+      "reason": "Bond Creek table 18. Depth interval of each sample in feet converted to metres. Different borehole; agreement is categorical only.",
+      "required_reference": "An identified borehole log or measured section with location, vertical reference, depth convention, lithologies and top/bottom contacts in metres through 30 m.",
+      "source": "https://pubs.usgs.gov/of/1992/0122/report.pdf",
+      "core_samples": [
+        {
+          "sample": "B3V",
+          "depth_ft": [
+            55.2,
+            55.6
+          ],
+          "lithology": "shale"
+        },
+        {
+          "sample": "B4V",
+          "depth_ft": [
+            70.8,
+            71.5
+          ],
+          "lithology": "shale"
+        },
+        {
+          "sample": "B6V",
+          "depth_ft": [
+            86.5,
+            87.0
+          ],
+          "lithology": "sandstone"
+        },
+        {
+          "sample": "B7H",
+          "depth_ft": [
+            95.4,
+            95.9
+          ],
+          "lithology": "Lennox coal"
+        }
+      ]
+    }
+  },
+  "geology/seismic_event": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/depth/value", "/latitude_deg", "/longitude_deg", "/magnitude"]},
+    "unbound_numeric_limits": {"/depth/value": 1, "/latitude_deg": 1, "/longitude_deg": 1, "/magnitude": 1},
+    "field_origin_scope": "Input hypocentre, model origin and prescribed magnitude.",
+    "scope": "Synthetic shallow seismic point source for the vertical-ray travel time model",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [],
+    "public_comparison": {
+      "status": "contextual comparison with a different observed system",
+      "reason": "Reviewed Peru event 2026-11-22, Mww (moment magnitude). Different event, position and origin.",
+      "required_reference": "A versioned USGS ComCat event record or QuakeML origin with event ID, UTC origin time, lat/lon, depth and magnitude type/value for an identified real event.",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucqu",
+      "benchmarks": [
+        {
+          "field": "/depth/value",
+          "selector": "max",
+          "public_value": 108.1,
+          "unit": "km",
+          "label": "Hypocentral depth"
+        },
+        {
+          "field": "/magnitude",
+          "selector": "max",
+          "public_value": 5,
+          "unit": null,
+          "label": "Moment magnitude"
+        }
+      ]
+    }
+  },
+  "geology/seismic_station": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/dip_deg", "/elevation/value", "/position/components/*"]},
+    "unbound_numeric_limits": {"/dip_deg": 1, "/elevation/value": 1, "/position/components/*": 3},
+    "field_origin_scope": "Input receiver location, elevation and orientation.",
+    "scope": "Surface receiver at epicentre of virtual source",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [],
+    "public_comparison": {
+      "status": "contextual comparison with a different observed system",
+      "reason": "Station-level metadata for IU.ANMO from 2002-11-19; elevation of virtual origin has no mapped Earth datum.",
+      "required_reference": "A matching FDSN StationXML Network/Station/Channel epoch with station and location codes, coordinates, elevation, azimuth and dip of the BHZ channel.",
+      "source": "https://ngf.earthscope.org/mda/IU/ANMO/",
+      "benchmarks": [
+        {
+          "field": "/elevation/value",
+          "selector": "max",
+          "public_value": 1820,
+          "unit": "m",
+          "label": "Model origin elevation versus Albuquerque station elevation"
+        }
+      ]
+    }
+  },
+  "geology/phase_pick": {
+    "run_binding_sha256": {"data.csv": "acbbe2b550ab1f4e33410dc481fceb5e1f82750a69c8e237b41712be7134a9c5", "public-replay.json": "aea8062e81fd3640694aeb0fc5e0ef94037de079b23743bc79c070f306a02dd2"},
+    "unbound_numeric_origins": {"prescribed uncertainty or resolution": ["/uncertainty/magnitude"], "transcribed public input": ["public-replay.json#/*/inputs/distance", "public-replay.json#/*/inputs/velocity"]},
+    "unbound_numeric_limits": {"/uncertainty/magnitude": 9, "public-replay.json#/*/inputs/distance": 1, "public-replay.json#/*/inputs/velocity": 1},
+    "required_field_replays": {
+      "/arrival/epoch": 9
+    },
+    "scope": "Homogeneous vertical paths and IASP91 first P arrivals at 33 km depth",
+    "production": "simulated",
+    "records": 9,
+    "range": {},
+    "assets": [
+      "public-replay.json"
+    ],
+    "public_comparison": {
+      "status": "USGS ARTIM first arrivals replayed",
+      "reason": "IASP91 at 33 km: seven first P arrivals checked against the USGS table at its 0.1 s display precision.",
+      "worked_case_resource": "public-replay.json"
+    },
+    "required_asset_replays": {
+      "public-replay.json": 1
+    }
+  },
+  "geology/seismic_waveform": {
+    "run_binding_sha256": {"data.csv": "b5c46e2618bc8716db2e8573916371dcfdaf85d75662a2e5f9857fe2ff8f9c70"},
+    "unbound_numeric_limits": {},
+    "required_field_replays": {"/samples": 4, "/sampling_rate/value": 4},
+    "scope": "EarthScope libmseed reference records decoded by SciForge",
+    "production": "compiled",
+    "records": 4,
+    "range": {},
+    "assets": []
+  },
+  "geology/earth_velocity_model": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"tabulated IASP91 input": ["/density/value", "/depth_km", "/vp_km_s", "/vs_km_s"]},
+    "unbound_numeric_limits": {"/density/value": 138, "/depth_km": 138, "/vp_km_s": 138, "/vs_km_s": 138},
+    "field_origin_scope": "IASP91 table values. Interface labels are derived from consecutive depths.",
+    "scope": "IASP91 radial velocity and density table including both sides of discontinuities",
+    "production": "compiled",
+    "records": 138,
+    "range": {
+      "/density/value": [
+        2.72,
+        13.0122,
+        "g/cm3"
+      ],
+      "/depth_km": [
+        0.0,
+        6371.0,
+        null
+      ],
+      "/vp_km_s": [
+        5.8,
+        13.6908,
+        null
+      ],
+      "/vs_km_s": [
+        0.0,
+        7.3015,
+        null
+      ]
+    },
+    "assets": []
+  },
+  "maths/linear_system": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "solution.json": "1d1f6aa64f84820940de8ca7bc45c9f78b2d3cb4cb3fd1a5faf0bb601ff361d9"},
+    "unbound_numeric_origins": {"local fixture input": ["/columns", "/rows", "matrix.json#/coordinates/*/*", "matrix.json#/implicit_value", "matrix.json#/index_base", "matrix.json#/shape/*", "matrix.json#/values/*", "rhs.json#/shape/*", "rhs.json#/values/*", "solution.json#/shape/*"]},
+    "unbound_numeric_limits": {"/columns": 1, "/rows": 1, "matrix.json#/coordinates/*/*": 14, "matrix.json#/implicit_value": 1, "matrix.json#/index_base": 1, "matrix.json#/shape/*": 2, "matrix.json#/values/*": 7, "rhs.json#/shape/*": 1, "rhs.json#/values/*": 3, "solution.json#/shape/*": 1},
+    "required_asset_replays": {"solution.json": 1},
+    "scope": "Manufactured SciForge positive definite system with known exact solution",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "matrix.json",
+      "rhs.json",
+      "solution.json"
+    ]
+  },
+  "maths/sparse_tensor": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"local fixture input": ["/tensor/coordinates/*/*", "/tensor/implicit_value", "/tensor/index_base", "/tensor/shape/*", "/tensor/values/*"]},
+    "unbound_numeric_limits": {"/tensor/coordinates/*/*": 14, "/tensor/implicit_value": 1, "/tensor/index_base": 1, "/tensor/shape/*": 2, "/tensor/values/*": 7},
+    "field_origin_scope": "Input matrix read from matrix.json, including its coordinate convention.",
+    "scope": "Sparse one-based symmetric system operator",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": []
+  },
+  "maths/dense_tensor": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"local fixture input": ["/tensor/shape/*", "/tensor/values/*"]},
+    "unbound_numeric_limits": {"/tensor/shape/*": 1, "/tensor/values/*": 3},
+    "field_origin_scope": "Input right-hand side read from rhs.json.",
+    "scope": "Right-hand side of the SciForge manufactured system",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": []
+  },
+  "maths/eigenproblem": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"local fixture input": ["matrix.json#/coordinates/*/*", "matrix.json#/implicit_value", "matrix.json#/index_base", "matrix.json#/shape/*", "matrix.json#/values/*"]},
+    "unbound_numeric_limits": {"matrix.json#/coordinates/*/*": 14, "matrix.json#/implicit_value": 1, "matrix.json#/index_base": 1, "matrix.json#/shape/*": 2, "matrix.json#/values/*": 7},
+    "field_origin_scope": "Input symmetric operator read from matrix.json; the primary collection defines an eigenproblem.",
+    "scope": "Real symmetric manufactured operator",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "matrix.json"
+    ]
+  },
+  "maths/interpolation_problem": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "nodes.json": "a946234f91ef8fbdb5d8e4f21efa7656200342d9fc9c7985a0f61122208ffd2f", "numpy-interp-results.json": "0a36e987cdbea023204a83fa5e62556b59d149b7e3474392681030f08627ee80", "values.json": "fb41450b40217951b82f62718a9569f092098c62482649a087ba1550f62069d7"},
+    "unbound_numeric_origins": {"dimension or experiment design count": ["/dimension"]},
+    "unbound_numeric_limits": {"/dimension": 1},
+    "required_asset_replays": {
+      "nodes.json": 33,
+      "values.json": 33,
+      "numpy-interp-results.json": 5
+    },
+    "scope": "Quadratic sampled on 33 equally spaced nodes",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "nodes.json",
+      "values.json",
+      "numpy-interp-results.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "numpy-interp-results.json",
+      "primary_simulation_limit": "Manufactured mathematical problem; the registered NIST matrices represent different structural operators. Validate the specified problem against its analytical properties."
+    }
+  },
+  "maths/quadrature_problem": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "rule.json": "38fc5e77057dc2b7125c7257754373618acb37fbba4d256defebaca3ff595c6a", "scipy-cubic-results.json": "830029ac44965313d137b819bbcc8a486ba7f5b1da5e3069220b87cafec58902"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["rule.json#/nodes/*"]},
+    "unbound_numeric_limits": {"rule.json#/nodes/*": 3},
+    "required_asset_replays": {
+      "rule.json": 3,
+      "scipy-cubic-results.json": 1
+    },
+    "field_origin_scope": "Specified Simpson rule, interval, nodes and rational weights.",
+    "scope": "Polynomial integral with exact value 1/3",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "integrand.json",
+      "rule.json",
+      "scipy-cubic-results.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "scipy-cubic-results.json",
+      "primary_simulation_limit": "Manufactured mathematical problem; the registered NIST matrices represent different structural operators. Validate the specified problem against its analytical properties."
+    }
+  },
+  "maths/optimization_problem": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "branin-results.json": "b5757f44599aead271d801f6f9ff0fe334e40ed574107d33a535e69abc51e1f2"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/parameters/a", "/parameters/b", "bounds.json#/x/*", "bounds.json#/y/*"]},
+    "unbound_numeric_limits": {"/parameters/a": 1, "/parameters/b": 1, "bounds.json#/x/*": 2, "bounds.json#/y/*": 2},
+    "field_origin_scope": "Specified objective, parameters and feasible region.",
+    "scope": "Bounded Rosenbrock objective with minimum at (1,1)",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "bounds.json",
+      "constraints.json",
+      "branin-results.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "branin-results.json",
+      "primary_simulation_limit": "Manufactured mathematical problem; the registered NIST matrices represent different structural operators. Validate the specified problem against its analytical properties."
+    },
+    "required_asset_replays": {
+      "branin-results.json": 3
+    }
+  },
+  "maths/manifold_coordinates": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "spherical-results.json": "a22141f95615eb8b72ba2afb91a0e7933394dbddd6df1c9fad0a195e315fe439"},
+    "unbound_numeric_limits": {},
+    "field_origin_scope": "Symbolic polar metric and chart definition.",
+    "scope": "Euclidean plane in polar coordinates, excluding the origin",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "metric.json",
+      "spherical-results.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "spherical-results.json",
+      "primary_simulation_limit": "Manufactured mathematical problem; the registered NIST matrices represent different structural operators. Validate the specified problem against its analytical properties."
+    },
+    "required_asset_replays": {
+      "spherical-results.json": 18
+    }
+  },
+  "maths/pde_boundary_value": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "mesh.json": "b36e0869d6b33c524c72b0eca0617aba9a61ad6b4834f1a8d5bfb62246769967", "poisson-square-results.json": "6cba261c8b3568bb65179c6d6b2aba95b9518998c1a2fb0ceea78979da29ae03"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/coefficients/f", "/coefficients/k", "boundary.json#/nodes/*", "boundary.json#/values/*"], "index or discrete sampling coordinate": ["mesh.json#/cells/*/*"]},
+    "unbound_numeric_limits": {"/coefficients/f": 1, "/coefficients/k": 1, "boundary.json#/nodes/*": 2, "boundary.json#/values/*": 2, "mesh.json#/cells/*/*": 64},
+    "required_asset_replays": {
+      "mesh.json": 33,
+      "poisson-square-results.json": 1
+    },
+    "field_origin_scope": "Prescribed coefficients, boundary conditions and generated mesh nodes and connectivity.",
+    "scope": "Poisson problem on the unit interval; exact solution x*(1-x)",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "boundary.json",
+      "mesh.json",
+      "poisson-square-results.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "poisson-square-results.json",
+      "primary_simulation_limit": "Manufactured mathematical problem; the registered NIST matrices represent different structural operators. Validate the specified problem against its analytical properties."
+    }
+  },
+  "maths/statistical_sample": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "data.json": "fc57e4d502a0fca3706e8bfed1d39cdd73cb95dbb744ec3ddda3a1296318b297", "nist-numacc1-results.json": "aea08546b3db100e449e1a198694189f8bae7314fe64b62674c75cef229b6a8b"},
+    "unbound_numeric_limits": {},
+    "required_asset_replays": {
+      "data.json": 66,
+      "nist-numacc1-results.json": 3
+    },
+    "scope": "Deterministic systematic sample of a quadratic response",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "data.json",
+      "nist-numacc1-results.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "nist-numacc1-results.json",
+      "primary_simulation_limit": "Manufactured mathematical problem; the registered NIST matrices represent different structural operators. Validate the specified problem against its analytical properties."
+    }
+  },
+  "maths/weighted_graph": {
+    "run_binding_sha256": {"data.csv": "5ab5515c3dc74a4fa09b858c1fbbf5f9962a84a4efadecb6672117dd7ebcf1b3", "scipy-dijkstra-results.json": "605f7a70eaa9ef73816e4df7248cbd2279d0c893ff2f3be8ac4a56941e4ccfb0"},
+    "unbound_numeric_limits": {},
+    "required_field_replays": {"/graph/edges/0/weight": 1, "/graph/edges/1/weight": 1, "/graph/edges/2/weight": 1, "/graph/edges/3/weight": 1, "/graph/edges/4/weight": 1, "/graph/edges/5/weight": 1, "/graph/edges/6/weight": 1, "/graph/edges/7/weight": 1, "/graph/edges/8/weight": 1, "/graph/edges/9/weight": 1, "/graph/edges/10/weight": 1, "/graph/edges/11/weight": 1, "/graph/edges/12/weight": 1, "/graph/edges/13/weight": 1, "/graph/edges/14/weight": 1, "/graph/edges/15/weight": 1, "/graph/edges/16/weight": 1, "/graph/edges/17/weight": 1, "/graph/edges/18/weight": 1, "/graph/edges/19/weight": 1, "/graph/edges/20/weight": 1, "/graph/edges/21/weight": 1, "/graph/edges/22/weight": 1, "/graph/edges/23/weight": 1, "/graph/edges/24/weight": 1, "/graph/edges/25/weight": 1, "/graph/edges/26/weight": 1, "/graph/edges/27/weight": 1, "/graph/edges/28/weight": 1, "/graph/edges/29/weight": 1, "/graph/edges/30/weight": 1, "/graph/edges/31/weight": 1},
+    "field_origin_scope": "Prescribed regular mesh; edges are enumerated from nodes and share a uniform spacing.",
+    "scope": "One-dimensional mesh adjacency with edge lengths",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "scipy-dijkstra-results.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "scipy-dijkstra-results.json",
+      "primary_simulation_limit": "Manufactured mathematical problem; the registered NIST matrices represent different structural operators. Validate the specified problem against its analytical properties."
+    },
+    "required_asset_replays": {
+      "scipy-dijkstra-results.json": 1
+    }
+  },
+  "maths/ode_initial_value": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "harmonic-oscillator-results.json": "77739c185e0e24dedf5d084b013c9293ed37bfe6717bed6d3ee464bd0d162f9d", "trajectories.json": "3e475c47c4adfef4da0d9622cfaaa843100adb88d79df720e0ee84f37201111d"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/final_time/value", "/initial_state/*", "/initial_time/value", "/parameters/k", "trajectories.json#/*/rate_per_s"]},
+    "unbound_numeric_limits": {"/final_time/value": 10, "/initial_state/*": 10, "/initial_time/value": 10, "/parameters/k": 10, "trajectories.json#/*/rate_per_s": 10},
+    "required_asset_replays": {
+      "trajectories.json": 10,
+      "harmonic-oscillator-results.json": 1
+    },
+    "scope": "Exponential decay over ten seconds",
+    "production": "simulated",
+    "records": 10,
+    "range": {},
+    "assets": [
+      "trajectories.json",
+      "harmonic-oscillator-results.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "harmonic-oscillator-results.json",
+      "primary_simulation_limit": "Manufactured mathematical problem; the registered NIST matrices represent different structural operators. Validate the specified problem against its analytical properties."
+    }
+  },
+  "maths/discrete_signal": {
+    "run_binding_sha256": {"data.csv": "5e7eda05fcb29ada2d48301c2a71fd0ac9724e69a1a607486a4dcc54c5ab4022", "numpy-impulse-results.json": "5580a382c02cc49edfcba2db644e43ecf9b1d53c7e566e85822dca2a200b062a"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/axis_step/value"]},
+    "unbound_numeric_limits": {"/axis_step/value": 64},
+    "required_field_replays": {
+      "/real": 64
+    },
+    "scope": "Unit amplitude sinusoids on integer Fourier bins; 256 samples at 256 Hz",
+    "production": "simulated",
+    "records": 64,
+    "range": {},
+    "assets": [
+      "numpy-impulse-results.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "numpy-impulse-results.json",
+      "primary_simulation_limit": "Manufactured mathematical problem; the registered NIST matrices represent different structural operators. Validate the specified problem against its analytical properties."
+    },
+    "required_asset_replays": {
+      "numpy-impulse-results.json": 1
+    }
+  },
+  "maths/probability_distribution": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "binomial-1.json": "35f7b370133d4415d5624b826ed03866af7ffe6656b5d858ac8c8ba013589bd7", "binomial-10.json": "0c781488b59f611183d9b395d980d09fcbaba01231855018c6491c30ea8b36d2", "binomial-11.json": "1bf51a8ebea205b06dbcc4a356208b5947762429d164095ea4b02dd5eee7f838", "binomial-12.json": "be5c20ba26438917521a57516251294df1db2b2bd7569b31449faeb86e523fbc", "binomial-13.json": "8ad9d8e9887dfcbadb8681696b90481d7756db8a0c14e1409ffb819defed4646", "binomial-14.json": "bf037ddc03759352c1b4f6b926de72854598fc3514062ceccba46f9e21bad9dc", "binomial-15.json": "6a0196dbfee1c3515e49970a3d80e606d4e91d700d9925351bf688f725b9ae12", "binomial-16.json": "a429bc7c2cce754749a0fb4fbcf77db75606ba86b61eb795e36c67549169dd1c", "binomial-17.json": "2d56582440cf02d3babcd6b9f31791c518e138f497c92a0e1a055c3684b1f187", "binomial-18.json": "fbd83c5b7b5220a5a8139e14f6ba3581e3ff339050a43e20f6c31b6e1d01652d", "binomial-19.json": "0e4ab87d612baf8c869c0de5d5c0877ba076991d1a4f293509086936f2268f98", "binomial-2.json": "dd89d1fdf4e9c75f4cbaa886b27a53e7d6ba4bf9f2f96af4eac1a5fc29880bc2", "binomial-3.json": "7a4987f5208d0805e38c9d2155ddf82fca37c6dd810c75b492962a984f346a0e", "binomial-4.json": "fc56fdb5c2fcd1ec1aafbb0003ed54bb2bff4c446bed1951788e3c159dbb4d8e", "binomial-5.json": "542fb08a2beaf5c51507a0cd4ac86f15c7eda8d2ee98860c4e67f589ce181ba9", "binomial-6.json": "85dd702b0196e4b029c3b94c49d4337d8146e512944561015960c9d6b787a0f0", "binomial-7.json": "cba44c1a54b40982d914f994f9cd7260ba11351ef8a7b9558efa94d9bd62070b", "binomial-8.json": "8da4776cabd6945cede7117c1eb12c47f74ba20007946e3d2384e75ada187d43", "binomial-9.json": "760daaebefb2c429a94a52d55a818a63e04edb33192cc7c2e3ed9a30ab2fb2d3"},
+    "unbound_numeric_origins": {"dimension or experiment design count": ["/dimension"], "prescribed simulation input": ["/parameters/n", "/parameters/p"], "index or discrete sampling coordinate": ["binomial-1.json#/k/*", "binomial-10.json#/k/*", "binomial-11.json#/k/*", "binomial-12.json#/k/*", "binomial-13.json#/k/*", "binomial-14.json#/k/*", "binomial-15.json#/k/*", "binomial-16.json#/k/*", "binomial-17.json#/k/*", "binomial-18.json#/k/*", "binomial-19.json#/k/*", "binomial-2.json#/k/*", "binomial-3.json#/k/*", "binomial-4.json#/k/*", "binomial-5.json#/k/*", "binomial-6.json#/k/*", "binomial-7.json#/k/*", "binomial-8.json#/k/*", "binomial-9.json#/k/*"]},
+    "unbound_numeric_limits": {"/dimension": 19, "/parameters/n": 19, "/parameters/p": 19, "binomial-1.json#/k/*": 21, "binomial-10.json#/k/*": 21, "binomial-11.json#/k/*": 21, "binomial-12.json#/k/*": 21, "binomial-13.json#/k/*": 21, "binomial-14.json#/k/*": 21, "binomial-15.json#/k/*": 21, "binomial-16.json#/k/*": 21, "binomial-17.json#/k/*": 21, "binomial-18.json#/k/*": 21, "binomial-19.json#/k/*": 21, "binomial-2.json#/k/*": 21, "binomial-3.json#/k/*": 21, "binomial-4.json#/k/*": 21, "binomial-5.json#/k/*": 21, "binomial-6.json#/k/*": 21, "binomial-7.json#/k/*": 21, "binomial-8.json#/k/*": 21, "binomial-9.json#/k/*": 21},
+    "required_asset_replays": {"binomial-1.json": 21, "binomial-10.json": 21, "binomial-11.json": 21, "binomial-12.json": 21, "binomial-13.json": 21, "binomial-14.json": 21, "binomial-15.json": 21, "binomial-16.json": 21, "binomial-17.json": 21, "binomial-18.json": 21, "binomial-19.json": 21, "binomial-2.json": 21, "binomial-3.json": 21, "binomial-4.json": 21, "binomial-5.json": 21, "binomial-6.json": 21, "binomial-7.json": 21, "binomial-8.json": 21, "binomial-9.json": 21},
+    "scope": "Normalized binomial counts for 20 independent trials",
+    "production": "simulated",
+    "records": 19,
+    "range": {},
+    "assets": [
+      "binomial-1.json",
+      "binomial-10.json",
+      "binomial-11.json",
+      "binomial-12.json",
+      "binomial-13.json",
+      "binomial-14.json",
+      "binomial-15.json",
+      "binomial-16.json",
+      "binomial-17.json",
+      "binomial-18.json",
+      "binomial-19.json",
+      "binomial-2.json",
+      "binomial-3.json",
+      "binomial-4.json",
+      "binomial-5.json",
+      "binomial-6.json",
+      "binomial-7.json",
+      "binomial-8.json",
+      "binomial-9.json"
+    ]
+  },
+  "meteorology/weather_analysis_grid": {
+    "run_binding_sha256": {
+      "data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "temperature-0.json": "e5abcdc103969ea57778ad9f550d82f50d50fe560aaff6a71b00c0a81983e33d",
+      "ucar-neighborhood.json": "8880df320b7763d9e091f3ca4121b1c010cedfe3914c89f6c8d7d6707237ec91",
+      "ncep-sigma995.json": "d130e1fa5ba42198fd99a0bf7b46d778c066716fc948270ee11392fca58cde60"
+    },
+    "unbound_numeric_origins": {
+      "prescribed simulation input": [
+        "grid.json#/origin_m/*",
+        "grid.json#/spacing_m/*"
+      ],
+      "dimension or experiment design count": [
+        "grid.json#/shape/*",
+        "temperature-0.json#/shape/*"
+      ],
+      "transcribed public input": [
+        "ucar-neighborhood.json#/event_mask/*",
+        "ncep-sigma995.json#/latitude_deg_north/*",
+        "ncep-sigma995.json#/longitude_deg_east/*"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "grid.json#/origin_m/*": 2,
+      "grid.json#/shape/*": 2,
+      "grid.json#/spacing_m/*": 2,
+      "temperature-0.json#/shape/*": 2,
+      "ucar-neighborhood.json#/event_mask/*": 25,
+      "ncep-sigma995.json#/latitude_deg_north/*": 3,
+      "ncep-sigma995.json#/longitude_deg_east/*": 3
+    },
+    "required_asset_replays": {
+      "temperature-0.json": 64,
+      "ucar-neighborhood.json": 1,
+      "ncep-sigma995.json": 10
+    },
+    "scope": "Exact periodic 2D temperature advection sampled on an 8 by 8 horizontal grid",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "grid.json",
+      "temperature-0.json",
+      "ucar-neighborhood.json",
+      "ncep-sigma995.json"
+    ],
+    "public_comparison": {
+      "status": "gridded public reanalysis compared at matching locations, levels and times",
+      "source": "https://tutorial.xarray.dev/intermediate/datastructures-intermediate.html",
+      "worked_case_resource": "ucar-neighborhood.json",
+      "scope": "Two dated NCEP analyses: four corner inputs, five held-out cells per time."
+    }
+  },
+  "meteorology/forecast_grid": {
+    "run_binding_sha256": {
+      "data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "temperature-0.json": "bab71592df2e246decf4c0ae0fc6717a93daf5ddc35059cd75e7d13d783168ea",
+      "ucar-neighborhood.json": "cecd3690efadc3025184128fde1ca8cc5e0cd35592e9ccbc0f24b67ef6125d85",
+      "ncep-sigma995.json": "fe70322b3d3cb3594631e8be5e566e6a0c17fd9dd83f18ed002ca904c74f7538"
+    },
+    "unbound_numeric_origins": {
+      "prescribed simulation input": [
+        "/lead_time/value",
+        "grid.json#/origin_m/*",
+        "grid.json#/spacing_m/*"
+      ],
+      "dimension or experiment design count": [
+        "grid.json#/shape/*",
+        "temperature-0.json#/shape/*"
+      ],
+      "transcribed public input": [
+        "ucar-neighborhood.json#/event_mask/*",
+        "ncep-sigma995.json#/latitude_deg_north/*",
+        "ncep-sigma995.json#/longitude_deg_east/*"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "/lead_time/value": 1,
+      "grid.json#/origin_m/*": 2,
+      "grid.json#/shape/*": 2,
+      "grid.json#/spacing_m/*": 2,
+      "temperature-0.json#/shape/*": 2,
+      "ucar-neighborhood.json#/event_mask/*": 25,
+      "ncep-sigma995.json#/latitude_deg_north/*": 3,
+      "ncep-sigma995.json#/longitude_deg_east/*": 3
+    },
+    "required_asset_replays": {
+      "temperature-0.json": 64,
+      "ucar-neighborhood.json": 1,
+      "ncep-sigma995.json": 9
+    },
+    "scope": "Exact periodic 2D temperature advection sampled on an 8 by 8 horizontal grid",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "grid.json",
+      "temperature-0.json",
+      "ucar-neighborhood.json",
+      "ncep-sigma995.json"
+    ],
+    "public_comparison": {
+      "status": "gridded public reanalysis compared at matching locations, levels and times",
+      "source": "https://tutorial.xarray.dev/intermediate/datastructures-intermediate.html",
+      "worked_case_resource": "ucar-neighborhood.json",
+      "scope": "Six-hour SciForge linear-trend hindcast initialized with public analyses at 00 and 06 UTC, verified against independent 12 UTC grid."
+    }
+  },
+  "meteorology/ensemble_forecast": {
+    "run_binding_sha256": {
+      "data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "temperature-0.json": "bab71592df2e246decf4c0ae0fc6717a93daf5ddc35059cd75e7d13d783168ea",
+      "temperature-1.json": "ecc5cc979dbd5b4aa3ac1ad16917a7f8013425a72662a00b122a87d20e4084fc",
+      "temperature-2.json": "cee4f4969d6f9bfea433fd28021f5ece94abfdc75d7e3fac54c38bb10dfb7b93",
+      "temperature-3.json": "4cb3fd0a962dfe1cf7310af03505d80924cd85c48c24632e5ced6aabff50d927",
+      "temperature-4.json": "d8e1449fe3e93511dda263463350fc93a9a09b9150b7cc1e1c8b76e4c50e3536",
+      "scores-crps.json": "a3a6a9dbc4658727b8eebd2373c88bed57329f69e67075e729e6da601cc4d9b9",
+      "ncep-sigma995.json": "6809cbd53563f1d4ae08ce4abd604ffb25e6528d9ca2dd65946a9bf054a0f8f1"
+    },
+    "unbound_numeric_origins": {
+      "prescribed simulation input": [
+        "/lead_time/value",
+        "grid.json#/origin_m/*",
+        "grid.json#/spacing_m/*"
+      ],
+      "dimension or experiment design count": [
+        "grid.json#/shape/*",
+        "temperature-0.json#/shape/*",
+        "temperature-1.json#/shape/*",
+        "temperature-2.json#/shape/*",
+        "temperature-3.json#/shape/*",
+        "temperature-4.json#/shape/*"
+      ],
+      "transcribed public input": [
+        "ncep-sigma995.json#/latitude_deg_north/*",
+        "ncep-sigma995.json#/longitude_deg_east/*"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "/lead_time/value": 5,
+      "grid.json#/origin_m/*": 2,
+      "grid.json#/shape/*": 2,
+      "grid.json#/spacing_m/*": 2,
+      "temperature-0.json#/shape/*": 2,
+      "temperature-1.json#/shape/*": 2,
+      "temperature-2.json#/shape/*": 2,
+      "temperature-3.json#/shape/*": 2,
+      "temperature-4.json#/shape/*": 2,
+      "ncep-sigma995.json#/latitude_deg_north/*": 3,
+      "ncep-sigma995.json#/longitude_deg_east/*": 3
+    },
+    "required_asset_replays": {
+      "temperature-0.json": 64,
+      "temperature-1.json": 64,
+      "temperature-2.json": 64,
+      "temperature-3.json": 64,
+      "temperature-4.json": 64,
+      "scores-crps.json": 3,
+      "ncep-sigma995.json": 18
+    },
+    "scope": "Exact periodic 2D temperature advection sampled on an 8 by 8 horizontal grid",
+    "production": "simulated",
+    "records": 5,
+    "range": {},
+    "assets": [
+      "grid.json",
+      "temperature-0.json",
+      "temperature-1.json",
+      "temperature-2.json",
+      "temperature-3.json",
+      "temperature-4.json",
+      "scores-crps.json",
+      "ncep-sigma995.json"
+    ],
+    "public_comparison": {
+      "status": "gridded public reanalysis compared at matching locations, levels and times",
+      "source": "https://tutorial.xarray.dev/intermediate/datastructures-intermediate.html",
+      "worked_case_resource": "scores-crps.json",
+      "scope": "Two equally weighted SciForge baseline members (linear trend and persistence), verified against 12 UTC reanalysis. A separate ten-member public tutorial verifies CRPS."
+    }
+  },
+  "meteorology/station_metadata": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/altitude/value", "/measurement_height/value", "/position/components/*"]},
+    "unbound_numeric_limits": {"/altitude/value": 1, "/measurement_height/value": 1, "/position/components/*": 3},
+    "field_origin_scope": "Specified virtual instrument site, sensors and installation height.",
+    "scope": "Fixed virtual instrument site for the idealized diurnal station series",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [],
+    "public_comparison": {
+      "status": "contextual comparison with a different observed system",
+      "reason": "Oklahoma Mesonet supplemental wind speed uses 2 m; its primary wind uses 10 m and air temperature/humidity 1.5 m.",
+      "required_reference": "A dated station inventory (for example WMO OSCAR/Surface) with WIGOS identifier, coordinates and altitude datum, instruments, measurement heights and installation epochs.",
+      "source": "https://www.mesonet.org/files/materials/mesonet.pdf",
+      "benchmarks": [
+        {
+          "field": "/measurement_height/value",
+          "selector": "max",
+          "public_value": 2,
+          "unit": "m",
+          "label": "Supplemental wind sensor"
+        },
+        {
+          "field": "/measurement_height/value",
+          "selector": "max",
+          "public_value": 1.5,
+          "unit": "m",
+          "label": "Air temperature and relative humidity"
+        },
+        {
+          "field": "/measurement_height/value",
+          "selector": "max",
+          "public_value": 10,
+          "unit": "m",
+          "label": "Primary wind sensor"
+        }
+      ]
+    }
+  },
+  "meteorology/surface_observation": {
+    "run_binding_sha256": {"data.csv": "82904981ad9891a26643761114de28ec42597ee0e74596470e00b51db51ed4b0"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/humidity/value", "/pressure/value", "/wind/components/*"]},
+    "unbound_numeric_limits": {"/humidity/value": 8760, "/pressure/value": 8760, "/wind/components/*": 26280},
+    "required_field_replays": {"/temperature/value": 8760},
+    "scope": "Idealized hourly air temperature, constant pressure, humidity and wind at 2 m",
+    "production": "simulated",
+    "records": 8760,
+    "range": {
+      "/temperature/value": [
+        276.00029632706986,
+        300.0,
+        "K"
+      ]
+    },
+    "assets": [],
+    "public_comparison": {
+      "status": "partial: prescribed standard pressure only",
+      "reason": "All 8760 prescribed pressures match the standard atmosphere. The OUN sounding is a different station and time series; it cannot establish observational agreement for the virtual temperature, humidity or wind.",
+      "source": "Boost.Units metric/atmosphere.hpp, atmosphere to SI pressure conversion"
+    }
+  },
+  "meteorology/climate_normal": {
+    "run_binding_sha256": {"data.csv": "1caa89af30e010ac709dbd9821abf3eb28013989744af9a37d7120b044e348be", "new-haven-results.json": "dfa9426858d261bc3beb22fafcdd57b4ebd074e660d728e62b3b47b121630723"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/minimum_coverage"]},
+    "unbound_numeric_limits": {"/minimum_coverage": 1},
+    "required_field_replays": {
+      "/value/value": 1
+    },
+    "scope": "Annual mean of the periodic virtual station over 30 identical 365-day model years",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "new-haven-results.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "new-haven-results.json",
+      "primary_simulation_limit": "Thirty repeated 365-day cycles contain no interannual variability. The registered Central Park precipitation series does not validate this temperature mean."
+    },
+    "required_asset_replays": {
+      "new-haven-results.json": 2
+    }
+  },
+  "meteorology/precipitation_accumulation": {
+    "run_binding_sha256": {"data.csv": "74a29af8f195eb03706a4fcb2feb6c609bfde479e91b21932907db92ea79d0cb", "pittsfield-2023-06.json": "e87489ea9eed9a4338d8768d835f74ef3a4c03659b4e17c896144f6b4ba720a1"},
+    "unbound_numeric_origins": {"transcribed public input": ["pittsfield-2023-06.json#/daily_hundredths_inch/*"]},
+    "unbound_numeric_limits": {
+      "pittsfield-2023-06.json#/daily_hundredths_inch/*": 25
+    },
+    "required_field_replays": {
+      "/amount_mm": 24
+    },
+    "scope": "Hourly integrals of triangular rain rate: 0 at hour 9, 6 mm/h at noon, 0 at hour 15",
+    "production": "simulated",
+    "records": 24,
+    "range": {
+      "/amount_mm": [
+        0.0,
+        5.0,
+        null
+      ]
+    },
+    "assets": [
+      "pittsfield-2023-06.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "replay_asset": "pittsfield-2023-06.json",
+      "reason": "Thirty June 2023 Pittsfield CF6 daily readings accumulated and compared with its published monthly total.",
+      "primary_simulation_limit": "The synthetic hourly pulse remains separate."
+    },
+    "required_asset_replays": {
+      "pittsfield-2023-06.json": 1
+    }
+  },
+  "meteorology/cloud_observation": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/base/value", "/coverage"], "index or discrete sampling coordinate": ["/layer"]},
+    "unbound_numeric_limits": {"/base/value": 2, "/coverage": 2, "/layer": 2},
+    "field_origin_scope": "Prescribed base heights and coverage of two cloud layers.",
+    "scope": "Prescribed two-layer model cloud field",
+    "production": "simulated",
+    "records": 2,
+    "range": {
+      "/base/value": [
+        900.0,
+        3200.0,
+        "m"
+      ],
+      "/coverage": [
+        0.25,
+        0.5,
+        null
+      ],
+      "/layer": [
+        1,
+        2,
+        null
+      ]
+    },
+    "assets": [],
+    "public_comparison": {
+      "status": "contextual comparison with a different observed system",
+      "reason": "KCRX 261156Z: SCT030 BKN035 OVC048. Lowest base 3000 ft AGL = 914.4 m. Model uses height above virtual zero, so only layer spacing is datum-independent.",
+      "required_reference": "A dated multilayer cloud observation at an identified station, with cloud fraction per layer, base heights and vertical datum. For METAR categories, retain the okta interval; a ceilometer alone need not measure sky fraction.",
+      "source": "https://data.ntsb.gov/Docket/Document/docBLOB?ID=40342696&FileExtension=.PDF&FileName=Meteorology+5+-+Factual+Report+of+Group+Chairman-Master.PDF",
+      "benchmarks": [
+        {
+          "field": "/base/value",
+          "selector": "span",
+          "public_value": 548.64,
+          "unit": "m",
+          "label": "Vertical distance between lowest and highest reported layers"
+        }
+      ]
+    }
+  },
+  "meteorology/ocean_profile": {
+    "run_binding_sha256": {
+      "data.csv": "c2a15b0109c0417c13defad71406766f6fbea3fba3e28fc01339440a7fa1af12",
+      "public-replay.json": "f4cdce7c9294ac7509b9bee13905ad68bddcf0ed230ab63502e8358a2e99d6ca",
+      "gsw-profile.json": "19c5afb37f83a84be57c7aef0324ac5aae52c1b2eb32fe5bb1082d515a1e0c70"
+    },
+    "unbound_numeric_origins": {
+      "prescribed simulation input": [
+        "/depth/value",
+        "/salinity/value"
+      ],
+      "transcribed public input": [
+        "public-replay.json#/*/inputs/s",
+        "public-replay.json#/*/inputs/t"
+      ],
+      "experiment sampling coordinates": [
+        "gsw-profile.json#/sea_pressure_dbar/*"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "/depth/value": 201,
+      "/salinity/value": 201,
+      "public-replay.json#/*/inputs/s": 4,
+      "public-replay.json#/*/inputs/t": 4,
+      "gsw-profile.json#/sea_pressure_dbar/*": 2
+    },
+    "required_field_replays": {
+      "/temperature/value": 201
+    },
+    "scope": "Idealized thermocline over fixed practical salinity",
+    "production": "simulated",
+    "records": 201,
+    "range": {
+      "/depth/value": [
+        0.0,
+        1000.0,
+        "m"
+      ],
+      "/temperature/value": [
+        277.17290740842407,
+        295.15,
+        "K"
+      ]
+    },
+    "assets": [
+      "public-replay.json",
+      "gsw-profile.json"
+    ],
+    "public_comparison": {
+      "status": "published GSW cast: interpolation residuals for two withheld levels, in-situ temperature and absolute salinity"
+    },
+    "required_asset_replays": {
+      "public-replay.json": 4,
+      "gsw-profile.json": 4
+    }
+  },
+  "meteorology/radiation_flux": {
+    "run_binding_sha256": {"data.csv": "79416b39bfd3229b9f2989dc8b08b43a769f989bcd411b5bd23477eb969c82ae"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/averaging_interval/value"]},
+    "unbound_numeric_limits": {"/averaging_interval/value": 81},
+    "required_field_replays": {"/flux_w_m2": 81},
+    "scope": "Blackbody longwave upward emission for a horizontal surface",
+    "production": "simulated",
+    "records": 81,
+    "range": {
+      "/flux_w_m2": [
+        221.4990007421875,
+        672.4616101354899,
+        null
+      ]
+    },
+    "assets": []
+  },
+  "meteorology/storm_track": {
+    "run_binding_sha256": {
+      "data.csv": "7bf140f68376d92242d57012411ad8171b66c592be3297776703620c756a5a98",
+      "katrina.json": "acc74e41dcaed95cd0286da9354980ead878201544137a92c40bf0a522616d8d"
+    },
+    "unbound_numeric_origins": {
+      "prescribed geometry or fixed vector components; calculated components are replayed separately": [
+        "/centre/components/*"
+      ],
+      "prescribed simulation input": [
+        "/intensity/value"
+      ],
+      "prescribed uncertainty or resolution": [
+        "/uncertainty/magnitude"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "/centre/components/*": 98,
+      "/intensity/value": 49,
+      "/uncertainty/magnitude": 49
+    },
+    "required_field_replays": {
+      "/centre/components/0": 49
+    },
+    "scope": "Virtual storm travelling east at 10 m/s with fixed peak winds",
+    "production": "simulated",
+    "records": 49,
+    "range": {},
+    "assets": [
+      "katrina.json"
+    ],
+    "public_comparison": {
+      "status": "NHC Katrina track compared at eleven withheld UTC fixes",
+      "scope": "Latitude, longitude and maximum sustained wind reconstructed from adjacent 12-hour analyses; not an operational forecast."
+    },
+    "required_asset_replays": {
+      "katrina.json": 33
+    }
+  },
+  "meteorology/radar_volume": {
+    "run_binding_sha256": {"data.csv": "c817ddb9659c21ce32f9a4bd007b500813db19bef478d9b1cb8f244006587f39"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/azimuth/value", "/elevation/value", "/range_gate/value"], "index or discrete sampling coordinate": ["/sweep"]},
+    "unbound_numeric_limits": {"/azimuth/value": 1152, "/elevation/value": 1152, "/range_gate/value": 1152, "/sweep": 1152},
+    "required_field_replays": {"/value/value": 1152},
+    "scope": "Virtual horizontal rain field with exponential radial decay; Marshall-Palmer Z=200 R^1.6",
+    "production": "simulated",
+    "records": 1152,
+    "range": {
+      "/azimuth/value": [
+        0.0,
+        350.0,
+        "deg"
+      ],
+      "/range_gate/value": [
+        1.0,
+        32.0,
+        "km"
+      ],
+      "/value/value": [
+        27.892361219916566,
+        38.66286437111721,
+        "dBZ"
+      ]
+    },
+    "assets": []
+  },
+  "meteorology/vertical_sounding": {
+    "run_binding_sha256": {"data.csv": "27f2d5b5e3be91cecbbdb3574eebf66c16012889e3e925a1b7a35538ba7b0752"},
+    "unbound_numeric_origins": {"tabulated OUN sounding height": ["/height_m"]},
+    "unbound_numeric_limits": {"/height_m": 70},
+    "required_field_replays": {"/dewpoint_k": 70, "/pressure_pa": 70, "/temperature_k": 70},
+    "scope": "MetPy OUN pressure levels with recorded temperature and dew point, converted to SI",
+    "production": "measured",
+    "records": 70,
+    "range": {
+      "/dewpoint_k": [
+        198.84999999999997,
+        294.15,
+        null
+      ],
+      "/height_m": [
+        345.0,
+        16410.0,
+        null
+      ],
+      "/pressure_pa": [
+        10000.0,
+        96600.0,
+        null
+      ],
+      "/temperature_k": [
+        208.84999999999997,
+        296.34999999999997,
+        null
+      ]
+    },
+    "assets": []
+  },
+  "meteorology/wind_profile": {
+    "run_binding_sha256": {"data.csv": "8bdd8ae1157eca10062206deeb2a809b8f2d12dcec74055ae676583472188009"},
+    "unbound_numeric_origins": {"tabulated OUN sounding height": ["/level/value"], "prescribed geometry or fixed vector components; calculated components are replayed separately": ["/wind/components/*"]},
+    "unbound_numeric_limits": {"/level/value": 70, "/wind/components/*": 70},
+    "required_field_replays": {"/wind/components/0": 70, "/wind/components/1": 70},
+    "scope": "Horizontal projection of OUN reported wind direction and speed; height MSL",
+    "production": "derived",
+    "records": 70,
+    "range": {
+      "/level/value": [
+        345.0,
+        16410.0,
+        "m"
+      ]
+    },
+    "assets": []
+  },
+  "physics/acoustic_measurement": {
+    "run_binding_sha256": {"data.csv": "776599bbd72bb33ae2631136d1c2295e4e7fbb308ddb1a4fa90c9c02056f2d62"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/attenuation/value", "/frequency/value", "/pressure/value", "/temperature/value"]},
+    "unbound_numeric_limits": {"/attenuation/value": 34, "/frequency/value": 34, "/pressure/value": 34, "/temperature/value": 34},
+    "required_field_replays": {"/sound_speed/value": 34},
+    "scope": "Lossless ideal diatomic air, gamma=1.4, molar mass 0.02897 kg/mol",
+    "production": "simulated",
+    "records": 34,
+    "range": {
+      "/sound_speed/value": [
+        315.7650088931726,
+        375.00830426405673,
+        "m/s"
+      ],
+      "/temperature/value": [
+        248.15,
+        350.0,
+        "K"
+      ]
+    },
+    "assets": []
+  },
+  "physics/thermodynamic_path": {
+    "run_binding_sha256": {"data.csv": "0a242185737318b5d61980ec307c61bc421466e03c8a1e8cb6839e0fd6d672bd"},
+    "unbound_numeric_origins": {"index or discrete sampling coordinate": ["/state_index"], "prescribed simulation input": ["/state_variables/temperature/value", "/state_variables/volume/value"]},
+    "unbound_numeric_limits": {"/state_index": 41, "/state_variables/temperature/value": 41, "/state_variables/volume/value": 41},
+    "required_field_replays": {"/heat/value": 41, "/state_variables/pressure/value": 41, "/work/value": 41},
+    "scope": "One mole of ideal gas expanding reversibly and isothermally at 300 K",
+    "production": "simulated",
+    "records": 41,
+    "range": {
+      "/heat/value": [
+        0.0,
+        1728.9438964931937,
+        "J"
+      ],
+      "/state_index": [
+        1,
+        41,
+        null
+      ],
+      "/work/value": [
+        0.0,
+        1728.9438964931937,
+        "J"
+      ]
+    },
+    "assets": []
+  },
+  "physics/equation_of_state": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "table.json": "891d9234a4eac2004b354ad70c54cc4dfc9fdf6c68d340f8b9ec6d4bacca030e"},
+    "unbound_numeric_origins": {"input temperature and volume columns; pressure is replayed": ["table.json#/rows/*/*"]},
+    "unbound_numeric_limits": {"table.json#/rows/*/*": 420},
+    "required_asset_replays": {"table.json": 210},
+    "scope": "One mole ideal gas pV=RT",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "table.json"
+    ]
+  },
+  "physics/material_property": {
+    "run_binding_sha256": {"data.csv": "b290d64148ec89dc38370aac8eb19c75ee22ae0e2c6d8d805eda68b9aedafc57"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/pressure/value", "/temperature/value"]},
+    "unbound_numeric_limits": {"/pressure/value": 34, "/temperature/value": 34},
+    "required_field_replays": {"/value/value": 34},
+    "scope": "Ideal dry air density at standard atmospheric pressure",
+    "production": "simulated",
+    "records": 34,
+    "range": {
+      "/temperature/value": [
+        248.15,
+        350.0,
+        "K"
+      ],
+      "/value/value": [
+        1.0087019913576603,
+        1.422710848177236,
+        "kg/m3"
+      ]
+    },
+    "assets": []
+  },
+  "physics/optical_material": {
+    "run_binding_sha256": {"data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "public-replay.json": "911770b0476294fc282e60716e3580d01c1a46a428c575a205a56b4f9ce8742d"},
+    "unbound_numeric_origins": {"defining vacuum optical constant": ["/extinction_coefficient", "/refractive_index"], "prescribed simulation input": ["/temperature/value", "/wavelength/value"], "transcribed public input": ["public-replay.json#/*/inputs/b1", "public-replay.json#/*/inputs/b2", "public-replay.json#/*/inputs/b3", "public-replay.json#/*/inputs/c1_um2", "public-replay.json#/*/inputs/c2_um2", "public-replay.json#/*/inputs/c3_um2", "public-replay.json#/*/inputs/wavelength_um"]},
+    "unbound_numeric_limits": {
+      "/extinction_coefficient": 161,
+      "/refractive_index": 161,
+      "/temperature/value": 161,
+      "/wavelength/value": 161,
+      "public-replay.json#/*/inputs/b1": 20,
+      "public-replay.json#/*/inputs/b2": 20,
+      "public-replay.json#/*/inputs/b3": 20,
+      "public-replay.json#/*/inputs/c1_um2": 20,
+      "public-replay.json#/*/inputs/c2_um2": 20,
+      "public-replay.json#/*/inputs/c3_um2": 20,
+      "public-replay.json#/*/inputs/wavelength_um": 20
+    },
+    "field_origin_scope": "Vacuum optical constants and prescribed temperature and wavelength sweep.",
+    "scope": "Vacuum propagation reference",
+    "production": "simulated",
+    "records": 161,
+    "range": {
+      "/wavelength/value": [
+        200.0,
+        1000.0,
+        "nm"
+      ]
+    },
+    "assets": [
+      "public-replay.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "worked_case_resource": "public-replay.json",
+      "reason": "Twenty catalogued N-BK7 spectral indices compared to Sellmeier dispersion at the corresponding wavelengths.",
+      "primary_simulation_limit": "The primary CSV describes vacuum. The N-BK7 comparison covers real refractive index only."
+    },
+    "required_asset_replays": {
+      "public-replay.json": 20
+    }
+  },
+  "physics/electromagnetic_field": {
+    "run_binding_sha256": {
+      "data.csv": "8188ad615a9cfe9f88fdd27d2e10daf1c2f5a315310e8f1646bcfe5c9a15e5b0",
+      "openstax-waves.json": "7bb22235d4112f65c1ab87abc1e6c7c5e4270f00705671566140a8f2eb5873dc"
+    },
+    "unbound_numeric_origins": {
+      "prescribed geometry or fixed vector components; calculated components are replayed separately": [
+        "/position/components/*",
+        "/real_field/components/*"
+      ],
+      "prescribed simulation input": [
+        "/time/value"
+      ],
+      "experiment sampling coordinates": [
+        "openstax-waves.json#/position_m/coordinate/*",
+        "openstax-waves.json#/time_s/coordinate/*"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "/position/components/*": 303,
+      "/real_field/components/*": 202,
+      "/time/value": 101,
+      "openstax-waves.json#/position_m/coordinate/*": 9,
+      "openstax-waves.json#/time_s/coordinate/*": 9
+    },
+    "required_field_replays": {
+      "/real_field/components/1": 101
+    },
+    "scope": "Plane wave in vacuum at t=0 with wavelength 1 m",
+    "production": "simulated",
+    "records": 101,
+    "range": {},
+    "assets": [
+      "openstax-waves.json"
+    ],
+    "public_comparison": {
+      "status": "spatial and temporal electric field cycles verified against published analytical waveforms"
+    },
+    "required_asset_replays": {
+      "openstax-waves.json": 2
+    }
+  },
+  "physics/mechanical_test": {
+    "run_binding_sha256": {"data.csv": "4c48fcd63cc4b938396e404ce5ccc94f0eb14977e0f95dfd64df18bb468fd6f2"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/displacement/value", "/loading_rate/value", "/temperature/value"]},
+    "unbound_numeric_limits": {"/displacement/value": 101, "/loading_rate/value": 101, "/temperature/value": 101},
+    "required_field_replays": {"/force/value": 101},
+    "scope": "Elastic uniaxial bar E=200 GPa, length 1 m, area 1 mm2",
+    "production": "simulated",
+    "records": 101,
+    "range": {
+      "/displacement/value": [
+        0.0,
+        0.001,
+        "m"
+      ],
+      "/force/value": [
+        0.0,
+        200.0,
+        "N"
+      ]
+    },
+    "assets": []
+  },
+  "physics/elasticity_tensor": {
+    "run_binding_sha256": {"data.csv": "2ad412c6617e52595662fcbfb6d9976bb27e4483572315f01cc020928d85bf0e"},
+    "unbound_numeric_limits": {},
+    "required_field_replays": {"/tensor": 2},
+    "scope": "Isotropic model and MTEX albite Voigt average",
+    "production": "simulated",
+    "records": 2,
+    "range": {},
+    "assets": [],
+    "public_comparison": {
+      "status": "published Voigt average replayed",
+      "source": "https://mtex-toolbox.github.io/IsotropicTheory.html",
+      "scope": "MTEX An0 Albite 2016: 36 matrix entries from published bulk and shear moduli, including shear convention and rounding. Original ideal solid checked analytically."
+    }
+  },
+  "physics/transport_coefficients": {
+    "run_binding_sha256": {"data.csv": "bdd3c8ef7c278ba399a40992a5ea3e80ebbf6422b5078e0a039f62134b4ef471"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/pressure/value", "/temperature/value"]},
+    "unbound_numeric_limits": {"/pressure/value": 21, "/temperature/value": 21},
+    "required_field_replays": {"/value/value": 21},
+    "scope": "Stokes-Einstein diffusion of 1 micrometre-radius spheres in constant viscosity fluid",
+    "production": "simulated",
+    "records": 21,
+    "range": {
+      "/temperature/value": [
+        250.0,
+        350.0,
+        "K"
+      ],
+      "/value/value": [
+        1.8311426085406853e-13,
+        2.56359965195696e-13,
+        "m2/s"
+      ]
+    },
+    "assets": []
+  },
+  "physics/tribology_measurement": {
+    "run_binding_sha256": {
+      "data.csv": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "public-replay.json": "d7bb8ae5458f65d44435eac0defda32e32608b583e64e8468e9a26db00f56344",
+      "block-on-paper.json": "aaf928373cbb2de970eed67400517429993c5291aef1fce2ef074c21a1b93f13"
+    },
+    "unbound_numeric_origins": {
+      "prescribed simulation input": [
+        "/friction_coefficient",
+        "/load/value",
+        "/speed/value",
+        "/temperature/value"
+      ],
+      "transcribed public input": [
+        "public-replay.json#/*/inputs/coefficient",
+        "public-replay.json#/*/inputs/normal",
+        "block-on-paper.json#/trials/*/load_N"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "/friction_coefficient": 50,
+      "/load/value": 50,
+      "/speed/value": 50,
+      "/temperature/value": 50,
+      "public-replay.json#/*/inputs/coefficient": 2,
+      "public-replay.json#/*/inputs/normal": 2,
+      "block-on-paper.json#/trials/*/load_N": 8
+    },
+    "field_origin_scope": "Prescribed contact parameters, coefficient of friction and normal-load sweep.",
+    "scope": "Dry sliding with ideal constant Coulomb coefficient",
+    "production": "simulated",
+    "records": 50,
+    "range": {
+      "/load/value": [
+        1.0,
+        50.0,
+        "N"
+      ]
+    },
+    "assets": [
+      "public-replay.json",
+      "block-on-paper.json"
+    ],
+    "public_comparison": {
+      "status": "held-out force observations compared",
+      "scope": "Experimental residuals reported individually at two unseen loads, for four block faces on paper; predictive accuracy has no assigned acceptance threshold."
+    },
+    "required_asset_replays": {
+      "public-replay.json": 2,
+      "block-on-paper.json": 16
+    }
+  },
+  "physics/circuit_network": {
+    "run_binding_sha256": {"data.csv": "184a9eeabaae3899cfda6ad929020709f13f6c8ea2194a61644929aa730a440a"},
+    "unbound_numeric_origins": {"circuit component or source specification": ["components.json#/R1/ohm", "components.json#/R2/ohm", "openstax-components.json#/R1/ohm", "openstax-components.json#/R2/ohm", "openstax-components.json#/R3/ohm", "openstax-sources.json#/dc/V", "sources.json#/dc/V"]},
+    "unbound_numeric_limits": {"components.json#/R1/ohm": 1, "components.json#/R2/ohm": 1, "openstax-components.json#/R1/ohm": 1, "openstax-components.json#/R2/ohm": 1, "openstax-components.json#/R3/ohm": 1, "openstax-sources.json#/dc/V": 1, "sources.json#/dc/V": 1},
+    "field_origin_scope": "Specified resistor values, connections, voltage source and ground.",
+    "scope": "Unloaded divider and public three-resistor series case",
+    "production": "simulated",
+    "records": 2,
+    "range": {},
+    "assets": [
+      "components.json",
+      "connections.json",
+      "nodes.json",
+      "sources.json",
+      "openstax-components.json",
+      "openstax-connections.json",
+      "openstax-nodes.json",
+      "openstax-sources.json"
+    ],
+    "public_comparison": {
+      "status": "published inputs replayed for named reference cases",
+      "scope": "OpenStax Physics 19.2 worked example"
+    },
+    "required_field_replays": {
+      "/parameters/current/value": 2,
+      "/parameters/equivalent_resistance/value": 2,
+      "/parameters/drop_R1/value": 2,
+      "/parameters/drop_R2/value": 2,
+      "/parameters/drop_R3/value": 1
+    }
+  },
+  "physics/fluid_flow_field": {
+    "run_binding_sha256": {
+      "data.csv": "484c04aa7aba3b026cfe358ff41dd7755167623cc388501b22c1cc4c614a474d",
+      "public-replay.json": "9705829966daa40b0b71e2d370a7955c163f081e5016604e0ce74ac46d121fea"
+    },
+    "unbound_numeric_origins": {
+      "prescribed simulation input": [
+        "/density/value",
+        "/pressure/value",
+        "/time/value",
+        "/viscosity/value",
+        "boundary.json#/plate_separation_m",
+        "boundary.json#/pressure_gradient_Pa_m",
+        "boundary.json#/wall_velocity_m_s",
+        "mesh.json#/position_m/*"
+      ],
+      "prescribed geometry or fixed vector components; calculated components are replayed separately": [
+        "/velocity/components/*"
+      ],
+      "public channel benchmark coordinates and boundary conditions": [
+        "public-replay.json#/*/inputs/y",
+        "public-replay.json#/*/inputs/gap",
+        "public-replay.json#/*/inputs/pressure_gradient",
+        "public-replay.json#/*/inputs/viscosity"
+      ]
+    },
+    "unbound_numeric_limits": {
+      "/density/value": 1,
+      "/pressure/value": 1,
+      "/time/value": 1,
+      "/velocity/components/*": 2,
+      "/viscosity/value": 1,
+      "boundary.json#/plate_separation_m": 1,
+      "boundary.json#/pressure_gradient_Pa_m": 1,
+      "boundary.json#/wall_velocity_m_s": 1,
+      "mesh.json#/position_m/*": 3,
+      "public-replay.json#/*/inputs/y": 6,
+      "public-replay.json#/*/inputs/gap": 6,
+      "public-replay.json#/*/inputs/pressure_gradient": 6,
+      "public-replay.json#/*/inputs/viscosity": 6
+    },
+    "required_field_replays": {
+      "/velocity/components/0": 1
+    },
+    "scope": "Steady plane Poiseuille flow at channel centreline",
+    "production": "simulated",
+    "records": 1,
+    "range": {},
+    "assets": [
+      "boundary.json",
+      "mesh.json",
+      "public-replay.json"
+    ],
+    "public_comparison": {
+      "status": "named public case replayed and checked",
+      "worked_case_resource": "public-replay.json",
+      "reason": "Five samples of the published analytical profile and the independently simulated PHOENICS centre velocity in the fully developed region.",
+      "primary_simulation_limit": "The reference is a laminar numerical benchmark. It contains no laboratory measurements."
+    },
+    "required_asset_replays": {
+      "public-replay.json": 6
+    }
+  },
+  "physics/quantum_spectrum": {
+    "run_binding_sha256": {"data.csv": "2ec368a38f2a04f4539064a1a93417fb92b26b9d3e20579be4118271583c2f14"},
+    "unbound_numeric_origins": {"index or discrete sampling coordinate": ["/quantum_numbers/n"]},
+    "unbound_numeric_limits": {"/quantum_numbers/n": 100},
+    "required_field_replays": {"/degeneracy": 100, "/energy/value": 100},
+    "scope": "Hydrogenic Coulomb levels, infinite nuclear mass, including spin degeneracy",
+    "production": "simulated",
+    "records": 100,
+    "range": {
+      "/degeneracy": [
+        2,
+        20000,
+        null
+      ],
+      "/energy/value": [
+        -13.605693122994,
+        -0.0013605693122994,
+        "eV"
+      ]
+    },
+    "assets": []
+  },
+  "physics/electrical_component_curve": {
+    "run_binding_sha256": {"data.csv": "b6bd74a212bd9b4fdc2253557fa619172eaf0b6d514aa554c9c3debb00d6b292"},
+    "unbound_numeric_origins": {"prescribed simulation input": ["/voltage/value"]},
+    "unbound_numeric_limits": {"/voltage/value": 201},
+    "required_field_replays": {"/current/value": 201},
+    "scope": "Ideal 100 ohm resistor at fixed temperature",
+    "production": "simulated",
+    "records": 201,
+    "range": {
+      "/current/value": [
+        -0.1,
+        0.1,
+        "A"
+      ],
+      "/voltage/value": [
+        -10.0,
+        10.0,
+        "V"
+      ]
+    },
+    "assets": []
+  }
+}

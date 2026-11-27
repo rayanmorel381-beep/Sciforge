@@ -1,0 +1,2 @@
+boundary_conditions_resource,density,mesh_resource,pressure,time,velocity,viscosity
+boundary.json,"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""kg/m3""},""value"":1000.0}",mesh.json,"{""unit"":{""quantity_kind"":""pressure"",""symbol"":""Pa""},""value"":101325.0}","{""unit"":{""quantity_kind"":""time"",""symbol"":""s""},""value"":0.0}","{""components"":[1.0,0.0,0.0],""unit"":{""quantity_kind"":""velocity"",""symbol"":""m/s""}}","{""unit"":{""quantity_kind"":""dynamic viscosity"",""symbol"":""Pa s""},""value"":0.001}"

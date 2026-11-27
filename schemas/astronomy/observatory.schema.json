@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "astronomy/observatory",
+  "type": "object",
+  "properties": {
+    "observatory": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame": {
+      "$ref": "../coordinate_reference.schema.json"
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "../sciforge_scalar.schema.json"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "components",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "altitude": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "altitude_reference": {
+      "$ref": "../vertical_reference.schema.json"
+    },
+    "validity": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "observatory",
+    "frame",
+    "position",
+    "altitude",
+    "altitude_reference",
+    "validity"
+  ],
+  "additionalProperties": false
+}

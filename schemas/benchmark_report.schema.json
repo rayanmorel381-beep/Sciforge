@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sciforge-benchmark JSON report",
+  "type": "object",
+  "required": [
+    "experiment_name",
+    "precision",
+    "elapsed_ms",
+    "iterations",
+    "avg_time_ns",
+    "min_time_ns",
+    "max_time_ns",
+    "time_stddev",
+    "iterations_per_sec",
+    "result",
+    "result_format"
+  ],
+  "properties": {
+    "experiment_name": {
+      "type": "string"
+    },
+    "precision": {
+      "type": "string"
+    },
+    "elapsed_ms": {
+      "type": "integer"
+    },
+    "iterations": {
+      "type": "integer"
+    },
+    "avg_time_ns": {
+      "type": "number"
+    },
+    "min_time_ns": {
+      "type": "number"
+    },
+    "max_time_ns": {
+      "type": "number"
+    },
+    "time_stddev": {
+      "type": "number"
+    },
+    "iterations_per_sec": {
+      "type": "number"
+    },
+    "result": {
+      "type": "string"
+    },
+    "result_format": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

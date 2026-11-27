@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "resource_relation",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relation": {
+      "enum": [
+        "references",
+        "derived_from",
+        "coordinates",
+        "mask",
+        "uncertainty",
+        "connectivity",
+        "rhs"
+      ]
+    }
+  },
+  "required": [
+    "source_id",
+    "target_id",
+    "relation"
+  ],
+  "additionalProperties": false
+}

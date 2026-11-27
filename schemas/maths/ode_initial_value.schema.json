@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "maths/ode_initial_value",
+  "type": "object",
+  "properties": {
+    "system": {
+      "type": "string",
+      "minLength": 1
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "state_units": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "../sciforge_scalar.schema.json"
+      }
+    },
+    "initial_time": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "initial_state": {
+      "type": "array",
+      "items": {
+        "$ref": "../sciforge_scalar.schema.json"
+      },
+      "minItems": 1
+    },
+    "final_time": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "system",
+    "states",
+    "state_units",
+    "parameters",
+    "initial_time",
+    "initial_state",
+    "final_time"
+  ],
+  "additionalProperties": false
+}

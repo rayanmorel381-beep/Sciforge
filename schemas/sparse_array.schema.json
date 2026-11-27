@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sparse_array",
+  "type": "object",
+  "properties": {
+    "shape": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 0
+    },
+    "coordinates": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 1
+      },
+      "minItems": 0
+    },
+    "values": {
+      "type": "array",
+      "items": {
+        "$ref": "sciforge_scalar.schema.json"
+      },
+      "minItems": 0
+    },
+    "index_base": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "duplicate_policy": {
+      "enum": [
+        "reject",
+        "sum"
+      ]
+    },
+    "implicit_value": {
+      "$ref": "sciforge_scalar.schema.json"
+    }
+  },
+  "required": [
+    "shape",
+    "coordinates",
+    "values",
+    "index_base",
+    "duplicate_policy",
+    "implicit_value"
+  ],
+  "additionalProperties": false
+}

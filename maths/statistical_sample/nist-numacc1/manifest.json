@@ -1,0 +1,94 @@
+{
+  "description": "NIST certified numerical accuracy benchmark NumAcc1",
+  "id": "maths-statistical_sample-nist-numacc1",
+  "nature": "reference_table",
+  "production": "compiled",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "7a86038bbfad71a1941e332225023586709d050c7bb9a8c765bc41918443c4c7",
+        "size": 173
+      },
+      "path": "data.csv",
+      "profiles": [
+        "maths/statistical_sample"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "certified.json",
+      "integrity": {
+        "sha256": "35be92fbb041144db7fac91678300ba6d7939298f6286a2c15eb86016c660548",
+        "size": 56
+      },
+      "path": "certified.json",
+      "profiles": [
+        "maths/statistical_sample"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "sample.json",
+      "integrity": {
+        "sha256": "e4f8bc731220d22a448184211442c5a691db53461f31e6d852727c8877a966e1",
+        "size": 57
+      },
+      "path": "sample.json",
+      "profiles": [
+        "maths/statistical_sample"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "NIST Statistical Reference Datasets NumAcc1"
+      }
+    ],
+    "conditions": "Review source terms before publication",
+    "license": "See cited source",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "revision": "Three observations and all three certified exact results",
+      "title": "NIST Statistical Reference Datasets NumAcc1",
+      "uri": "https://www.itl.nist.gov/div898/strd/univ/data/NumAcc1.dat"
+    }
+  ],
+  "title": "NIST certified numerical accuracy benchmark NumAcc1",
+  "version": "1"
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "graph",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "weight": {
+            "$ref": "sciforge_scalar.schema.json"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "weight"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "directed": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "nodes",
+    "edges",
+    "directed"
+  ],
+  "additionalProperties": false
+}

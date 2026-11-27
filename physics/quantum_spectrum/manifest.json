@@ -1,0 +1,58 @@
+{
+  "description": "Hydrogenic Coulomb levels, infinite nuclear mass, including spin degeneracy",
+  "id": "physics-quantum_spectrum",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "46b5471287c22f2192367aea728594fa606396fcac2661509bb1134a20b970a2",
+        "size": 15327
+      },
+      "path": "data.csv",
+      "profiles": [
+        "physics/quantum_spectrum"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Review source attribution before publication",
+    "license": "See SciForge and individual source notices",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Hydrogenic Coulomb levels, infinite nuclear mass, including spin degeneracy",
+    "parameters": {
+      "implementation": "dataset/src/physics.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:d60ea8995b2f69a31b70e053d9739c0235b623400da46d043f764ac3ecd968f1",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/physics.rs"
+    }
+  ],
+  "title": "physics/quantum_spectrum",
+  "version": "1"
+}

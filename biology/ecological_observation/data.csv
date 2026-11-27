@@ -1,0 +1,25 @@
+date,detection,event_id,method,site,taxon_id
+2020-04-01,present,virtual-quadrat-1,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-02,present,virtual-quadrat-2,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-03,present,virtual-quadrat-3,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-04,present,virtual-quadrat-4,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-05,present,virtual-quadrat-5,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-06,present,virtual-quadrat-6,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-07,present,virtual-quadrat-7,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-08,present,virtual-quadrat-8,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-09,present,virtual-quadrat-9,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-10,present,virtual-quadrat-10,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-11,absent,virtual-quadrat-11,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-12,present,virtual-quadrat-12,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-13,present,virtual-quadrat-13,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-14,present,virtual-quadrat-14,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-15,present,virtual-quadrat-15,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-16,present,virtual-quadrat-16,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-17,present,virtual-quadrat-17,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-18,present,virtual-quadrat-18,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-19,present,virtual-quadrat-19,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-20,present,virtual-quadrat-20,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-21,present,virtual-quadrat-21,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-22,absent,virtual-quadrat-22,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-23,present,virtual-quadrat-23,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702
+2020-04-24,present,virtual-quadrat-24,complete enumeration of simulated quadrat,model garden,NCBITaxon:3702

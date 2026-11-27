@@ -1,0 +1,2 @@
+domain,integrand_resource,measure,weights_resource
+"[0,9]",integrand.json,dx,rule.json

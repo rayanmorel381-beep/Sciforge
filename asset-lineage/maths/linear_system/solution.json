@@ -1,0 +1,1 @@
+{"/values":{"component":"","domain":"Maths","format":"Vector","operation":"conjugate_gradient","parameters":{"a":{"col_idx":[0,1,0,1,2,1,2],"cols":3,"row_ptr":[0,2,5,7],"rows":3,"values":[4.0,-1.0,-1.0,4.0,-1.0,-1.0,3.0]},"b":{"vector":[2.0,4.0,7.0]},"max_iter":{"integer":100},"tol":1e-14}}}

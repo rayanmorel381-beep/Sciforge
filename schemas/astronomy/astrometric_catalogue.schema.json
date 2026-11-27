@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "astronomy/astrometric_catalogue",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ra": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "dec": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "epoch": {
+      "$ref": "../time_reference.schema.json"
+    },
+    "parallax": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "proper_motion_ra": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "proper_motion_dec": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "ra_convention": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uncertainty": {
+      "$ref": "../uncertainty.schema.json"
+    }
+  },
+  "required": [
+    "source_id",
+    "ra",
+    "dec",
+    "epoch",
+    "parallax",
+    "proper_motion_ra",
+    "proper_motion_dec",
+    "ra_convention",
+    "uncertainty"
+  ],
+  "additionalProperties": false
+}

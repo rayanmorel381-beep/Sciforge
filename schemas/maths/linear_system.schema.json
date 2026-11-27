@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "maths/linear_system",
+  "type": "object",
+  "properties": {
+    "matrix_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rhs_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "columns": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "preconditioner_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "solution_resource": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "matrix_resource",
+    "rhs_resource",
+    "rows",
+    "columns",
+    "properties"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,1 @@
+{"0":{"/tensor":{"component":"","domain":"Physics","format":"TensorOut","operation":"isotropic_voigt_stiffness","parameters":{"lambda":40000000000.0,"mu":40000000000.0}}},"1":{"/tensor":{"component":"","domain":"Physics","format":"TensorOut","operation":"isotropic_voigt_stiffness","parameters":{"lambda":35466700000.0,"mu":41433300000.0}}}}

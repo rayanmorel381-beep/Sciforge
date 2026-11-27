@@ -1,0 +1,55 @@
+{
+  "description": "EarthScope libmseed reference records decoded by SciForge",
+  "id": "geology-seismic_waveform",
+  "nature": "reference_table",
+  "production": "compiled",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "17388d2a900d22e9d598ab5465297c0d40f632f08d2cc1da2731841ba02dae04",
+        "size": 4323
+      },
+      "path": "data.csv",
+      "profiles": [
+        "geology/seismic_waveform"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Review source attribution before publication",
+    "license": "See SciForge and individual source notices",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "revision": "sha256:4e64334d5d9c92e0ecc62f565f9f2a1944229b7339df6523aafe8e9dac8bf73c",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/geology.rs"
+    },
+    {
+      "revision": "sha256:be74dc4421eac7deabc48a5305070cd4cac28091cfa40e47cda872928635798e",
+      "title": "Local scientific source",
+      "uri": "crates/lib/tests/data/reference-steim2.mseed3"
+    }
+  ],
+  "title": "geology/seismic_waveform",
+  "version": "1"
+}

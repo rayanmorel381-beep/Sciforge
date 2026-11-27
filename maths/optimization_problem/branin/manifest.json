@@ -1,0 +1,116 @@
+{
+  "description": "Branin-Hoo function",
+  "id": "maths-optimization_problem-branin",
+  "nature": "reference_table",
+  "production": "compiled",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "4ced40b9a5001780e580e2490c1c2a5390973b23f872dedc8d09dd205652aaa0",
+        "size": 272
+      },
+      "path": "data.csv",
+      "profiles": [
+        "maths/optimization_problem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "bounds.json",
+      "integrity": {
+        "sha256": "3477a0791cb08e43242f071dd111cda11bebed1dd395fe3d10028838a824f19b",
+        "size": 59
+      },
+      "path": "bounds.json",
+      "profiles": [
+        "maths/optimization_problem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "constraints.json",
+      "integrity": {
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "size": 2
+      },
+      "path": "constraints.json",
+      "profiles": [
+        "maths/optimization_problem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "minima.json",
+      "integrity": {
+        "sha256": "ace8a3d25084df5c5060cdc18a794f05e6f5a23c118df40b289b641c90ec48aa",
+        "size": 129
+      },
+      "path": "minima.json",
+      "profiles": [
+        "maths/optimization_problem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "Branin-Hoo function"
+      }
+    ],
+    "conditions": "Review source terms before publication",
+    "license": "See cited source",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "revision": "Published problem; local serialization",
+      "title": "Branin-Hoo function",
+      "uri": "https://www.sfu.ca/~ssurjano/branin.html"
+    }
+  ],
+  "title": "Branin-Hoo function",
+  "version": "1"
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "physics/tribology_measurement",
+  "type": "object",
+  "properties": {
+    "material_a": {
+      "type": "string",
+      "minLength": 1
+    },
+    "material_b": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lubricant": {
+      "type": "string",
+      "minLength": 1
+    },
+    "load": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "speed": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "temperature": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "geometry": {
+      "type": "string",
+      "minLength": 1
+    },
+    "friction_coefficient": {
+      "$ref": "../sciforge_scalar.schema.json"
+    },
+    "wear": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "material_a",
+    "material_b",
+    "lubricant",
+    "load",
+    "speed",
+    "temperature",
+    "geometry"
+  ],
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "friction_coefficient"
+      ]
+    },
+    {
+      "required": [
+        "wear"
+      ]
+    }
+  ]
+}

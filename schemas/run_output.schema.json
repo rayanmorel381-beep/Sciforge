@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SciForge hub RunOutput JSON representations",
+  "$defs": {
+    "Scalar": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "Integer": {
+      "type": "integer"
+    },
+    "Null": {
+      "type": "null"
+    },
+    "Text": {
+      "type": "string"
+    },
+    "Boolean": {
+      "type": "boolean"
+    },
+    "Pair": {
+      "type": "array",
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "Triple": {
+      "type": "array",
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "Vector": {
+      "type": "array",
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "IntVector": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "PairVec": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "Matrix": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "Complex": {
+      "type": "object",
+      "properties": {
+        "re": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "im": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "re",
+        "im"
+      ],
+      "additionalProperties": false
+    },
+    "ComplexVector": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "re": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "im": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "re",
+          "im"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ComplexMatrix": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "re": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "im": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "re",
+            "im"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "PolynomialOut": {
+      "type": "array",
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "TensorOut": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "required": [
+        "data",
+        "shape"
+      ],
+      "additionalProperties": false
+    },
+    "SparseOut": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "row_ptr": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "col_idx": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "required": [
+        "rows",
+        "cols",
+        "row_ptr",
+        "col_idx",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "TimeSeries": {
+      "type": "object",
+      "properties": {
+        "times": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "required": [
+        "times",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "Record": {
+      "type": "object"
+    },
+    "List": {
+      "type": "array"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/Scalar"
+    },
+    {
+      "$ref": "#/$defs/Integer"
+    },
+    {
+      "$ref": "#/$defs/Null"
+    },
+    {
+      "$ref": "#/$defs/Text"
+    },
+    {
+      "$ref": "#/$defs/Boolean"
+    },
+    {
+      "$ref": "#/$defs/Pair"
+    },
+    {
+      "$ref": "#/$defs/Triple"
+    },
+    {
+      "$ref": "#/$defs/Vector"
+    },
+    {
+      "$ref": "#/$defs/IntVector"
+    },
+    {
+      "$ref": "#/$defs/PairVec"
+    },
+    {
+      "$ref": "#/$defs/Matrix"
+    },
+    {
+      "$ref": "#/$defs/Complex"
+    },
+    {
+      "$ref": "#/$defs/ComplexVector"
+    },
+    {
+      "$ref": "#/$defs/ComplexMatrix"
+    },
+    {
+      "$ref": "#/$defs/PolynomialOut"
+    },
+    {
+      "$ref": "#/$defs/TensorOut"
+    },
+    {
+      "$ref": "#/$defs/SparseOut"
+    },
+    {
+      "$ref": "#/$defs/TimeSeries"
+    },
+    {
+      "$ref": "#/$defs/Record"
+    },
+    {
+      "$ref": "#/$defs/List"
+    }
+  ]
+}

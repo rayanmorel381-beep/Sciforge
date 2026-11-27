@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chemistry/heat_capacity_curve",
+  "type": "object",
+  "properties": {
+    "species": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "temperature": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "heat_capacity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "basis": {
+      "enum": [
+        "molar",
+        "mass"
+      ]
+    }
+  },
+  "required": [
+    "species",
+    "phase",
+    "temperature",
+    "heat_capacity",
+    "basis"
+  ],
+  "additionalProperties": false
+}

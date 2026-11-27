@@ -1,0 +1,3 @@
+base,coverage,layer,method,vertical
+"{""unit"":{""quantity_kind"":""length"",""symbol"":""m""},""value"":900.0}",0.5,1,prescribed idealized cloud fraction,"{""datum"":""virtual mean sea level"",""positive_direction"":""up""}"
+"{""unit"":{""quantity_kind"":""length"",""symbol"":""m""},""value"":3200.0}",0.25,2,prescribed idealized cloud fraction,"{""datum"":""virtual mean sea level"",""positive_direction"":""up""}"

@@ -1,0 +1,5 @@
+bottom,interpretation,layer_index,lithology,sample_id,site,top
+"{""unit"":{""quantity_kind"":""length"",""symbol"":""ft""},""value"":55.6}",sampled interval only; gaps are unsampled,1,shale,B3V,Bond Creek core hole,"{""unit"":{""quantity_kind"":""length"",""symbol"":""ft""},""value"":55.2}"
+"{""unit"":{""quantity_kind"":""length"",""symbol"":""ft""},""value"":71.5}",sampled interval only; gaps are unsampled,2,shale,B4V,Bond Creek core hole,"{""unit"":{""quantity_kind"":""length"",""symbol"":""ft""},""value"":70.8}"
+"{""unit"":{""quantity_kind"":""length"",""symbol"":""ft""},""value"":87.0}",sampled interval only; gaps are unsampled,3,sandstone,B6V,Bond Creek core hole,"{""unit"":{""quantity_kind"":""length"",""symbol"":""ft""},""value"":86.5}"
+"{""unit"":{""quantity_kind"":""length"",""symbol"":""ft""},""value"":95.9}",sampled interval only; gaps are unsampled,4,Lennox coal,B7H,Bond Creek core hole,"{""unit"":{""quantity_kind"":""length"",""symbol"":""ft""},""value"":95.4}"

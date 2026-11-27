@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "geology/drainage_network",
+  "type": "object",
+  "properties": {
+    "reach_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "upstream": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "downstream": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "length": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "slope": {
+      "$ref": "../sciforge_scalar.schema.json"
+    },
+    "drainage_area": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "basin_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "reach_id",
+    "upstream",
+    "downstream",
+    "length",
+    "slope",
+    "drainage_area",
+    "basin_id"
+  ],
+  "additionalProperties": false
+}

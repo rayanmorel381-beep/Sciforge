@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "meteorology/forecast_grid",
+  "type": "object",
+  "properties": {
+    "grid_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variable": {
+      "type": "string",
+      "minLength": 1
+    },
+    "field_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "$ref": "../quantity_unit.schema.json"
+    },
+    "initialized": {
+      "$ref": "../time_reference.schema.json"
+    },
+    "lead_time": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "valid_time": {
+      "$ref": "../time_reference.schema.json"
+    }
+  },
+  "required": [
+    "grid_resource",
+    "variable",
+    "field_resource",
+    "unit",
+    "initialized",
+    "lead_time",
+    "valid_time"
+  ],
+  "additionalProperties": false
+}

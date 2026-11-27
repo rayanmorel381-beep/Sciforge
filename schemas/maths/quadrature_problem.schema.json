@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "maths/quadrature_problem",
+  "type": "object",
+  "properties": {
+    "domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "integrand_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "measure": {
+      "type": "string",
+      "minLength": 1
+    },
+    "weights_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "singularities": {
+      "type": "array",
+      "items": {
+        "$ref": "../sciforge_scalar.schema.json"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "domain",
+    "integrand_resource",
+    "measure"
+  ],
+  "additionalProperties": false
+}

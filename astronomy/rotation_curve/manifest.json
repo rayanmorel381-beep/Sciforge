@@ -1,0 +1,58 @@
+{
+  "description": "Circular test particles orbiting a point mass with GM=4.30091e5 kpc (km/s)^2",
+  "id": "astronomy-rotation_curve",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "e0363c70e4bfca4383e33b4c706433540657df42ea177cb235ad427b1e2656ad",
+        "size": 37227
+      },
+      "path": "data.csv",
+      "profiles": [
+        "astronomy/rotation_curve"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Review source attribution before publication",
+    "license": "See SciForge and individual source notices",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Circular test particles orbiting a point mass with GM=4.30091e5 kpc (km/s)^2",
+    "parameters": {
+      "implementation": "dataset/src/astronomy.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:b75ed9d370a381920d71beafd17c93eacabf96ea6e128bab434fbe5df267dfa1",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/astronomy.rs"
+    }
+  ],
+  "title": "astronomy/rotation_curve",
+  "version": "1"
+}

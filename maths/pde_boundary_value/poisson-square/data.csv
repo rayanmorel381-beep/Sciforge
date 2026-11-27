@@ -1,0 +1,2 @@
+boundary_conditions_resource,coefficients,equation,mesh_resource
+boundary.json,"{""f"":-6}",-laplacian(u)=f,mesh.json

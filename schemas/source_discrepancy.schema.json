@@ -1,0 +1,354 @@
+{
+  "type": "object",
+  "properties": {
+    "classification": {
+      "enum": [
+        "source_inconsistent"
+      ]
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quantity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formula": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "allOf": [
+              {
+                "$ref": "sciforge_scalar.schema.json"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calculated": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "allOf": [
+                {
+                  "$ref": "sciforge_scalar.schema.json"
+                }
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "published": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "allOf": [
+                {
+                  "$ref": "sciforge_scalar.schema.json"
+                }
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "absolute_tolerance": {
+          "type": "number",
+          "allOf": [
+            {
+              "$ref": "sciforge_scalar.schema.json"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "subject",
+        "calculated",
+        "published",
+        "absolute_tolerance",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "corroboration": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calculated": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "allOf": [
+                {
+                  "$ref": "sciforge_scalar.schema.json"
+                }
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "published": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "allOf": [
+                {
+                  "$ref": "sciforge_scalar.schema.json"
+                }
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "absolute_tolerance": {
+          "type": "number",
+          "allOf": [
+            {
+              "$ref": "sciforge_scalar.schema.json"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "subject",
+        "calculated",
+        "published",
+        "absolute_tolerance",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "positive_control": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calculated": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "allOf": [
+                {
+                  "$ref": "sciforge_scalar.schema.json"
+                }
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "published": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "allOf": [
+                {
+                  "$ref": "sciforge_scalar.schema.json"
+                }
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "absolute_tolerance": {
+          "type": "number",
+          "allOf": [
+            {
+              "$ref": "sciforge_scalar.schema.json"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "subject",
+        "calculated",
+        "published",
+        "absolute_tolerance",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "counterfactual": {
+      "type": "object",
+      "properties": {
+        "assumption": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implied": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "allOf": [
+                {
+                  "$ref": "sciforge_scalar.schema.json"
+                }
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "published": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "allOf": [
+                {
+                  "$ref": "sciforge_scalar.schema.json"
+                }
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "assumption",
+        "implied",
+        "published"
+      ],
+      "additionalProperties": false
+    },
+    "conclusion": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "classification",
+    "subject",
+    "quantity",
+    "source",
+    "source_locator",
+    "formula",
+    "inputs",
+    "comparison",
+    "corroboration",
+    "positive_control",
+    "counterfactual",
+    "conclusion"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Replayed evidence attributing a discrepancy to a published source"
+}

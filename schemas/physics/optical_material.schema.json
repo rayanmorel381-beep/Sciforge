@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "physics/optical_material",
+  "type": "object",
+  "properties": {
+    "material": {
+      "type": "string",
+      "minLength": 1
+    },
+    "wavelength": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "refractive_index": {
+      "$ref": "../sciforge_scalar.schema.json"
+    },
+    "extinction_coefficient": {
+      "$ref": "../sciforge_scalar.schema.json"
+    },
+    "temperature": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "sign_convention": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "material",
+    "wavelength",
+    "refractive_index",
+    "extinction_coefficient",
+    "temperature",
+    "sign_convention"
+  ],
+  "additionalProperties": false
+}

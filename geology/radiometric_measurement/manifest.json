@@ -1,0 +1,58 @@
+{
+  "description": "Closed-system carbon-14 fraction remaining; 5730 year half-life",
+  "id": "geology-radiometric_measurement",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "0aa0819238b160625d86e3a61334a800bc7cd5cee0a7e696eee50646ef6836e0",
+        "size": 13931
+      },
+      "path": "data.csv",
+      "profiles": [
+        "geology/radiometric_measurement"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Review source attribution before publication",
+    "license": "See SciForge and individual source notices",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Closed-system carbon-14 fraction remaining; 5730 year half-life",
+    "parameters": {
+      "implementation": "dataset/src/geology.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:4e64334d5d9c92e0ecc62f565f9f2a1944229b7339df6523aafe8e9dac8bf73c",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/geology.rs"
+    }
+  ],
+  "title": "geology/radiometric_measurement",
+  "version": "1"
+}

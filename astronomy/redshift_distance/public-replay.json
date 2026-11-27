@@ -1,0 +1,1 @@
+[{"case":"Flat Lambda-CDM luminosity distance at z=1 without radiation","inputs":{"h0":70.0,"omega_de":0.7,"omega_k":0.0,"omega_m":0.3,"omega_r":0.0,"z":1.0},"operation":"luminosity_distance_general","result":6607.657611774926,"source":"https://bdyne.us/tools/flat-lcdm-cosmological-distances/","unit":"Mpc"}]

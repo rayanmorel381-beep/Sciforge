@@ -1,0 +1,85 @@
+{
+  "description": "Real symmetric manufactured operator",
+  "id": "maths-eigenproblem",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "d2e7de0bddb4ae8b5b3a037218781cb287dc83f6c36cb2ec30ff39c9f19060c8",
+        "size": 93
+      },
+      "path": "data.csv",
+      "profiles": [
+        "maths/eigenproblem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "matrix.json",
+      "integrity": {
+        "sha256": "92d682c2e0d093dc5ee9c0f603b8831ccda6bb17fdc7cf6a48bd4d46cb0ef8af",
+        "size": 164
+      },
+      "path": "matrix.json",
+      "profiles": [
+        "maths/eigenproblem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Review source attribution before publication",
+    "license": "See SciForge and individual source notices",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Real symmetric manufactured operator",
+    "parameters": {
+      "implementation": "dataset/src/maths.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:5d53eb76eb2572ef310e638115aa5680be246576d5a24bc63fec6c4dc56a9a3d",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/maths.rs"
+    },
+    {
+      "revision": "sha256:1235ca18027748f71a38567c292c37764f4d0fbee2354dcfafadf98c83f9786d",
+      "title": "Local scientific source",
+      "uri": "crates/lib/tests/data/dataset_cases/matrix.json"
+    }
+  ],
+  "title": "maths/eigenproblem",
+  "version": "1"
+}

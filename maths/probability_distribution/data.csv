@@ -1,0 +1,20 @@
+dimension,family,normalization,parameters,support,table_resource
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.05}",integers 0 through 20,binomial-1.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.1}",integers 0 through 20,binomial-2.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.15}",integers 0 through 20,binomial-3.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.2}",integers 0 through 20,binomial-4.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.25}",integers 0 through 20,binomial-5.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.3}",integers 0 through 20,binomial-6.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.35}",integers 0 through 20,binomial-7.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.4}",integers 0 through 20,binomial-8.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.45}",integers 0 through 20,binomial-9.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.5}",integers 0 through 20,binomial-10.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.55}",integers 0 through 20,binomial-11.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.6}",integers 0 through 20,binomial-12.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.65}",integers 0 through 20,binomial-13.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.7}",integers 0 through 20,binomial-14.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.75}",integers 0 through 20,binomial-15.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.8}",integers 0 through 20,binomial-16.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.85}",integers 0 through 20,binomial-17.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.9}",integers 0 through 20,binomial-18.json
+1,binomial,probability mass sums to one,"{""n"":20,""p"":0.95}",integers 0 through 20,binomial-19.json

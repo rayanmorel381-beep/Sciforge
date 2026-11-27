@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "astronomy/orbital_elements",
+  "type": "object",
+  "properties": {
+    "body": {
+      "type": "string",
+      "minLength": 1
+    },
+    "centre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "epoch": {
+      "$ref": "../time_reference.schema.json"
+    },
+    "frame": {
+      "$ref": "../coordinate_reference.schema.json"
+    },
+    "semimajor_axis": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "eccentricity": {
+      "$ref": "../sciforge_scalar.schema.json"
+    },
+    "inclination": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "ascending_node": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "periapsis_argument": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "anomaly": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "anomaly_type": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "body",
+    "centre",
+    "epoch",
+    "frame",
+    "semimajor_axis",
+    "eccentricity",
+    "inclination",
+    "ascending_node",
+    "periapsis_argument",
+    "anomaly",
+    "anomaly_type"
+  ],
+  "additionalProperties": false
+}

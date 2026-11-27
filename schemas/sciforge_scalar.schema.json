@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SciForge finite RunOutput::Scalar (f64)",
+  "type": "number",
+  "minimum": -1.7976931348623157e+308,
+  "maximum": 1.7976931348623157e+308,
+  "allOf": [
+    {
+      "$ref": "run_output.schema.json#/$defs/Scalar"
+    }
+  ]
+}

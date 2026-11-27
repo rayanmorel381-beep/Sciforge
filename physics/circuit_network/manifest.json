@@ -1,0 +1,239 @@
+{
+  "description": "Unloaded divider and OpenStax three-resistor series example",
+  "id": "physics-circuit_network",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "components.json",
+      "integrity": {
+        "sha256": "a0c10a590504b5a0cc1f8c8db13b55e79b0f654df0f525939b8f955d5074d16e",
+        "size": 41
+      },
+      "path": "components.json",
+      "profiles": [
+        "physics/circuit_network"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "connections.json",
+      "integrity": {
+        "sha256": "f7c9a78ad8f00b00b85a27787c3dbf260ed917b5c7603802be6b5af8fa162a37",
+        "size": 36
+      },
+      "path": "connections.json",
+      "profiles": [
+        "physics/circuit_network"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "604925c6689e48fd3c5d7e14b9020461d77579cea3a24aa045c6a4ae00446748",
+        "size": 1146
+      },
+      "path": "data.csv",
+      "profiles": [
+        "physics/circuit_network"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "nodes.json",
+      "integrity": {
+        "sha256": "038ae4b1a11acf37365d2141c458d0bfd94679d6d59667657c7f786b3de15322",
+        "size": 16
+      },
+      "path": "nodes.json",
+      "profiles": [
+        "physics/circuit_network"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "openstax-components.json",
+      "integrity": {
+        "sha256": "cc5535a53e5fcd6eeb3ed883f9e21c146f8b7570b4bbb996f6406d0990506724",
+        "size": 53
+      },
+      "path": "openstax-components.json",
+      "profiles": [
+        "physics/circuit_network"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "openstax-connections.json",
+      "integrity": {
+        "sha256": "ccffba185aaf1f64a9f862b27ebcff19a53e3a1b36cb327c5284bd7ba3446fff",
+        "size": 47
+      },
+      "path": "openstax-connections.json",
+      "profiles": [
+        "physics/circuit_network"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "openstax-nodes.json",
+      "integrity": {
+        "sha256": "f63c5a1a25f027eb738496fb82210da0342d9fad86fd7b5076462f4a1c43c6c3",
+        "size": 18
+      },
+      "path": "openstax-nodes.json",
+      "profiles": [
+        "physics/circuit_network"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "openstax-sources.json",
+      "integrity": {
+        "sha256": "cc982d8f8c1ec106e2e26fb8ac9c27d0cd36e0aba3227d9ae6bbe81f1cff9fbe",
+        "size": 36
+      },
+      "path": "openstax-sources.json",
+      "profiles": [
+        "physics/circuit_network"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "sources.json",
+      "integrity": {
+        "sha256": "baf245b1fab80e993d313a4c5b856679d04819b3044b73602fcaa4522d6e4f70",
+        "size": 36
+      },
+      "path": "sources.json",
+      "profiles": [
+        "physics/circuit_network"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Review source attribution before publication",
+    "license": "See SciForge and individual source notices",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Unloaded divider and OpenStax three-resistor series example",
+    "parameters": {
+      "implementation": "dataset/src/physics.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:d60ea8995b2f69a31b70e053d9739c0235b623400da46d043f764ac3ecd968f1",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/physics.rs"
+    },
+    {
+      "revision": "Physics section 19.2",
+      "title": "Calculation of equivalent resistance",
+      "uri": "https://openstax.org/books/physics/pages/19-2-series-circuits"
+    }
+  ],
+  "title": "physics/circuit_network",
+  "version": "1"
+}

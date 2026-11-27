@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sequence",
+  "type": "object",
+  "properties": {
+    "element_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "ordering": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "element_type",
+    "elements",
+    "ordering"
+  ],
+  "additionalProperties": false
+}

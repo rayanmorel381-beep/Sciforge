@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dense_array",
+  "type": "object",
+  "properties": {
+    "shape": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 0
+    },
+    "values": {
+      "type": "array",
+      "items": {
+        "$ref": "sciforge_scalar.schema.json"
+      },
+      "minItems": 1
+    },
+    "order": {
+      "enum": [
+        "C",
+        "F"
+      ]
+    }
+  },
+  "required": [
+    "shape",
+    "values",
+    "order"
+  ],
+  "additionalProperties": false
+}

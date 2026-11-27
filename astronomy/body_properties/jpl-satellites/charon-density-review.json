@@ -1,0 +1,9 @@
+{
+  "body": "Charon",
+  "independent_density_g_cm3": 1.702,
+  "independent_source": "https://www.hou.usra.edu/meetings/lpsc2016/pdf/2176.pdf",
+  "independent_uncertainty_g_cm3": 0.021,
+  "jpl_g_cm3": 1.853,
+  "jpl_sigma_g_cm3": 0.004,
+  "status": "JPL density column inconsistent with GM and mean radius; excluded as validation target"
+}

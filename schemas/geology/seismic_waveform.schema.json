@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "geology/seismic_waveform",
+  "type": "object",
+  "properties": {
+    "station": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "start": {
+      "$ref": "../time_reference.schema.json"
+    },
+    "sampling_rate": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "$ref": "../sciforge_scalar.schema.json"
+      },
+      "minItems": 1
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "correction_state": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "station",
+    "channel",
+    "start",
+    "sampling_rate",
+    "samples",
+    "gaps",
+    "correction_state"
+  ],
+  "additionalProperties": false
+}

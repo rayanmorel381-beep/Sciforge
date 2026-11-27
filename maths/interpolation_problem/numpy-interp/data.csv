@@ -1,0 +1,2 @@
+axis_units,dimension,distinct,domain,nodes_resource,ordered,values_resource
+"[""1""]",1,true,"[1,3], constant endpoint extension",nodes.json,true,values.json

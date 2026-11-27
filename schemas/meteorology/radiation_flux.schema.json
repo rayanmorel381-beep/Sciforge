@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "meteorology/radiation_flux",
+  "type": "object",
+  "properties": {
+    "flux_w_m2": {
+      "$ref": "../sciforge_scalar.schema.json"
+    },
+    "spectral_band": {
+      "type": "string",
+      "minLength": 1
+    },
+    "positive_direction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "surface_orientation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "averaging_interval": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "flux_w_m2",
+    "spectral_band",
+    "positive_direction",
+    "surface_orientation",
+    "averaging_interval"
+  ],
+  "additionalProperties": false
+}

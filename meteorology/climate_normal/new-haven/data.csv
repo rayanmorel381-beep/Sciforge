@@ -1,0 +1,3 @@
+location,minimum_coverage,reference_period,season,statistic,value,variable
+"New Haven, Connecticut",1,1912–1941,annual,arithmetic mean of thirty annual mean temperatures,"{""unit"":{""quantity_kind"":""temperature"",""symbol"":""degF""},""value"":50.50666666666667}",air temperature
+"New Haven, Connecticut",1,1942–1971,annual,arithmetic mean of thirty annual mean temperatures,"{""unit"":{""quantity_kind"":""temperature"",""symbol"":""degF""},""value"":51.81333333333333}",air temperature

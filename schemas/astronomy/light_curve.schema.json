@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "astronomy/light_curve",
+  "type": "object",
+  "properties": {
+    "instant": {
+      "$ref": "../time_reference.schema.json"
+    },
+    "band": {
+      "type": "string",
+      "minLength": 1
+    },
+    "measurement": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "uncertainty": {
+      "$ref": "../uncertainty.schema.json"
+    },
+    "exposure": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "photometric_system": {
+      "type": "string",
+      "minLength": 1
+    },
+    "time_correction": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "instant",
+    "band",
+    "measurement",
+    "uncertainty",
+    "exposure",
+    "photometric_system",
+    "time_correction"
+  ],
+  "additionalProperties": false
+}

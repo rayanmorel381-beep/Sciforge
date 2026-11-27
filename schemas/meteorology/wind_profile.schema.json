@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "meteorology/wind_profile",
+  "type": "object",
+  "properties": {
+    "level": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "wind": {
+      "type": "object",
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "../sciforge_scalar.schema.json"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "components",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "frame": {
+      "$ref": "../coordinate_reference.schema.json"
+    },
+    "direction_convention": {
+      "enum": [
+        "from",
+        "towards"
+      ]
+    }
+  },
+  "required": [
+    "level",
+    "wind",
+    "frame",
+    "direction_convention"
+  ],
+  "additionalProperties": false
+}

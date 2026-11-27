@@ -1,0 +1,85 @@
+{
+  "description": "Gaussian absorption band centred at 500 nm; sigma 10 nm",
+  "id": "chemistry-spectrum",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "bk7-transmission.json",
+      "integrity": {
+        "sha256": "d4603a269233400ff656940e75fd4f0d8b147aee4167e46e695a619202349cc9",
+        "size": 4779
+      },
+      "path": "bk7-transmission.json",
+      "profiles": [
+        "chemistry/spectrum"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "04682ae9a5b86bd909033024e55cf800f5677f8fbe9d8fbcab85f722aa9eee69",
+        "size": 36136
+      },
+      "path": "data.csv",
+      "profiles": [
+        "chemistry/spectrum"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Review source attribution before publication",
+    "license": "See SciForge and individual source notices",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Gaussian absorption band centred at 500 nm; sigma 10 nm",
+    "parameters": {
+      "implementation": "dataset/src/chemistry.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:fdf7d8fb398c8c30721ada5bf6a13be913df242c6d75b573a9c79b4f01abd44d",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/chemistry.rs"
+    },
+    {
+      "revision": "Glass code 517642.251, 10 and 25 mm columns",
+      "title": "SCHOTT N-BK7 internal transmittance",
+      "uri": "https://us.shop.schott.com/advanced-optics/en/Optical-Glass/SCHOTT-N-BK7/c/glass-SCHOTT%20N-BK7%C2%AE"
+    }
+  ],
+  "title": "chemistry/spectrum",
+  "version": "1"
+}

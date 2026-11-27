@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "astronomy/redshift_distance",
+  "type": "object",
+  "properties": {
+    "object": {
+      "type": "string",
+      "minLength": 1
+    },
+    "redshift": {
+      "$ref": "../sciforge_scalar.schema.json"
+    },
+    "distance": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "distance_type": {
+      "enum": [
+        "luminosity",
+        "angular_diameter",
+        "comoving"
+      ]
+    },
+    "uncertainty": {
+      "$ref": "../uncertainty.schema.json"
+    },
+    "cosmology": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "object",
+    "redshift",
+    "distance",
+    "distance_type",
+    "uncertainty"
+  ],
+  "additionalProperties": false
+}

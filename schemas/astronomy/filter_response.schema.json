@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "astronomy/filter_response",
+  "type": "object",
+  "properties": {
+    "coordinate": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "response": {
+      "$ref": "../sciforge_scalar.schema.json"
+    },
+    "weighting": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalization": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "coordinate",
+    "response",
+    "weighting",
+    "normalization"
+  ],
+  "additionalProperties": false
+}

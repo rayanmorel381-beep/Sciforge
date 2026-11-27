@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "missing_value",
+  "type": "object",
+  "properties": {
+    "meaning": {
+      "enum": [
+        "missing",
+        "not_sampled",
+        "below_detection",
+        "above_range"
+      ]
+    },
+    "token": {
+      "type": "string",
+      "minLength": 1
+    },
+    "threshold": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "meaning"
+  ],
+  "additionalProperties": false
+}

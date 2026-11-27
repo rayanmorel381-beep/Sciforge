@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "geology/rock_composition",
+  "type": "object",
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lithology": {
+      "type": "string",
+      "minLength": 1
+    },
+    "analyte": {
+      "type": "string",
+      "minLength": 1
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "detection_limit": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "normalization": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "sample_id",
+    "lithology",
+    "analyte",
+    "content",
+    "method",
+    "detection_limit",
+    "normalization"
+  ],
+  "additionalProperties": false
+}

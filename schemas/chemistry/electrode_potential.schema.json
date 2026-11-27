@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chemistry/electrode_potential",
+  "type": "object",
+  "properties": {
+    "half_reaction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "potential": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "reference_electrode": {
+      "type": "string",
+      "minLength": 1
+    },
+    "temperature": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "conditions": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "half_reaction",
+    "potential",
+    "reference_electrode",
+    "temperature",
+    "conditions"
+  ],
+  "additionalProperties": false
+}

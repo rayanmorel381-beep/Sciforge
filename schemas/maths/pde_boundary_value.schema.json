@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "maths/pde_boundary_value",
+  "type": "object",
+  "properties": {
+    "mesh_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "equation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coefficients": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "../sciforge_scalar.schema.json"
+      }
+    },
+    "boundary_conditions_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "initial_state_resource": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "mesh_resource",
+    "equation",
+    "coefficients",
+    "boundary_conditions_resource"
+  ],
+  "additionalProperties": false
+}

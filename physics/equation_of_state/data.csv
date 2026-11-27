@@ -1,0 +1,2 @@
+domain,independent_variables,phase,property_table_resource,substance,thermodynamic_reference
+250–350 K; 0.001–0.010 m3,"[""temperature_K"",""volume_m3""]",gas,table.json,ideal gas,absolute pressure and temperature

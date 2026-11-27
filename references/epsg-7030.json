@@ -1,0 +1,8 @@
+{
+  "authority": "EPSG",
+  "code": 7030,
+  "release": "v12.004",
+  "name": "WGS 84",
+  "semi_major_axis_m": 6378137.0,
+  "inverse_flattening": 298.257223563
+}

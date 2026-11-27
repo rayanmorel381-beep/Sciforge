@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "astronomy/body_properties",
+  "type": "object",
+  "properties": {
+    "body": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mass": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "gravitational_parameter": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "radius": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "radius_type": {
+      "enum": [
+        "mean",
+        "nominal",
+        "equatorial",
+        "polar"
+      ]
+    },
+    "shape": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rotation_period": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "parent_body": {
+      "type": "string"
+    },
+    "gm_status": {
+      "enum": [
+        "published upper bound",
+        "tabulated zero without a density estimate"
+      ]
+    },
+    "gravitational_parameter_upper_bound": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "body",
+    "radius",
+    "radius_type",
+    "shape"
+  ],
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "mass"
+      ]
+    },
+    {
+      "required": [
+        "gravitational_parameter"
+      ]
+    },
+    {
+      "required": [
+        "parent_body",
+        "gravitational_parameter_upper_bound",
+        "gm_status"
+      ],
+      "properties": {
+        "gm_status": {
+          "enum": [
+            "published upper bound"
+          ]
+        }
+      }
+    },
+    {
+      "required": [
+        "parent_body",
+        "gm_status"
+      ],
+      "properties": {
+        "gm_status": {
+          "enum": [
+            "tabulated zero without a density estimate"
+          ]
+        }
+      }
+    }
+  ],
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": [
+            "parent_body"
+          ]
+        },
+        {
+          "required": [
+            "rotation_period"
+          ]
+        }
+      ]
+    }
+  ]
+}

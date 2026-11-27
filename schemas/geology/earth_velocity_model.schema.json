@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "geology/earth_velocity_model",
+  "type": "object",
+  "properties": {
+    "depth_km": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1.7976931348623157e+308,
+      "allOf": [
+        {
+          "$ref": "../sciforge_scalar.schema.json"
+        }
+      ]
+    },
+    "vp_km_s": {
+      "type": "number",
+      "minimum": -1.7976931348623157e+308,
+      "maximum": 1.7976931348623157e+308,
+      "exclusiveMinimum": 0,
+      "allOf": [
+        {
+          "$ref": "../sciforge_scalar.schema.json"
+        }
+      ]
+    },
+    "vs_km_s": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1.7976931348623157e+308,
+      "allOf": [
+        {
+          "$ref": "../sciforge_scalar.schema.json"
+        }
+      ]
+    },
+    "density": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "interface_side": {
+      "enum": [
+        "above",
+        "below",
+        "interior"
+      ]
+    }
+  },
+  "required": [
+    "depth_km",
+    "vp_km_s",
+    "vs_km_s",
+    "interface_side"
+  ],
+  "additionalProperties": false
+}

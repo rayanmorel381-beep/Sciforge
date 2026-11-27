@@ -1,0 +1,6 @@
+cycle,field_resource,grid_resource,lead_time,member_id,model
+"{""epoch"":""0"",""scale"":""elapsed hours""}",temperature-0.json,grid.json,"{""unit"":{""quantity_kind"":""time"",""symbol"":""h""},""value"":1.0}",0,"periodic temperature advection, u=2 m/s; field in K"
+"{""epoch"":""0"",""scale"":""elapsed hours""}",temperature-1.json,grid.json,"{""unit"":{""quantity_kind"":""time"",""symbol"":""h""},""value"":1.0}",1,"periodic temperature advection, u=2.2 m/s; field in K"
+"{""epoch"":""0"",""scale"":""elapsed hours""}",temperature-2.json,grid.json,"{""unit"":{""quantity_kind"":""time"",""symbol"":""h""},""value"":1.0}",2,"periodic temperature advection, u=2.4 m/s; field in K"
+"{""epoch"":""0"",""scale"":""elapsed hours""}",temperature-3.json,grid.json,"{""unit"":{""quantity_kind"":""time"",""symbol"":""h""},""value"":1.0}",3,"periodic temperature advection, u=2.6 m/s; field in K"
+"{""epoch"":""0"",""scale"":""elapsed hours""}",temperature-4.json,grid.json,"{""unit"":{""quantity_kind"":""time"",""symbol"":""h""},""value"":1.0}",4,"periodic temperature advection, u=2.8 m/s; field in K"

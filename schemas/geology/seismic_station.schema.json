@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "geology/seismic_station",
+  "type": "object",
+  "properties": {
+    "network": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "../sciforge_scalar.schema.json"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "components",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "orientation": {
+      "$ref": "../orientation_convention.schema.json"
+    },
+    "elevation": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "valid_from": {
+      "type": "string",
+      "minLength": 1
+    },
+    "valid_until": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dip_deg": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90,
+      "allOf": [
+        {
+          "$ref": "../sciforge_scalar.schema.json"
+        }
+      ]
+    }
+  },
+  "required": [
+    "network",
+    "station",
+    "channel",
+    "position",
+    "orientation",
+    "elevation",
+    "valid_from",
+    "valid_until"
+  ],
+  "additionalProperties": false
+}

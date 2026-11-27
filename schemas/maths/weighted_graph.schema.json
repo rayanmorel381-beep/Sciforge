@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "maths/weighted_graph",
+  "type": "object",
+  "properties": {
+    "graph": {
+      "$ref": "../graph.schema.json"
+    },
+    "weight_unit": {
+      "$ref": "../quantity_unit.schema.json"
+    },
+    "parallel_edges": {
+      "type": "boolean"
+    },
+    "self_loops": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "graph",
+    "weight_unit",
+    "parallel_edges",
+    "self_loops"
+  ],
+  "additionalProperties": false
+}

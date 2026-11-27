@@ -1,0 +1,58 @@
+{
+  "description": "Ideal dry air density at standard atmospheric pressure",
+  "id": "physics-material_property",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "cfdf459660b5e89e755d1606488ee0a9e4aeca163114739c2b154227b309de78",
+        "size": 11440
+      },
+      "path": "data.csv",
+      "profiles": [
+        "physics/material_property"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Review source attribution before publication",
+    "license": "See SciForge and individual source notices",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Ideal dry air density at standard atmospheric pressure",
+    "parameters": {
+      "implementation": "dataset/src/physics.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:d60ea8995b2f69a31b70e053d9739c0235b623400da46d043f764ac3ecd968f1",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/physics.rs"
+    }
+  ],
+  "title": "physics/material_property",
+  "version": "1"
+}

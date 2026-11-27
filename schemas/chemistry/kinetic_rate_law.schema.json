@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chemistry/kinetic_rate_law",
+  "type": "object",
+  "properties": {
+    "reaction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expression": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reaction_orders": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "../sciforge_scalar.schema.json"
+      }
+    },
+    "rate_constant": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "temperature_interval": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "reaction",
+    "expression",
+    "reaction_orders",
+    "rate_constant"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "biology/biostatistical_cohort_summary",
+  "type": "object",
+  "properties": {
+    "group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "population_definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sample_size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "variable": {
+      "type": "string",
+      "minLength": 1
+    },
+    "estimate": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "estimator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dispersion": {
+      "$ref": "../uncertainty.schema.json"
+    },
+    "denominator": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "group",
+    "population_definition",
+    "sample_size",
+    "variable",
+    "estimate",
+    "estimator",
+    "dispersion",
+    "denominator"
+  ],
+  "additionalProperties": false
+}

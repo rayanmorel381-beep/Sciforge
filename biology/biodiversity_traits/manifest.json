@@ -1,0 +1,58 @@
+{
+  "description": "Prescribed rosette diameter trajectory; illustrative model, no observed plant",
+  "id": "biology-biodiversity_traits",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "0507c5753e6e5defdabc5d0c956a8cc40152178ad2dbda013af01a920d51949a",
+        "size": 4396
+      },
+      "path": "data.csv",
+      "profiles": [
+        "biology/biodiversity_traits"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Review source attribution before publication",
+    "license": "See SciForge and individual source notices",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Prescribed rosette diameter trajectory; illustrative model, no observed plant",
+    "parameters": {
+      "implementation": "dataset/src/biology.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:353e13fb1c6a94b020585ce1e2815e9bd01da20782207bef324116f18b916672",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/biology.rs"
+    }
+  ],
+  "title": "biology/biodiversity_traits",
+  "version": "1"
+}

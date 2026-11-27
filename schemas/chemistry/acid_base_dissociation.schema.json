@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chemistry/acid_base_dissociation",
+  "type": "object",
+  "properties": {
+    "reaction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dissociation_step": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pka": {
+      "$ref": "../sciforge_scalar.schema.json"
+    },
+    "solvent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "temperature": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "ionic_strength": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "reaction",
+    "dissociation_step",
+    "pka",
+    "solvent",
+    "temperature"
+  ],
+  "additionalProperties": false
+}

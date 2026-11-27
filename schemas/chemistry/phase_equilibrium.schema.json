@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chemistry/phase_equilibrium",
+  "type": "object",
+  "properties": {
+    "mixture": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pressure": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "temperature": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "component_fractions": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "../sciforge_scalar.schema.json"
+      }
+    },
+    "basis": {
+      "enum": [
+        "mole",
+        "mass"
+      ]
+    }
+  },
+  "required": [
+    "mixture",
+    "pressure",
+    "temperature",
+    "phase",
+    "component_fractions",
+    "basis"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,2 @@
+bounds_resource,constraints_resource,objective,parameters,sense,variables
+bounds.json,constraints.json,(a-x)^2+b*(y-x^2)^2,"{""a"":1,""b"":100}",minimize,"[""x"",""y""]"

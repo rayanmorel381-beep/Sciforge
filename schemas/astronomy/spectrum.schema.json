@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "astronomy/spectrum",
+  "type": "object",
+  "properties": {
+    "coordinate": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "flux": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "resolution": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "quality": {
+      "$ref": "../quality_flag.schema.json"
+    },
+    "spectral_medium": {
+      "type": "string",
+      "minLength": 1
+    },
+    "velocity_frame": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "coordinate",
+    "flux",
+    "resolution",
+    "quality",
+    "spectral_medium",
+    "velocity_frame"
+  ],
+  "additionalProperties": false
+}

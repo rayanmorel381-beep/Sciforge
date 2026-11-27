@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chemistry/equilibrium_constant",
+  "type": "object",
+  "properties": {
+    "reaction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "temperature": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "value": {
+      "$ref": "../sciforge_scalar.schema.json"
+    },
+    "activity_convention": {
+      "type": "string",
+      "minLength": 1
+    },
+    "representation": {
+      "enum": [
+        "linear",
+        "log10",
+        "ln"
+      ]
+    }
+  },
+  "required": [
+    "reaction",
+    "temperature",
+    "value",
+    "activity_convention",
+    "representation"
+  ],
+  "additionalProperties": false
+}

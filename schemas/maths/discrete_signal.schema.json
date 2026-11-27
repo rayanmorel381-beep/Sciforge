@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "maths/discrete_signal",
+  "type": "object",
+  "properties": {
+    "real": {
+      "type": "array",
+      "items": {
+        "$ref": "../sciforge_scalar.schema.json"
+      },
+      "minItems": 1
+    },
+    "imaginary": {
+      "type": "array",
+      "items": {
+        "$ref": "../sciforge_scalar.schema.json"
+      },
+      "minItems": 1
+    },
+    "axis_step": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "fft_normalization": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "real",
+    "axis_step",
+    "gaps"
+  ],
+  "additionalProperties": false
+}

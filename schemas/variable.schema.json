@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "variable",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quantity_kind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "datatype": {
+      "enum": [
+        "f64",
+        "integer",
+        "boolean",
+        "string"
+      ]
+    },
+    "unit": {
+      "$ref": "quantity_unit.schema.json"
+    },
+    "missing": {
+      "$ref": "missing_value.schema.json"
+    },
+    "uncertainty": {
+      "$ref": "uncertainty.schema.json"
+    }
+  },
+  "required": [
+    "id",
+    "quantity_kind",
+    "datatype"
+  ],
+  "additionalProperties": false
+}

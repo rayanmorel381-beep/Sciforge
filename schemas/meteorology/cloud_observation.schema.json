@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "meteorology/cloud_observation",
+  "type": "object",
+  "properties": {
+    "layer": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "coverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "allOf": [
+        {
+          "$ref": "../sciforge_scalar.schema.json"
+        }
+      ]
+    },
+    "base": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "top": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "vertical": {
+      "$ref": "../vertical_reference.schema.json"
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "layer",
+    "coverage",
+    "base",
+    "vertical",
+    "method"
+  ],
+  "additionalProperties": false
+}

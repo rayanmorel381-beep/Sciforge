@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "geology/instrument_response",
+  "type": "object",
+  "properties": {
+    "channel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "sensitivity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "input_unit": {
+      "$ref": "../quantity_unit.schema.json"
+    },
+    "output_unit": {
+      "$ref": "../quantity_unit.schema.json"
+    },
+    "validity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference_frequency": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "channel",
+    "stages",
+    "sensitivity",
+    "input_unit",
+    "output_unit",
+    "validity"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "meteorology/climate_normal",
+  "type": "object",
+  "properties": {
+    "location": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variable": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference_period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "statistic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "season": {
+      "type": "string",
+      "minLength": 1
+    },
+    "minimum_coverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "allOf": [
+        {
+          "$ref": "../sciforge_scalar.schema.json"
+        }
+      ]
+    },
+    "value": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "location",
+    "variable",
+    "reference_period",
+    "statistic",
+    "season",
+    "minimum_coverage",
+    "value"
+  ],
+  "additionalProperties": false
+}

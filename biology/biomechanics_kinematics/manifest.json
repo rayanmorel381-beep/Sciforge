@@ -1,0 +1,63 @@
+{
+  "description": "SciForge synthetic horizontal impulse, synchronized laboratory frame",
+  "id": "biology-biomechanics_kinematics",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "eeef27c363ab6b7e230116e08df46295b97a20285f256486b8b63d366686347b",
+        "size": 1803
+      },
+      "path": "data.csv",
+      "profiles": [
+        "biology/biomechanics_kinematics"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Review source attribution before publication",
+    "license": "See SciForge and individual source notices",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "SciForge synthetic horizontal impulse, synchronized laboratory frame",
+    "parameters": {
+      "implementation": "dataset/src/biology.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:353e13fb1c6a94b020585ce1e2815e9bd01da20782207bef324116f18b916672",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/biology.rs"
+    },
+    {
+      "revision": "sha256:26683077359ed2f0e0e3ca40225633d34bc3ae56ff0bafa2dc6a936dd0be6f5b",
+      "title": "Local scientific source",
+      "uri": "crates/lib/tests/data/dataset_cases/kinematics.json"
+    }
+  ],
+  "title": "biology/biomechanics_kinematics",
+  "version": "1"
+}

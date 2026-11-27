@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "physics/quantum_spectrum",
+  "type": "object",
+  "properties": {
+    "system": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "type": "string",
+      "minLength": 1
+    },
+    "energy": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "../sciforge_scalar.schema.json"
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "energy_zero": {
+      "type": "string",
+      "minLength": 1
+    },
+    "degeneracy": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "quantum_numbers": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "../sciforge_scalar.schema.json"
+      }
+    }
+  },
+  "required": [
+    "system",
+    "level",
+    "energy",
+    "energy_zero",
+    "degeneracy",
+    "quantum_numbers"
+  ],
+  "additionalProperties": false
+}

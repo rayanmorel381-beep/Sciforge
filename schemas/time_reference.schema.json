@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "time_reference",
+  "type": "object",
+  "properties": {
+    "epoch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "epoch",
+    "scale"
+  ],
+  "additionalProperties": false
+}
