@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "geology/radiometric_measurement",
+  "type": "object",
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "isotope_ratio": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": "number",
+      "minimum": -1.7976931348623157e+308,
+      "maximum": 1.7976931348623157e+308
+    },
+    "uncertainty": {
+      "$ref": "../uncertainty.schema.json"
+    },
+    "correlation_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "constants_reference": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "sample_id",
+    "isotope_ratio",
+    "value",
+    "uncertainty",
+    "correction",
+    "constants_reference"
+  ],
+  "additionalProperties": false
+}

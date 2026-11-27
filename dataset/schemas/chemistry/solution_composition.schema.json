@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chemistry/solution_composition",
+  "type": "object",
+  "properties": {
+    "solution": {
+      "type": "string",
+      "minLength": 1
+    },
+    "solvent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "solute": {
+      "type": "string",
+      "minLength": 1
+    },
+    "concentration": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "concentration_basis": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "solution",
+    "solvent",
+    "solute",
+    "concentration",
+    "concentration_basis"
+  ],
+  "additionalProperties": false
+}

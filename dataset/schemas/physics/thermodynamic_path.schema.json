@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "physics/thermodynamic_path",
+  "type": "object",
+  "properties": {
+    "path_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state_index": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "state_variables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "minimum": -1.7976931348623157e+308,
+            "maximum": 1.7976931348623157e+308
+          },
+          "unit": {
+            "$ref": "../quantity_unit.schema.json"
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "heat": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "work": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sign_convention": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "path_id",
+    "state_index",
+    "state_variables",
+    "heat",
+    "work",
+    "basis",
+    "sign_convention"
+  ],
+  "additionalProperties": false
+}

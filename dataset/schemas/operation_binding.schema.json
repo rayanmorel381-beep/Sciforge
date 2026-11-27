@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "operation_binding",
+  "type": "object",
+  "properties": {
+    "operation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "crate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "crate_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resource_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "arguments": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "variable": {
+            "type": "string",
+            "minLength": 1
+          },
+          "select": {
+            "enum": [
+              "scalar",
+              "column",
+              "first",
+              "last"
+            ]
+          },
+          "conversion": {
+            "type": "object",
+            "properties": {
+              "from_unit": {
+                "$ref": "quantity_unit.schema.json"
+              },
+              "to_unit": {
+                "$ref": "quantity_unit.schema.json"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": -1.7976931348623157e+308,
+                "maximum": 1.7976931348623157e+308
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -1.7976931348623157e+308,
+                "maximum": 1.7976931348623157e+308
+              }
+            },
+            "required": [
+              "from_unit",
+              "to_unit",
+              "scale",
+              "offset"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "variable",
+          "select"
+        ],
+        "additionalProperties": false
+      },
+      "minProperties": 1
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "strictly_decreasing",
+                  "strictly_increasing",
+                  "finite",
+                  "positive"
+                ]
+              },
+              "argument": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "kind",
+              "argument"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "aligned"
+              },
+              "arguments": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 2,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "kind",
+              "arguments"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "operation",
+    "crate",
+    "crate_version",
+    "resource_id",
+    "arguments",
+    "preconditions"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "astronomy/time_corrections",
+  "type": "object",
+  "properties": {
+    "source_scale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_scale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "effective_epoch": {
+      "$ref": "../time_reference.schema.json"
+    },
+    "correction": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "mode": {
+      "enum": [
+        "step",
+        "interpolated"
+      ]
+    }
+  },
+  "required": [
+    "source_scale",
+    "target_scale",
+    "effective_epoch",
+    "correction",
+    "mode"
+  ],
+  "additionalProperties": false
+}

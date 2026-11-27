@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "biology/biodiversity_traits",
+  "type": "object",
+  "properties": {
+    "taxon_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trait": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "life_stage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "individual_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "taxon_id",
+    "trait",
+    "value",
+    "life_stage",
+    "method"
+  ],
+  "additionalProperties": false
+}

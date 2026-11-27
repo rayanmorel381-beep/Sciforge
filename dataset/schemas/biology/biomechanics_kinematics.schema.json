@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "biology/biomechanics_kinematics",
+  "type": "object",
+  "properties": {
+    "trial": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instant": {
+      "$ref": "../time_reference.schema.json"
+    },
+    "segment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1.7976931348623157e+308,
+            "maximum": 1.7976931348623157e+308
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "components",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "orientation": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.7976931348623157e+308,
+        "maximum": 1.7976931348623157e+308
+      },
+      "minItems": 1
+    },
+    "rotation": {
+      "$ref": "../orientation_convention.schema.json"
+    },
+    "frame": {
+      "$ref": "../coordinate_reference.schema.json"
+    },
+    "sampling_rate": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "trial",
+    "instant",
+    "segment",
+    "position",
+    "orientation",
+    "rotation",
+    "frame",
+    "sampling_rate"
+  ],
+  "additionalProperties": false
+}

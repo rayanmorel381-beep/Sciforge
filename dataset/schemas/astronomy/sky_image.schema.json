@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "astronomy/sky_image",
+  "type": "object",
+  "properties": {
+    "image_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pixel_unit": {
+      "$ref": "../quantity_unit.schema.json"
+    },
+    "exposure": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "instrument": {
+      "type": "string",
+      "minLength": 1
+    },
+    "wcs_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mask_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variance_resource": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "image_resource",
+    "width",
+    "height",
+    "pixel_unit",
+    "exposure",
+    "instrument"
+  ],
+  "additionalProperties": false
+}

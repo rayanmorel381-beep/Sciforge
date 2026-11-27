@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "biology/enzyme_kinetics",
+  "type": "object",
+  "properties": {
+    "enzyme": {
+      "type": "string",
+      "minLength": 1
+    },
+    "substrate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "substrate_concentration": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "initial_rate": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "temperature": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "ph": {
+      "type": "number",
+      "minimum": -1.7976931348623157e+308,
+      "maximum": 1.7976931348623157e+308
+    },
+    "replicate": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "normalization": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "enzyme",
+    "substrate",
+    "substrate_concentration",
+    "initial_rate",
+    "temperature",
+    "ph",
+    "replicate",
+    "normalization"
+  ],
+  "additionalProperties": false
+}

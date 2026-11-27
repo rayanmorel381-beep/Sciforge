@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chemistry/reaction_stoichiometry",
+  "type": "object",
+  "properties": {
+    "reaction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "species": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signed_coefficient": {
+      "type": "number",
+      "minimum": -1.7976931348623157e+308,
+      "maximum": 1.7976931348623157e+308
+    }
+  },
+  "required": [
+    "reaction",
+    "species",
+    "phase",
+    "signed_coefficient"
+  ],
+  "additionalProperties": false
+}

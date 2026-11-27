@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "maths/discrete_signal",
+  "type": "object",
+  "properties": {
+    "real": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.7976931348623157e+308,
+        "maximum": 1.7976931348623157e+308
+      },
+      "minItems": 1
+    },
+    "imaginary": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.7976931348623157e+308,
+        "maximum": 1.7976931348623157e+308
+      },
+      "minItems": 1
+    },
+    "axis_step": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "fft_normalization": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "real",
+    "axis_step",
+    "gaps"
+  ],
+  "additionalProperties": false
+}

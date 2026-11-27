@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vertical_reference",
+  "type": "object",
+  "properties": {
+    "datum": {
+      "type": "string",
+      "minLength": 1
+    },
+    "positive_direction": {
+      "enum": [
+        "up",
+        "down"
+      ]
+    }
+  },
+  "required": [
+    "datum",
+    "positive_direction"
+  ],
+  "additionalProperties": false
+}

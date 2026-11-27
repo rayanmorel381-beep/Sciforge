@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "missing_value",
+  "type": "object",
+  "properties": {
+    "meaning": {
+      "enum": [
+        "missing",
+        "not_sampled",
+        "below_detection",
+        "above_range"
+      ]
+    },
+    "token": {
+      "type": "string",
+      "minLength": 1
+    },
+    "threshold": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "meaning"
+  ],
+  "additionalProperties": false
+}

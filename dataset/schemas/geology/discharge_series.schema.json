@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "geology/discharge_series",
+  "type": "object",
+  "properties": {
+    "station": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instant": {
+      "$ref": "../time_reference.schema.json"
+    },
+    "discharge_m3_s": {
+      "type": "number",
+      "minimum": -1.7976931348623157e+308,
+      "maximum": 1.7976931348623157e+308
+    },
+    "quality": {
+      "$ref": "../quality_flag.schema.json"
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aggregation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interval": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "station",
+    "instant",
+    "discharge_m3_s",
+    "quality",
+    "method",
+    "aggregation"
+  ],
+  "additionalProperties": false
+}

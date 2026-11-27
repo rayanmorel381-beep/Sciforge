@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "astronomy/transit_event",
+  "type": "object",
+  "properties": {
+    "body": {
+      "type": "string",
+      "minLength": 1
+    },
+    "host": {
+      "type": "string",
+      "minLength": 1
+    },
+    "midtime": {
+      "$ref": "../time_reference.schema.json"
+    },
+    "duration": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "depth": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "band": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uncertainty": {
+      "$ref": "../uncertainty.schema.json"
+    },
+    "origin": {
+      "enum": [
+        "observed",
+        "predicted"
+      ]
+    }
+  },
+  "required": [
+    "body",
+    "host",
+    "midtime",
+    "duration",
+    "depth",
+    "band",
+    "uncertainty",
+    "origin"
+  ],
+  "additionalProperties": false
+}

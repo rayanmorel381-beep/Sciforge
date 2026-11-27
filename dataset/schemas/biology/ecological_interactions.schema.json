@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "biology/ecological_interactions",
+  "type": "object",
+  "properties": {
+    "source_taxon": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_taxon": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interaction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "direction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "site": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "weight": {
+      "type": "number",
+      "minimum": -1.7976931348623157e+308,
+      "maximum": 1.7976931348623157e+308
+    }
+  },
+  "required": [
+    "source_taxon",
+    "target_taxon",
+    "interaction",
+    "direction",
+    "site",
+    "period",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

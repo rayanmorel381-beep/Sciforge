@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "biology/population_time_series",
+  "type": "object",
+  "properties": {
+    "population": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instant": {
+      "$ref": "../time_reference.schema.json"
+    },
+    "abundance": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uncertainty": {
+      "$ref": "../uncertainty.schema.json"
+    }
+  },
+  "required": [
+    "population",
+    "instant",
+    "abundance",
+    "method",
+    "protocol_version",
+    "uncertainty"
+  ],
+  "additionalProperties": false
+}

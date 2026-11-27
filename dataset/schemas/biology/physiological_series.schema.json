@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "biology/physiological_series",
+  "type": "object",
+  "properties": {
+    "variable": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "instant": {
+      "$ref": "../time_reference.schema.json"
+    },
+    "sensor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "site": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quality": {
+      "$ref": "../quality_flag.schema.json"
+    }
+  },
+  "required": [
+    "variable",
+    "value",
+    "instant",
+    "sensor",
+    "site",
+    "quality"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "geology/elevation_grid",
+  "type": "object",
+  "properties": {
+    "grid_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolution": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "horizontal": {
+      "$ref": "../coordinate_reference.schema.json"
+    },
+    "vertical": {
+      "$ref": "../vertical_reference.schema.json"
+    },
+    "elevation_unit": {
+      "$ref": "../quantity_unit.schema.json"
+    },
+    "mask_resource": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "grid_resource",
+    "resolution",
+    "horizontal",
+    "vertical",
+    "elevation_unit",
+    "mask_resource"
+  ],
+  "additionalProperties": false
+}

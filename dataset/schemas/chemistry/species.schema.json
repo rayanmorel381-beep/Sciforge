@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chemistry/species",
+  "type": "object",
+  "properties": {
+    "species_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formula": {
+      "type": "string",
+      "minLength": 1
+    },
+    "charge": {
+      "type": "integer"
+    },
+    "isotope_composition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "external_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "species_id",
+    "formula",
+    "charge"
+  ],
+  "additionalProperties": false
+}

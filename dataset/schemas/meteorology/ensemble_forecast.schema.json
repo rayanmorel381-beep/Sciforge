@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "meteorology/ensemble_forecast",
+  "type": "object",
+  "properties": {
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cycle": {
+      "$ref": "../time_reference.schema.json"
+    },
+    "member_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lead_time": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -1.7976931348623157e+308,
+          "maximum": 1.7976931348623157e+308
+        },
+        "unit": {
+          "$ref": "../quantity_unit.schema.json"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "grid_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "field_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "weight": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "required": [
+    "model",
+    "cycle",
+    "member_id",
+    "lead_time",
+    "grid_resource",
+    "field_resource"
+  ],
+  "additionalProperties": false
+}
