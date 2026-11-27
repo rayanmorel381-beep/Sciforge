@@ -8,18 +8,13 @@ FR — L’intégralité du projet dataset/ est distribuée sous licence MIT.
 Cette concession couvre les droits de Rayan sur tout son contenu, y compris
 le code Rust du générateur dans src/, les contrôles et tests, les manifestes
 Cargo, les schémas, la documentation, le catalogue, les données et les rapports.
-Le terme « Software » du texte MIT englobe tous ces éléments. Le reste de
-SciForge, notamment sciforge-hub et sciforge-lib, relève de la licence
-distincte de SciForge. Appeler ces dépendances depuis le générateur ne change
-la licence d’aucun des deux projets.
+Le terme « Software » du texte MIT englobe tous ces éléments. La licence MIT s’applique exclusivement au projet dataset/. Tout SciForge hors de dataset/ reste soumis aux conditions restrictives qui lui sont applicables. L’application conserve sa licence propriétaire.
 
 EN — The entire dataset/ project is distributed under the MIT License.
 This grant covers Rayan’s rights in all its contents, including the Rust
 generator in src/, validation code and tests, Cargo manifests, schemas,
 documentation, catalogue, data and reports. “Software” in the MIT text
-includes all these materials. The rest of SciForge, including sciforge-hub
-and sciforge-lib, is governed by the separate SciForge license. Calling
-those dependencies from the generator does not change either project’s license.
+includes all these materials. The MIT License applies exclusively to the dataset/ project. All of SciForge outside dataset/ remains subject to its applicable restrictive terms. The application retains its proprietary license.
 
 ## 1. Exemples / Examples
 
