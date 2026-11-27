@@ -1,0 +1,12 @@
+[package]
+name = "sciforge-dataset"
+version = "0.0.5"
+edition = "2024"
+publish = false
+
+[dependencies]
+sciforge-hub = { path = "../crates/hub", default-features = false, features = ["astronomy", "biology", "chemistry", "geology", "maths", "meteorology", "physics"] }
+sha2 = "0.10"
+chrono = { version = "0.4" }
+tempfile = { version = "3" }
+flate2 = "1"
