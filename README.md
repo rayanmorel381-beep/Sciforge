@@ -31,6 +31,12 @@ Le catalogue couvre sept domaines : astronomie, biologie, chimie, géologie, m
 3. Dans [review.json](review.json), recherchez `Synthetic halite, indexed (111) reflection`. Le calcul avec une maille de 5,6404 Å donne 3,256486 Å ; le pic publié vaut 3,258 Å. Le rapport conserve l’écart, sa tolérance et une réflexion concordante. Une reproduction fidèle du calcul peut ainsi coexister avec un écart à la mesure.
 4. Pour signaler une anomalie, indiquez le SHA, le profil, le fichier et la ligne ou le champ concernés, les entrées avec leurs unités, la valeur obtenue, la valeur attendue et la référence utilisée. Ces précisions permettent de distinguer une erreur de calcul, un problème de transcription et une différence de conditions expérimentales.
 
+### Référence de provenance
+
+Pour documenter une utilisation ou une modification, même partielle, indiquez la collection, sa version, le SHA complet de la branche `datasets`, le chemin de la ressource et la licence à cette révision. Pour une version modifiée, décrivez les lignes, champs ou opérations concernés. Cette référence peut figurer dans le manifeste d’un dérivé, les métadonnées d’un export ou une notice accompagnant les résultats.
+
+`SciForge Dataset | collection : <id>@<version> | révision : <SHA> | ressource : <chemin> | modifications : <description ou aucune> | licence : https://github.com/rayanmorel381-beep/Sciforge/blob/<SHA>/LICENSE`
+
 ### Publication et accès
 
 Le workflow de `main` assemble temporairement les sources du moteur et du générateur, génère les collections, puis les rejoue. Rayan examine l’artefact avant sa publication sur `datasets`. Pour une citation ou un audit ultérieur, relevez le SHA complet en plus de l’identifiant et de la version de la collection. Pour une utilisation ponctuelle, le catalogue et le fichier choisi suffisent ; les rapports et les références peuvent être consultés séparément.
@@ -63,6 +69,12 @@ The catalogue covers astronomy, biology, chemistry, geology, mathematics, meteor
 2. In [public-replay.json](chemistry/crystal_structure/public-replay.json), locate the (111) reflection, its indices and the cell edge. The [resource lineage](asset-lineage/chemistry/crystal_structure/public-replay.json) identifies the replayed operation.
 3. Search [review.json](review.json) for `Synthetic halite, indexed (111) reflection`. A cell edge of 5.6404 Å gives 3.256486 Å; the published peak is 3.258 Å. The report retains the difference, tolerance and a passing reflection. A calculation can reproduce exactly and still differ from a measurement.
 4. When reporting a discrepancy, include the SHA, profile, file and row or field, inputs and units, observed and expected values, and the source. These details help distinguish calculation errors, transcription errors and differences in experimental conditions.
+
+### Provenance reference
+
+To document use or modification of any portion, record the collection ID and version, the full commit SHA from the `datasets` branch, the resource path and the license at that revision. For modified material, identify the affected rows, fields or operations. The reference can accompany a derivative manifest, export metadata or a notice distributed with the results.
+
+`SciForge Dataset | collection: <id>@<version> | revision: <SHA> | resource: <path> | changes: <description or none> | license: https://github.com/rayanmorel381-beep/Sciforge/blob/<SHA>/LICENSE`
 
 ### Publication and access
 
