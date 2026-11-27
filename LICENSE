@@ -20,6 +20,81 @@ to dataset material licensed here under MIT. The generator, hub and engine
 source code are outside this grant. Third-party material remains subject
 to its rights holders’ terms.
 
+## 1. Éléments couverts / Covered material
+
+FR — La concession porte sur les droits détenus par Rayan dans la sélection
+et l’organisation du catalogue, les schémas originaux, les séries calculées
+originales et la rédaction originale des rapports d’audit. Elle s’applique à
+ces éléments lorsqu’ils sont repris isolément, dans une collection dérivée ou
+dans un produit tiers. Le format du fichier (CSV, JSON ou JSONL) ne détermine
+pas ses droits. Un même rapport peut combiner un calcul SciForge et une valeur
+de référence provenant d’un tiers.
+
+EN — The grant covers Rayan’s rights in the selection and arrangement of the
+catalogue, original schemas, original computed series and original text of
+audit reports. It applies to those materials individually, in a derived
+collection or in a third-party product. File format (CSV, JSON or JSONL) does
+not determine rights. A single report may contain both a SciForge calculation
+and a third party’s reference value.
+
+## 2. Réutilisation et redistribution / Reuse and redistribution
+
+FR — Pour les éléments couverts, vous pouvez notamment intégrer une série à
+un logiciel fermé, la modifier, distribuer un extrait, vendre une copie ou
+exploiter un service payant, sans redevance ni autorisation préalable de
+Rayan. Vous pouvez garder vos modifications privées. Pour toute copie ou
+partie substantielle, conservez la notice de copyright et la notice
+d’autorisation MIT reproduites ci-dessous, par exemple dans les notices
+accompagnant votre distribution.
+
+EN — For covered material, you may incorporate a series into closed-source
+software, modify it, distribute an extract, sell a copy or operate a paid
+service without royalties or prior permission from Rayan. You may keep your
+changes private. For copies or substantial portions, retain the copyright
+and MIT permission notices below, for example in the notices accompanying
+your distribution.
+
+## 3. Sources publiques et fichiers mixtes / Public sources and mixed files
+
+FR — Avant de redistribuer une mesure, une table ou un extrait provenant
+d’une source extérieure, consultez les rubriques « sources » et « rights »
+du manifest.json de la collection, puis la notice de l’organisme cité.
+Une référence accessible au public peut avoir ses propres conditions
+d’attribution et de redistribution. Si le manifeste indique « conditional »
+ou « See cited source », cette licence ne constitue pas une autorisation
+supplémentaire de la part du tiers. Elle ne revendique aucun droit exclusif
+sur un fait ou une donnée du domaine public.
+
+EN — Before redistributing a measurement, table or extract from an external
+source, consult the “sources” and “rights” fields in the collection’s
+manifest.json and the cited institution’s notice. Publicly accessible
+material may carry its own attribution and redistribution terms. Where a
+manifest says “conditional” or “See cited source”, this license supplies
+no additional permission from that third party. It claims no exclusive
+rights in facts or public-domain data.
+
+## 4. Dépôt officiel et code / Official repository and code
+
+FR — Rayan administre la branche officielle « datasets ». Une proposition
+de correction, un fork ou une publication dérivée ne confère aucun droit
+d’écriture, de fusion ou de publication dans cette branche. Toute modification
+du dépôt officiel requiert son accord explicite. Cette règle d’administration
+n’ajoute aucune condition à la réutilisation des copies sous MIT. L’accord
+donné pour publier une révision officielle ne vaut pas approbation des
+copies modifiées par des tiers. La présence du générateur Rust dans cette
+branche ne place pas son code sous la présente MIT. Réciproquement, les
+restrictions de la licence SciForge portant sur le code ne s’étendent pas
+aux données concédées ici sous MIT.
+
+EN — Rayan administers the official “datasets” branch. Proposing a correction,
+making a fork or publishing a derivative grants no right to write to, merge
+into or publish on that branch. Any change to the official repository requires
+his explicit approval. This administrative rule adds no condition to reuse
+of MIT-licensed copies. Approval of an official revision does not endorse
+third-party modifications. Hosting the Rust generator on this branch does
+not license its code under this MIT grant. Conversely, the restrictions of
+the SciForge source-code license do not extend to data licensed here under MIT.
+
 ## Licence MIT — traduction française informative
 
 Copyright (c) 2026 Rayan
@@ -66,8 +141,8 @@ SOFTWARE.
 
 ## Approbation manuscrite de Rayan / Rayan’s handwritten approval
 
-Rayan — 2026-11-27 — SciForge Dataset MIT
+FR — Ma signature vaut approbation du texte de la présente licence du dataset.
+Elle ne certifie pas l’exactitude de chaque valeur ni les droits d’un tiers.
+EN — My signature records approval of this dataset license text. It does not
+certify the accuracy of every value or the rights of any third party.
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 140" width="640" role="img" aria-label="Signature manuscrite de Rayan"><rect width="640" height="140" fill="#181818"/><g fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<polyline points="254,56 253,58 253,59 253,63 253,69 253,75 253,85 253,93 254,104 255,111 255,117 255,122 255,125 256,127 256,128 256,125 255,120 253,113 252,105 251,97 251,89 251,74 251,60 251,47 251,36 252,23 254,16 255,11 256,8 257,7 258,5 259,4 260,4 261,4 262,4 264,4 268,5 271,6 275,8 280,12 285,16 290,21 295,28 300,33 303,40 305,46 305,49 305,54 304,60 302,64 299,68 297,72 294,74 291,77 287,78 283,79 279,80 274,81 268,82 263,82 258,81 254,81 251,81 247,80 245,78 243,76 242,74 241,71 241,70 241,68 242,64 243,61 245,59 247,56 250,53 253,51 258,50 262,50 268,51 274,53 281,55 286,58 291,61 294,65 298,71 300,76 303,82 304,91 307,99 310,109 312,118 313,125 315,131 318,135 320,138 321,139 322,140 324,139 325,139 329,138 331,135 333,132 336,127 338,121 341,114 342,106 343,96 343,87 343,77 342,64 340,53 337,46 336,38 335,34 334,32 334,31 333,30 331,31 329,32 327,38 324,45 323,53 321,63 320,72 320,78 321,86 322,93 325,98 328,101 333,103 338,105 345,103 354,101 362,96 370,90 375,83 381,74 385,63 388,50 389,39 389,32 388,22 387,17 386,14 386,13 385,11 383,13 381,16 379,22 379,30 379,44 381,67 385,87 391,107 397,125 402,135 409,137 414,136 419,130 425,119 431,103 436,84 438,67 440,50 438,39 438,33 437,29 435,27 434,27 431,28 429,34 426,40 425,52 427,65 432,79 441,93 449,104 461,109 470,110 478,109 487,101 493,93 498,85 502,76 504,69 504,66 502,61 496,59 485,57 464,61 434,65 402,73 368,79 330,85 290,91 250,93 212,95 174,95 142,95 118,95 107,95 104,95 103,95 104,95 105,95 108,96 111,97 114,97 121,97 135,97 156,95 178,93 202,89 222,81 233,74"/>
-</g></svg>

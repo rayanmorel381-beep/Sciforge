@@ -12,6 +12,29 @@ La branche orpheline `datasets` du dépôt GitHub `rayanmorel381-beep/Sciforge` 
 
 **Droits et dépôt officiel.** Rayan distribue ses données originales sous la [licence MIT](LICENSE). Conservez la notice de copyright et le texte de permission lors de la redistribution. Les éléments tiers conservent leurs propres conditions. Rayan administre le dépôt officiel et son accord explicite est requis pour y apporter une modification. Cette règle concerne l’écriture dans le dépôt officiel. Chacun peut modifier et redistribuer sa propre copie des données sous MIT.
 
+### Contenu d’une publication
+
+Le catalogue couvre sept domaines : astronomie, biologie, chimie, géologie, mathématiques, météorologie et physique. Une entrée identifie une **collection** par son couple `id`–`version`. Plusieurs collections peuvent relever du même profil scientifique. Le SHA Git identifie l’instantané de la branche entière. La version du moteur et la version d’une collection peuvent évoluer séparément.
+
+| Fichier ou répertoire | Ce que vous pouvez y vérifier |
+|---|---|
+| [catalogue.json](catalogue.json) | Identifiant, version, chemin du fichier principal, taille en octets et empreinte SHA‑256. |
+| [schemas/](schemas/) et manifeste de chaque collection | Structure attendue, ressources annexes, nature des données, sources et droits déclarés. |
+| [lineage/](lineage/) et [asset-lineage/](asset-lineage/) | Liens entre les champs calculés, les opérations et les sorties rejouées, pour les lignes principales et les ressources annexes. |
+| [src/](src/) et [references/](references/) | Générateur Rust et références documentées utilisées pour les contrôles. |
+| [review.json](review.json), [update-report.json](update-report.json) et [benchmark-report.jsonl](benchmark-report.jsonl) | Comparaisons par profil, bilan de génération et rapports d’exécution. Une empreinte correcte garantit l’identité des octets ; le rapport scientifique précise ce qui a été comparé et avec quelle tolérance. |
+
+### Exemple d’audit reproductible : la halite
+
+1. Dans le catalogue, recherchez `chemistry-crystal_structure`, version `1`. Ouvrez le [CSV principal](chemistry/crystal_structure/data.csv) et son [manifeste](chemistry/crystal_structure/manifest.json) au même SHA. Le CSV décrit une maille idéale de type CsCl. La comparaison avec la halite figure dans une ressource annexe.
+2. Ouvrez [public-replay.json](chemistry/crystal_structure/public-replay.json). Retrouvez la réflexion (111), les indices et l’arête de maille utilisée. Consultez la [provenance de cette ressource](asset-lineage/chemistry/crystal_structure/public-replay.json) pour identifier l’opération rejouée.
+3. Dans [review.json](review.json), recherchez `Synthetic halite, indexed (111) reflection`. Le calcul avec une maille de 5,6404 Å donne 3,256486 Å ; le pic publié vaut 3,258 Å. Le rapport conserve l’écart, sa tolérance et une réflexion concordante. Une reproduction fidèle du calcul peut ainsi coexister avec un écart à la mesure.
+4. Pour signaler une anomalie, indiquez le SHA, le profil, le fichier et la ligne ou le champ concernés, les entrées avec leurs unités, la valeur obtenue, la valeur attendue et la référence utilisée. Ces précisions permettent de distinguer une erreur de calcul, un problème de transcription et une différence de conditions expérimentales.
+
+### Publication et accès
+
+Le workflow de `main` assemble temporairement les sources du moteur et du générateur, génère les collections, puis les rejoue. Rayan examine l’artefact avant sa publication sur `datasets`. Pour une citation ou un audit ultérieur, relevez le SHA complet en plus de l’identifiant et de la version de la collection. Pour une utilisation ponctuelle, le catalogue et le fichier choisi suffisent ; les rapports et les références peuvent être consultés séparément.
+
 ## English
 
 The orphan `datasets` branch of the `rayanmorel381-beep/Sciforge` GitHub repository publishes SciForge scientific data. It has its own history and release cycle. The engine and hub live on `main`. The Rust generator on this branch uses the hub to compute results and compare them with documented references.
@@ -21,3 +44,26 @@ The orphan `datasets` branch of the `rayanmorel381-beep/Sciforge` GitHub reposit
 **Auditing a result.** Record the commit SHA. Locate the file and its digest in the catalogue, check its [schema](schemas/), then consult the [references](references/), [per-profile review](review.json) and [run reports](benchmark-report.jsonl). The [generator source](src/) and [update report](update-report.json) are available at the same revision.
 
 **Rights and official repository.** Rayan releases his original dataset material under the [MIT License](LICENSE). Retain the copyright and permission notices when redistributing it. Third-party material retains its own terms. Rayan administers the official repository and requires explicit approval for changes to it. This governs write access to the official repository. Anyone may modify and redistribute their own copy of MIT-covered data.
+
+### What a publication contains
+
+The catalogue covers astronomy, biology, chemistry, geology, mathematics, meteorology and physics. Each entry identifies a **collection** by its `id` and `version`. Several collections may use the same scientific profile. The Git SHA identifies the entire branch snapshot. Engine and collection versions can change independently.
+
+| File or directory | What it lets you verify |
+|---|---|
+| [catalogue.json](catalogue.json) | Collection ID, version, primary file path, byte size and SHA‑256 digest. |
+| [schemas/](schemas/) and each collection manifest | Expected structure, additional resources, data type, cited sources and stated rights. |
+| [lineage/](lineage/) and [asset-lineage/](asset-lineage/) | Bindings between calculated fields, operations and replayed outputs for primary records and additional resources. |
+| [src/](src/) and [references/](references/) | Rust generator and documented references used by the checks. |
+| [review.json](review.json), [update-report.json](update-report.json) and [benchmark-report.jsonl](benchmark-report.jsonl) | Per-profile comparisons, generation summary and run reports. A matching digest establishes byte identity. The scientific review describes the comparison and its tolerance. |
+
+### Reproducible audit example: halite
+
+1. Find `chemistry-crystal_structure`, version `1`, in the catalogue. Open the [primary CSV](chemistry/crystal_structure/data.csv) and its [manifest](chemistry/crystal_structure/manifest.json) at the same SHA. The CSV describes an ideal CsCl-type cell. The halite comparison is in a separate resource.
+2. In [public-replay.json](chemistry/crystal_structure/public-replay.json), locate the (111) reflection, its indices and the cell edge. The [resource lineage](asset-lineage/chemistry/crystal_structure/public-replay.json) identifies the replayed operation.
+3. Search [review.json](review.json) for `Synthetic halite, indexed (111) reflection`. A cell edge of 5.6404 Å gives 3.256486 Å; the published peak is 3.258 Å. The report retains the difference, tolerance and a passing reflection. A calculation can reproduce exactly and still differ from a measurement.
+4. When reporting a discrepancy, include the SHA, profile, file and row or field, inputs and units, observed and expected values, and the source. These details help distinguish calculation errors, transcription errors and differences in experimental conditions.
+
+### Publication and access
+
+The workflow on `main` temporarily assembles the engine and generator sources, generates the collections and replays them. Rayan reviews the artifact before publication on `datasets`. To cite or audit a result later, record the full commit SHA alongside the collection ID and version. For individual access, read the catalogue and the selected file. Reports and references can be retrieved separately.
