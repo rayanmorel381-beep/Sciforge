@@ -203,7 +203,7 @@ pub fn generate(b: &mut Batch, reports: &mut dyn std::io::Write) -> Result<()> {
 
     let mut rows = vec![];
     let mut wind = vec![];
-    for line in include_str!("../../crates/lib/tests/data/dataset_cases/oun.txt").lines() {
+    for line in include_str!("../../sciforge/crates/lib/tests/data/dataset_cases/oun.txt").lines() {
         let cell = |i: usize| line.get(i * 7..(i + 1) * 7)?.trim().parse::<f64>().ok();
         let (Some(p), Some(z)) = (cell(0), cell(1)) else {
             continue;

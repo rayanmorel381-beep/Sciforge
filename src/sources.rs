@@ -3,17 +3,24 @@ use crate::{Result, generate::hash};
 use chrono::{DateTime, Utc};
 use sciforge_hub::api::document::Value;
 use std::{collections::BTreeMap, fs, path::Path};
+fn source_path(name: &str) -> Result<std::path::PathBuf> {
+    let dataset = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let (base, relative) = match name.strip_prefix("dataset/") {
+        Some(path) => (dataset.to_owned(), path),
+        None => (dataset.join("../sciforge"), name),
+    };
+    let root = base.canonicalize()?;
+    let path = root.join(relative).canonicalize()?;
+    if !path.starts_with(root) { return Err("source outside checkout".into()); }
+    Ok(path)
+}
 pub fn check() -> Result<()> {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .ok_or("missing repository root")?
-        .canonicalize()?;
     let pins: BTreeMap<String, String> =
         sciforge_hub::api::document::from_str(include_str!("../references/local.json"))?;
     let mut faults = Vec::new();
     for (name, expected) in &pins {
-        let path = root.join(name).canonicalize()?;
-        if !path.starts_with(&root) || hash(&fs::read(path)?) != *expected {
+        let path = source_path(name)?;
+        if hash(&fs::read(path)?) != *expected {
             faults.push(format!("source integrity: {name}"));
         }
     }
@@ -107,9 +114,6 @@ pub fn manifest_sources(profile: &str) -> Result<Value> {
     if profile == "astronomy/body_properties" {
         inputs.extend(["crates/lib/src/astronomy/planetary.rs","crates/lib/src/astronomy/celestial.rs"]);
     }
-    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .ok_or("repository")?;
     let pins: BTreeMap<String, String> =
         sciforge_hub::api::document::from_str(include_str!("../references/local.json"))?;
     let mut records = Vec::new();
@@ -117,7 +121,7 @@ pub fn manifest_sources(profile: &str) -> Result<Value> {
         let expected = pins
             .get(uri)
             .ok_or_else(|| format!("unregistered source {uri}"))?;
-        if hash(&fs::read(root.join(uri))?) != *expected {
+        if hash(&fs::read(source_path(uri)?)?) != *expected {
             return Err(format!("source integrity: {uri}").into());
         }
         records.push(sciforge_hub::api::document::json!({"uri":uri,"revision":format!("sha256:{expected}"),"title":if uri==generator{"SciForge profile generator"}else{"Local scientific source"}}));

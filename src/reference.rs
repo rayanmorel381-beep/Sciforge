@@ -776,7 +776,7 @@ pub fn check(profile: &str, rows: &[Value], dir: &Path) -> Result<Value> {
             details.push(json!({"reference":format!("crates/lib/tests/data/dataset_cases/{name}"),"comparison":"all coefficients, indexing and shape of manufactured problem; internal reference"}));
         }
         "geology/earth_velocity_model" => {
-            let bytes = include_bytes!("../../crates/lib/src/geology/iasp91.tvel");
+            let bytes = include_bytes!("../../sciforge/crates/lib/src/geology/iasp91.tvel");
             let sources: Value = sciforge_hub::api::document::from_str(include_str!("../references/upstream.json"))?;
             if hash(bytes) != sources["iasp"]["sha256"] {
                 return Err("IASP91 source digest mismatch".into());
@@ -822,7 +822,7 @@ pub fn check(profile: &str, rows: &[Value], dir: &Path) -> Result<Value> {
             details.push(json!({"reference":sources["iasp"],"comparison":"all depths, P/S velocities, densities and interface sides","rows":rows.len()}));
         }
         "meteorology/vertical_sounding" | "meteorology/wind_profile" => {
-            let source = include_bytes!("../../crates/lib/tests/data/dataset_cases/oun.txt");
+            let source = include_bytes!("../../sciforge/crates/lib/tests/data/dataset_cases/oun.txt");
             let manifest = fixture("sounding_manifest.json")?;
             if hash(source) != manifest["resources"][0]["integrity"]["sha256"] {
                 return Err("sounding source digest mismatch".into());
@@ -908,7 +908,7 @@ pub fn check(profile: &str, rows: &[Value], dir: &Path) -> Result<Value> {
         }
         "geology/seismic_waveform" => {
             let bytes =
-                &include_bytes!("../../crates/lib/tests/data/reference-steim2.mseed2")[..];
+                &include_bytes!("../../sciforge/crates/lib/tests/data/reference-steim2.mseed2")[..];
             if hash(bytes) != "4ad1e5cb3ed9e5e398c8610dc26b52f202d895e8b2d14d7e8503ed026b0e2ed7" {
                 return Err("reference v2 digest".into());
             }

@@ -39,7 +39,9 @@ Toute utilisation ou modification, même partielle ou interne, impose de conserv
 
 ### Publication et accès
 
-Le workflow de `main` assemble temporairement les sources du moteur et du générateur, génère les collections, puis les rejoue. Rayan examine l’artefact avant sa publication sur `datasets`. Pour une citation ou un audit ultérieur, relevez le SHA complet en plus de l’identifiant et de la version de la collection. Pour une utilisation ponctuelle, le catalogue et le fichier choisi suffisent ; les rapports et les références peuvent être consultés séparément.
+Pour compiler localement, placez les deux copies de travail côte à côte, avec le moteur dans `../sciforge/`. Le générateur possède son propre workspace Cargo et son propre fichier de verrouillage.
+
+À chaque push sur `datasets`, le workflow de cette branche assemble temporairement les sources du moteur et du générateur, génère les collections, puis les rejoue. Rayan examine l’artefact et approuve le commit audité avec le tag léger `dataset-approve-<ID de l’artefact>` avant sa publication sur `datasets`. Pour une citation ou un audit ultérieur, relevez le SHA complet en plus de l’identifiant et de la version de la collection. Pour une utilisation ponctuelle, le catalogue et le fichier choisi suffisent ; les rapports et les références peuvent être consultés séparément.
 
 ## English
 
@@ -78,4 +80,6 @@ Every use or modification, including partial or internal use, requires a retaine
 
 ### Publication and access
 
-The workflow on `main` temporarily assembles the engine and generator sources, generates the collections and replays them. Rayan reviews the artifact before publication on `datasets`. To cite or audit a result later, record the full commit SHA alongside the collection ID and version. For individual access, read the catalogue and the selected file. Reports and references can be retrieved separately.
+To build locally, keep the two working trees side by side, with the engine at `../sciforge/`. The generator has its own Cargo workspace and lockfile.
+
+On each push to `datasets`, its workflow temporarily assembles the engine and generator sources, generates the collections and replays them. Rayan reviews the artifact and approves the audited commit with the lightweight tag `dataset-approve-<artifact ID>` before publication on `datasets`. To cite or audit a result later, record the full commit SHA alongside the collection ID and version. For individual access, read the catalogue and the selected file. Reports and references can be retrieved separately.

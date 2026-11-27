@@ -67,7 +67,7 @@ pub fn generate(b: &mut Batch, reports: &mut dyn std::io::Write) -> Result<()> {
     }
     b.emit("phase_pick","Homogeneous vertical paths and IASP91 first P arrivals at 33 km depth",picks)?;
 
-    let bytes = include_bytes!("../../crates/lib/tests/data/reference-steim2.mseed3");
+    let bytes = include_bytes!("../../sciforge/crates/lib/tests/data/reference-steim2.mseed3");
     let experiment = Experiment::new(DomainType::Geology, "miniseed_records").param(
         "bytes",
         ParameterValue::IntVector(bytes.iter().copied().map(usize::from).collect()),
@@ -106,7 +106,7 @@ pub fn generate(b: &mut Batch, reports: &mut dyn std::io::Write) -> Result<()> {
         "EarthScope libmseed reference records decoded by SciForge",
         traces,
     )?;
-    let file = include_str!("../../crates/lib/src/geology/iasp91.tvel");
+    let file = include_str!("../../sciforge/crates/lib/src/geology/iasp91.tvel");
     let levels = file
         .lines()
         .skip(2)

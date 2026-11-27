@@ -1,0 +1,168 @@
+name: SciForge dataset
+
+on:
+  push:
+    branches: [datasets]
+    tags: ['dataset-approve-*']
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/datasets'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      CARGO_BUILD_JOBS: '1'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          path: sciforge
+          persist-credentials: false
+      - name: Check out generator and references from datasets
+        uses: actions/checkout@v4
+        id: generator
+        with:
+          ref: ${{ github.sha }}
+          path: dataset
+          persist-credentials: false
+      - name: Prepare locked Rust dependencies
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          rustup toolchain install 1.94.1 --profile minimal
+          cargo +1.94.1 fetch --locked --manifest-path "$GITHUB_WORKSPACE/dataset/Cargo.toml"
+      - name: Test and build offline
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          export CARGO_NET_OFFLINE=true CARGO_TARGET_DIR="$RUNNER_TEMP/target"
+          manifest="$GITHUB_WORKSPACE/dataset/Cargo.toml"
+          cargo +1.94.1 test --frozen --manifest-path "$manifest"
+          cargo +1.94.1 build --frozen --manifest-path "$manifest"
+      - name: Audit sources, dataset and reproducibility
+        run: |
+          "$RUNNER_TEMP/target/debug/sciforge-dataset" update
+          "$RUNNER_TEMP/target/debug/sciforge-dataset" audit | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Assemble reviewed publication
+        if: github.ref == 'refs/heads/datasets'
+        run: |
+          mkdir "$RUNNER_TEMP/publication"
+          git -C sciforge rev-parse HEAD > "$RUNNER_TEMP/publication/engine-revision.txt"
+          git -C dataset rev-parse HEAD > "$RUNNER_TEMP/publication/generator-revision.txt"
+          cp -R dataset/generated/. "$RUNNER_TEMP/publication/"
+          cp -R dataset/{schemas,references,update-report.json,benchmark-report.jsonl} "$RUNNER_TEMP/publication/"
+      - uses: actions/upload-artifact@v4
+        id: candidate
+        if: github.ref == 'refs/heads/datasets'
+        with:
+          name: dataset-candidate-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/publication/
+          if-no-files-found: error
+      - name: Record candidate for review
+        if: steps.candidate.outcome == 'success'
+        run: |
+          echo "Review [dataset files and reports](${{ steps.candidate.outputs.artifact-url }}). To publish, push the lightweight tag dataset-approve-${{ steps.candidate.outputs.artifact-id }} pointing to $GITHUB_SHA." >> "$GITHUB_STEP_SUMMARY"
+
+  upstream:
+    if: github.ref == 'refs/heads/datasets'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          path: sciforge
+          persist-credentials: false
+      - name: Check out generator and references from datasets
+        uses: actions/checkout@v4
+        id: generator
+        with:
+          ref: ${{ github.sha }}
+          path: dataset
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        id: baseline
+        with:
+          path: .dataset-headers.json
+          key: dataset-headers-v1-${{ hashFiles('dataset/references/upstream.json', 'dataset/src/headers.rs') }}
+      - name: Build the Rust source auditor
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          rustup toolchain install 1.94.1 --profile minimal
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/target" CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0
+          cargo +1.94.1 build --locked -j1 --manifest-path "$GITHUB_WORKSPACE/dataset/Cargo.toml"
+      - name: Observe source headers and compare them in Rust
+        shell: bash
+        run: '"$RUNNER_TEMP/target/debug/sciforge-dataset" monitor-sources .dataset-headers.json | tee -a "$GITHUB_STEP_SUMMARY"'
+      - uses: actions/cache/save@v4
+        if: success() && steps.baseline.outputs.cache-hit != 'true'
+        with:
+          path: .dataset-headers.json
+          key: dataset-headers-v1-${{ hashFiles('dataset/references/upstream.json', 'dataset/src/headers.rs') }}
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/dataset-approve-') && !github.event.deleted && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    concurrency: publish-sciforge-datasets
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify the approved artifact and its generating run
+        id: approved
+        shell: bash
+        run: |
+          ARTIFACT_ID=${GITHUB_REF_NAME#dataset-approve-}
+          echo "ARTIFACT_ID=$ARTIFACT_ID" >> "$GITHUB_ENV"
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
+          api="repos/$GITHUB_REPOSITORY/actions"
+          artifact=$(gh api "$api/artifacts/$ARTIFACT_ID")
+          run_id=$(jq -er '.workflow_run.id' <<< "$artifact")
+          run=$(gh api "$api/runs/$run_id")
+          jq -e --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" '
+            .path == ".github/workflows/dataset.yml" and .head_sha == $sha and
+            .head_repository.full_name == $repo and .head_branch == "datasets" and
+            .event == "push" and
+            .conclusion == "success"' <<< "$run"
+          attempt=$(jq -er '.run_attempt' <<< "$run")
+          jq -e --arg name "dataset-candidate-$attempt" '.name == $name and .expired == false' <<< "$artifact"
+          gh api "$api/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/candidate.zip"
+          digest=$(jq -er '.digest | select(startswith("sha256:"))' <<< "$artifact")
+          echo "${digest#sha256:}  $RUNNER_TEMP/candidate.zip" | sha256sum -c -
+      - name: Publish approved files to datasets
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/published"
+          cd "$RUNNER_TEMP/published"
+          git init -b datasets
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          git fetch --no-tags origin refs/heads/datasets
+          git reset --hard FETCH_HEAD
+          candidate_revision=$(unzip -p "$RUNNER_TEMP/candidate.zip" generator-revision.txt)
+          if [[ "$candidate_revision" != "$(git rev-parse HEAD)" ]]; then
+            echo "The datasets branch changed since generation. Review a new candidate." >&2
+            exit 1
+          fi
+          # Replace only published outputs. Keep the generator and its inputs.
+          git rm -qr --ignore-unmatch -- astronomy biology chemistry geology maths meteorology physics asset-lineage lineage
+          unzip -oq "$RUNNER_TEMP/candidate.zip" -x generator-revision.txt
+          test -s catalogue.json
+          test -s review.json
+          test -s update-report.json
+          git add -A
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Publish dataset from $GITHUB_SHA (approved artifact $ARTIFACT_ID)"
+            git push origin HEAD:refs/heads/datasets
+          fi

@@ -76,7 +76,7 @@ pub fn array(shape: &[usize], values: V) -> V {
 pub fn fixture(file: &str) -> Result<V> {
     Ok(sciforge_hub::api::document::from_slice(&fs::read(
         Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../crates/lib/tests/data/dataset_cases")
+            .join("../sciforge/crates/lib/tests/data/dataset_cases")
             .join(file),
     )?)?)
 }
