@@ -1,0 +1,63 @@
+name: Build configured Rust targets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RELEASE: 1.100.0
+  SOURCE_TOOLCHAIN: nightly-2026-03-22
+  CARGO_INCREMENTAL: '0'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.targets.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Read Cargo targets and available standard libraries
+        id: targets
+        run: |
+          rustup toolchain install "$RELEASE" --profile minimal
+          rustup toolchain install "$SOURCE_TOOLCHAIN" --profile minimal
+          rustup target list --toolchain "$RELEASE" | cut -d' ' -f1 > "$RUNNER_TEMP/distributed"
+          config=$(cargo +"$SOURCE_TOOLCHAIN" -Zunstable-options config get --format=json build.target)
+          matrix=$(jq -ce --rawfile distributed "$RUNNER_TEMP/distributed" '
+            .build.target as $targets |
+            if ($targets | length) == 0 or ($targets | unique | length) != ($targets | length)
+            then error("empty or duplicate Cargo build targets") else
+              {include: [$targets[] as $target |
+                {target: $target, from_source: (($distributed | split("\n") | index($target)) == null)}]}
+            end' <<< "$config")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+  compile:
+    needs: inventory
+    name: Build ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.inventory.outputs.matrix) }}
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build with distributed standard library
+        if: ${{ !matrix.from_source }}
+        run: |
+          rustup toolchain install "$RELEASE" --profile minimal --target "$TARGET"
+          cargo +"$RELEASE" build --workspace --lib --all-features --target "$TARGET"
+      - name: Build the standard library and workspace libraries
+        if: matrix.from_source
+        run: |
+          rustup toolchain install "$SOURCE_TOOLCHAIN" --profile minimal --component rust-src
+          cargo +"$SOURCE_TOOLCHAIN" build -Zbuild-std=std,panic_abort --workspace --lib --all-features --target "$TARGET"
+      - name: Verify the target library
+        run: test -s "target/$TARGET/debug/libsciforge.rlib"
