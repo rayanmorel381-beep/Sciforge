@@ -1,0 +1,109 @@
+name: Publish a SciForge engine crate
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full 40-character main commit SHA approved by Rayan
+        required: true
+        type: string
+      package:
+        description: Engine crate (publish dependencies before their consumers)
+        required: true
+        type: choice
+        options:
+          - sciforge-parser
+          - sciforge-lib
+          - sciforge-benchmark
+          - sciforge-hub
+          - sciforge-core
+          - sciforge-components
+          - sciforge-automotive
+          - sciforge-aeronaval
+          - sciforge-heavy
+          - sciforge-rail
+          - sciforge
+      publish:
+        description: Upload the selected crate after signature verification
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: sciforge-crates-io
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'rayanmorel381-beep/Sciforge' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the exact main commit and engine package
+        env:
+          EXPECTED: ${{ inputs.commit }}
+          PACKAGE: ${{ inputs.package }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED" =~ ^[0-9a-f]{40}$ && "$EXPECTED" == "$GITHUB_SHA" ]]
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED" ]]
+          case "$PACKAGE" in
+            sciforge|sciforge-parser|sciforge-lib|sciforge-benchmark|sciforge-hub|sciforge-core|sciforge-components|sciforge-automotive|sciforge-aeronaval|sciforge-heavy|sciforge-rail) ;;
+            *) echo "Outside the SciForge engine publication scope" >&2; exit 1 ;;
+          esac
+          signers="$RUNNER_TEMP/sciforge-main-signers"
+          echo 'rayan-main namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILS+uVch+audhGS9hJ6qTXj8e1sYzbJA9iFEfLkmBsxa' > "$signers"
+          git -c gpg.format=ssh -c gpg.ssh.allowedSignersFile="$signers" \
+            -c gpg.minTrustLevel=fully verify-commit "$EXPECTED"
+          # Explicitly require SSH, even if the runner also trusts unrelated GPG keys.
+          [[ "$(git cat-file commit "$EXPECTED" | sed -n '/^$/q; /^gpgsig /p')" == 'gpgsig -----BEGIN SSH SIGNATURE-----' ]]
+
+  publish:
+    needs: verify
+    if: inputs.publish
+    runs-on: ubuntu-24.04
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Prepare the signed workspace
+        env:
+          RUSTUP_TOOLCHAIN: stable
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          git diff --exit-code HEAD
+          if [[ ! -f Cargo.lock ]]; then cargo generate-lockfile; fi
+          echo "CARGO_BUILD_TARGET=$(rustc -vV | sed -n 's/^host: //p')" >> "$GITHUB_ENV"
+      - name: Exchange the GitHub identity and upload only the requested crate
+        env:
+          PACKAGE: ${{ inputs.package }}
+          RUSTUP_TOOLCHAIN: stable
+        run: |
+          set -euo pipefail
+          endpoint=https://crates.io/api/v1/trusted_publishing/tokens
+          jwt=$(curl --fail --silent --show-error \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=crates.io" | jq -er .value)
+          echo "::add-mask::$jwt"
+          token=$(jq -n --arg jwt "$jwt" '{jwt:$jwt}' | curl --fail --silent --show-error \
+            -A SciForge-Trusted-Publishing -H 'Content-Type: application/json' \
+            --data-binary @- "$endpoint" | jq -er .token)
+          echo "::add-mask::$token"
+          revoke() {
+            curl --fail --silent --show-error -A SciForge-Trusted-Publishing \
+              -X DELETE -H "Authorization: Bearer $token" "$endpoint" >/dev/null
+          }
+          trap revoke EXIT
+          CARGO_REGISTRY_TOKEN="$token" cargo publish --locked --registry crates-io --package "$PACKAGE"
