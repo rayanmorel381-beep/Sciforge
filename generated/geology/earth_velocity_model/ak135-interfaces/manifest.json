@@ -1,0 +1,50 @@
+{
+  "description": "AK135 values on both sides of repeated depth interfaces",
+  "id": "geology-earth_velocity_model-ak135-interfaces",
+  "nature": "reference_table",
+  "production": "compiled",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "36c393e2944c6cd5473d7e77bd3da1af892752328296eaf920a780513c9832f4",
+        "size": 1790
+      },
+      "path": "data.csv",
+      "profiles": [
+        "geology/earth_velocity_model"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "AK135 values on both sides of repeated depth interfaces"
+      }
+    ],
+    "conditions": "Review source terms before publication",
+    "license": "See cited source",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "revision": "ObsPy ak135.tvel, repeated depth rows in original order",
+      "title": "AK135 values on both sides of repeated depth interfaces",
+      "uri": "https://raw.githubusercontent.com/obspy/obspy/master/obspy/taup/data/ak135.tvel"
+    }
+  ],
+  "title": "AK135 values on both sides of repeated depth interfaces",
+  "version": "1"
+}

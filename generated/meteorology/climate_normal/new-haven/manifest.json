@@ -1,0 +1,72 @@
+{
+  "description": "Two 30-year averages of annual temperatures in New Haven",
+  "id": "meteorology-climate_normal-new-haven",
+  "nature": "reference_table",
+  "production": "compiled",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "0ea9515da3d23d0237bd0dad69ed49f02dd7ef9fc9fecfe5428acd2f902b5e9b",
+        "size": 495
+      },
+      "path": "data.csv",
+      "profiles": [
+        "meteorology/climate_normal"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "annual.json",
+      "integrity": {
+        "sha256": "ca24baa6e2736159f4a772bcd0410a55643841c208e523136b6eeb51d5c5c244",
+        "size": 1670
+      },
+      "path": "annual.json",
+      "profiles": [
+        "meteorology/climate_normal"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "Two 30-year averages of annual temperatures in New Haven"
+      }
+    ],
+    "conditions": "Review source terms before publication",
+    "license": "See cited source",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "revision": "R nhtemp, annual averages 1912–1971; custom non-overlapping periods",
+      "title": "Two 30-year averages of annual temperatures in New Haven",
+      "uri": "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/nhtemp.html"
+    }
+  ],
+  "title": "Two 30-year averages of annual temperatures in New Haven",
+  "version": "1"
+}

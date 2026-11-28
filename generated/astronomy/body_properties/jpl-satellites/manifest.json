@@ -1,0 +1,94 @@
+{
+  "description": "Physical parameters of the 46 satellites tabulated by JPL",
+  "id": "astronomy-body_properties-jpl-satellites",
+  "nature": "reference_table",
+  "production": "compiled",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "aadddaf24df17ec474d26b0794c159f5262c04d4548b98e87f261736da285220",
+        "size": 10140
+      },
+      "path": "data.csv",
+      "profiles": [
+        "astronomy/body_properties"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "charon-density-review.json",
+      "integrity": {
+        "sha256": "0e3687e0bfef75de0bd4cdb2da2585f7419fa0d582978574001ba745c117c404",
+        "size": 337
+      },
+      "path": "charon-density-review.json",
+      "profiles": [
+        "astronomy/body_properties"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "density.json",
+      "integrity": {
+        "sha256": "4a6a70955741f3f8387548994e57b9acb79115eb937dd8cab78da097122f8ec1",
+        "size": 1777
+      },
+      "path": "density.json",
+      "profiles": [
+        "astronomy/body_properties"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "Physical parameters of the 46 satellites tabulated by JPL"
+      }
+    ],
+    "conditions": "Review source terms before publication",
+    "license": "See cited source",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "revision": "JPL satellite physical parameters; GM and mean radius columns",
+      "title": "Physical parameters of the 46 satellites tabulated by JPL",
+      "uri": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    }
+  ],
+  "title": "Physical parameters of the 46 satellites tabulated by JPL",
+  "version": "1"
+}

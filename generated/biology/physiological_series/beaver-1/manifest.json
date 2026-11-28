@@ -1,0 +1,50 @@
+{
+  "description": "Body temperature telemetry of beaver 1",
+  "id": "biology-physiological_series-beaver-1",
+  "nature": "reference_table",
+  "production": "compiled",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "778539f3c915fe5fdacee80c72f131383178ff04139e9c1cf84e217125a0a201",
+        "size": 37547
+      },
+      "path": "data.csv",
+      "profiles": [
+        "biology/physiological_series"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "Reynolds (1994), Body Temperature Series of Two Beavers"
+      }
+    ],
+    "conditions": "Review source terms before publication",
+    "license": "See cited source",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "revision": "R datasets beaver1; actual observation times",
+      "title": "Reynolds (1994), Body Temperature Series of Two Beavers",
+      "uri": "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/beavers.html"
+    }
+  ],
+  "title": "Body temperature telemetry of beaver 1",
+  "version": "1"
+}

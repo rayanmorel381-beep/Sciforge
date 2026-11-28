@@ -1,0 +1,1 @@
+{"/outputs/0/value":{"component":"","domain":"Maths","format":"Matrix","operation":"poisson_jacobi","parameters":{"dx":0.5,"dy":0.5,"f_rhs":{"matrix":[[6.0,6.0,6.0],[6.0,6.0,6.0],[6.0,6.0,6.0]]},"max_iter":{"integer":10},"tol":1e-12,"u":{"matrix":[[1.0,1.25,2.0],[1.5,0.0,2.5],[3.0,3.25,4.0]]}}}}

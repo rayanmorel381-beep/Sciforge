@@ -1,0 +1,146 @@
+{
+  "description": "Planar surface and Maunga Whau terrain interpolation",
+  "id": "geology-elevation_grid",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "5bd988df4fc742e7d16dba2946d8051717d321eddc963c54cdf305b452d2103e",
+        "size": 803
+      },
+      "path": "data.csv",
+      "profiles": [
+        "geology/elevation_grid"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "grid.json",
+      "integrity": {
+        "sha256": "d1bd17382651a573c8a73af740d6d71a4ab04604627153680b7a53f870acc949",
+        "size": 1977
+      },
+      "path": "grid.json",
+      "profiles": [
+        "geology/elevation_grid"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "mask.json",
+      "integrity": {
+        "sha256": "cde960125a53e829a9fcd07a6eb6a42315877acbf566182700259b7c006b6581",
+        "size": 1307
+      },
+      "path": "mask.json",
+      "profiles": [
+        "geology/elevation_grid"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "maunga-whau-mask.json",
+      "integrity": {
+        "sha256": "e8f1e8262af44dcfe189b6aa0c17c00196f85747c37af82b8a42dbe8714a2f15",
+        "size": 65
+      },
+      "path": "maunga-whau-mask.json",
+      "profiles": [
+        "geology/elevation_grid"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "maunga-whau.json",
+      "integrity": {
+        "sha256": "b67b6cc683e5e05f235a5800d8960b0ce7fce9c446f4108485467388baaea7e2",
+        "size": 93
+      },
+      "path": "maunga-whau.json",
+      "profiles": [
+        "geology/elevation_grid"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Retain the license reference for every use or modification, including partial or internal use; review third-party notices",
+    "license": "SciForge Dataset: MIT with mandatory traceability condition (LICENSE section 5); see individual notices for third-party material",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Planar surface and Maunga Whau terrain interpolation",
+    "parameters": {
+      "implementation": "dataset/src/geology.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:584ba207b4e525660051b826710b2fdc7734085f2544d1d3608c7494924b7219",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/geology.rs"
+    }
+  ],
+  "title": "geology/elevation_grid",
+  "version": "1"
+}

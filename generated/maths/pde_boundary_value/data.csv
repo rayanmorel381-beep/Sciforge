@@ -1,0 +1,2 @@
+boundary_conditions_resource,coefficients,equation,mesh_resource
+boundary.json,"{""f"":2,""k"":1}",-k*u''=f,mesh.json

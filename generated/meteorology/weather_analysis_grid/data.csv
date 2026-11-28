@@ -1,0 +1,2 @@
+field_resource,grid_resource,projection,unit,valid_time,variable,vertical
+temperature-0.json,grid.json,"{""axes"":[""x"",""y"",""z""],""name"":""right-handed Cartesian"",""origin"":""model origin""}","{""quantity_kind"":""temperature"",""symbol"":""K""}","{""epoch"":""0"",""scale"":""elapsed hours""}",temperature,"{""datum"":""virtual mean sea level"",""positive_direction"":""up""}"

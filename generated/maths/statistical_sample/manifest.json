@@ -1,0 +1,102 @@
+{
+  "description": "Deterministic systematic sample of a quadratic response",
+  "id": "maths-statistical_sample",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "739a8b6e4f26b02b23a2456b8256c46c453c48b816ad13e4d66e7f40c5229f86",
+        "size": 172
+      },
+      "path": "data.csv",
+      "profiles": [
+        "maths/statistical_sample"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "data.json",
+      "integrity": {
+        "sha256": "e6f93ef4e3f5ac317c99710de8e170c87a452f64438ee34aa794a38415fdfe08",
+        "size": 594
+      },
+      "path": "data.json",
+      "profiles": [
+        "maths/statistical_sample"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "nist-numacc1-results.json",
+      "integrity": {
+        "sha256": "afa0006f76684b28039397ed9f660505f38179af34bf3b8d4eef9ada4a330acc",
+        "size": 510
+      },
+      "path": "nist-numacc1-results.json",
+      "profiles": [
+        "maths/statistical_sample"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Retain the license reference for every use or modification, including partial or internal use; review third-party notices",
+    "license": "SciForge Dataset: MIT with mandatory traceability condition (LICENSE section 5); see individual notices for third-party material",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Deterministic systematic sample of a quadratic response",
+    "parameters": {
+      "implementation": "dataset/src/maths.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:5d53eb76eb2572ef310e638115aa5680be246576d5a24bc63fec6c4dc56a9a3d",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/maths.rs"
+    }
+  ],
+  "title": "maths/statistical_sample",
+  "version": "1"
+}

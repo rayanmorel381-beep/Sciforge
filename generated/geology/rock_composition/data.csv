@@ -1,0 +1,2 @@
+analyte,content,detection_limit,lithology,method,normalization,sample_id
+SiO2,"{""unit"":{""quantity_kind"":""dimensionless"",""symbol"":""1""},""value"":1.0}","{""unit"":{""quantity_kind"":""dimensionless"",""symbol"":""1""},""value"":0.0}",monomineralic quartz,stoichiometric endmember,anhydrous oxide mass fraction,ideal-quartz

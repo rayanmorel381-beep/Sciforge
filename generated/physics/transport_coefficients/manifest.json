@@ -1,0 +1,58 @@
+{
+  "description": "Stokes-Einstein diffusion of 1 micrometre-radius spheres in constant viscosity fluid",
+  "id": "physics-transport_coefficients",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "650af73317b5aa1b6f0affe24f014b259e41323f021a8c77ac29d58ddd2c719a",
+        "size": 7399
+      },
+      "path": "data.csv",
+      "profiles": [
+        "physics/transport_coefficients"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Retain the license reference for every use or modification, including partial or internal use; review third-party notices",
+    "license": "SciForge Dataset: MIT with mandatory traceability condition (LICENSE section 5); see individual notices for third-party material",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Stokes-Einstein diffusion of 1 micrometre-radius spheres in constant viscosity fluid",
+    "parameters": {
+      "implementation": "dataset/src/physics.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:d60ea8995b2f69a31b70e053d9739c0235b623400da46d043f764ac3ecd968f1",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/physics.rs"
+    }
+  ],
+  "title": "physics/transport_coefficients",
+  "version": "1"
+}

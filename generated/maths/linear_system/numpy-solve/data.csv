@@ -1,0 +1,2 @@
+columns,matrix_resource,properties,rhs_resource,rows,solution_resource
+2,matrix.json,"[""nonsymmetric""]",rhs.json,2,solution.json

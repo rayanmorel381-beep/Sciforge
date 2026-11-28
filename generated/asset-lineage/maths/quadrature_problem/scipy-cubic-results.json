@@ -1,0 +1,1 @@
+{"/outputs/0/value":{"component":"","domain":"Maths","format":"Scalar","operation":"simpson_polynomial","parameters":{"intervals":{"integer":2},"lower":0.0,"poly":{"polynomial":[0.0,0.0,0.0,1.0]},"upper":9.0}}}

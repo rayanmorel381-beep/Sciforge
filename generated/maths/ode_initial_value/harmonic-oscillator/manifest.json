@@ -1,0 +1,50 @@
+{
+  "description": "Unit-frequency harmonic oscillator",
+  "id": "maths-ode_initial_value-harmonic-oscillator",
+  "nature": "reference_table",
+  "production": "compiled",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "2a2559c3492e0da0909b7f8edeabc2815d7610bcf761e7812d3b3807cc98f62e",
+        "size": 313
+      },
+      "path": "data.csv",
+      "profiles": [
+        "maths/ode_initial_value"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "Simple harmonic oscillator, analytical solution"
+      }
+    ],
+    "conditions": "Review source terms before publication",
+    "license": "See cited source",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "revision": "SciML analytical family; local choice x(0)=1, v(0)=0, omega=1",
+      "title": "Simple harmonic oscillator, analytical solution",
+      "uri": "https://docs.sciml.ai/DiffEqDocs/v8.0/examples/classical_physics/"
+    }
+  ],
+  "title": "Unit-frequency harmonic oscillator",
+  "version": "1"
+}

@@ -1,0 +1,116 @@
+{
+  "description": "Definite integral of a cubic",
+  "id": "maths-quadrature_problem-scipy-cubic",
+  "nature": "reference_table",
+  "production": "compiled",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "a2134a7d61ec4e6554dbcab889fab7f8230cb4403742f6834f9d9d3eae5c6fab",
+        "size": 87
+      },
+      "path": "data.csv",
+      "profiles": [
+        "maths/quadrature_problem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "expected.json",
+      "integrity": {
+        "sha256": "22426dcd6d51a36ec959389e3a62406c859792c860a616c0783ca0ebc43d1fd4",
+        "size": 7
+      },
+      "path": "expected.json",
+      "profiles": [
+        "maths/quadrature_problem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "integrand.json",
+      "integrity": {
+        "sha256": "8d09feb0af33798c26abc1e1c69a7eded4d04c161da5868e13b980f6aece446f",
+        "size": 44
+      },
+      "path": "integrand.json",
+      "profiles": [
+        "maths/quadrature_problem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "rule.json",
+      "integrity": {
+        "sha256": "6280a66088cf36e225eba54dccb3a8dfe7a9c612f4e55e6f03a741e5733026f5",
+        "size": 86
+      },
+      "path": "rule.json",
+      "profiles": [
+        "maths/quadrature_problem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "Definite integral of a cubic"
+      }
+    ],
+    "conditions": "Review source terms before publication",
+    "license": "See cited source",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "revision": "Worked examples",
+      "title": "Definite integral of a cubic",
+      "uri": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.simpson.html"
+    }
+  ],
+  "title": "Definite integral of a cubic",
+  "version": "1"
+}

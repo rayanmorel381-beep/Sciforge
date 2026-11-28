@@ -1,0 +1,144 @@
+{
+  "description": "Manufactured SciForge positive definite system with known exact solution",
+  "id": "maths-linear_system",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "6212ff3501de5f50018997a2887d5940e25da02c90a4a690e45bcd15ea53cb76",
+        "size": 150
+      },
+      "path": "data.csv",
+      "profiles": [
+        "maths/linear_system"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "matrix.json",
+      "integrity": {
+        "sha256": "92d682c2e0d093dc5ee9c0f603b8831ccda6bb17fdc7cf6a48bd4d46cb0ef8af",
+        "size": 164
+      },
+      "path": "matrix.json",
+      "profiles": [
+        "maths/linear_system"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "rhs.json",
+      "integrity": {
+        "sha256": "acbd8249440f20f08066306aa4e9235c0105b208b42bb6e3b9fd968b1ffb693b",
+        "size": 42
+      },
+      "path": "rhs.json",
+      "profiles": [
+        "maths/linear_system"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "solution.json",
+      "integrity": {
+        "sha256": "67b5def776145d04ec7889297959d8915d6bb0ea727bf1efae991669b3a4e504",
+        "size": 59
+      },
+      "path": "solution.json",
+      "profiles": [
+        "maths/linear_system"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Retain the license reference for every use or modification, including partial or internal use; review third-party notices",
+    "license": "SciForge Dataset: MIT with mandatory traceability condition (LICENSE section 5); see individual notices for third-party material",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Manufactured SciForge positive definite system with known exact solution",
+    "parameters": {
+      "implementation": "dataset/src/maths.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:5d53eb76eb2572ef310e638115aa5680be246576d5a24bc63fec6c4dc56a9a3d",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/maths.rs"
+    },
+    {
+      "revision": "sha256:1235ca18027748f71a38567c292c37764f4d0fbee2354dcfafadf98c83f9786d",
+      "title": "Local scientific source",
+      "uri": "crates/lib/tests/data/dataset_cases/matrix.json"
+    },
+    {
+      "revision": "sha256:be020cf3207669de72dfc66cd8f458d8b474d6298878a78eb1af7ae41f358cd1",
+      "title": "Local scientific source",
+      "uri": "crates/lib/tests/data/dataset_cases/rhs.json"
+    },
+    {
+      "revision": "sha256:52a8c03ffd2d213e1220cf90716938d00493c3ab639a410517f09bf2b7ad5b1e",
+      "title": "Local scientific source",
+      "uri": "crates/lib/tests/data/dataset_cases/solution.json"
+    },
+    {
+      "revision": "sha256:2314ed6eeb2c3c6ae02bf4224d49f90b3d5f1b1de4527ca23eb8bdc80d6d4781",
+      "title": "Local scientific source",
+      "uri": "crates/lib/tests/data/dataset_cases/system.json"
+    }
+  ],
+  "title": "maths/linear_system",
+  "version": "1"
+}

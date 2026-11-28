@@ -1,0 +1,146 @@
+{
+  "description": "Exact periodic 2D temperature advection sampled on an 8 by 8 horizontal grid",
+  "id": "meteorology-forecast_grid",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "dc8111de84607376d8c1e01cf86ef79eedc831f9e9e62676aa461f34ee2a6f1d",
+        "size": 341
+      },
+      "path": "data.csv",
+      "profiles": [
+        "meteorology/forecast_grid"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "grid.json",
+      "integrity": {
+        "sha256": "a3cba2ce2160df084db052e4641a3279d2f70526d7ae526f322d7b32d32dd120",
+        "size": 80
+      },
+      "path": "grid.json",
+      "profiles": [
+        "meteorology/forecast_grid"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "ncep-sigma995.json",
+      "integrity": {
+        "sha256": "20be476698d69b79edb68d4964daf5debb74582f39abf1cd0a17e4714d5d7aa8",
+        "size": 323
+      },
+      "path": "ncep-sigma995.json",
+      "profiles": [
+        "meteorology/forecast_grid"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "temperature-0.json",
+      "integrity": {
+        "sha256": "255756da7d3a4b8078e7f6f075fa55a9e575b3a2c8181b58cad2235bfa9b8b4e",
+        "size": 1018
+      },
+      "path": "temperature-0.json",
+      "profiles": [
+        "meteorology/forecast_grid"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "ucar-neighborhood.json",
+      "integrity": {
+        "sha256": "78de815fbf8d87e23038eb45e82fe1a84df6fbe2b70afed991125f4d42a47e2f",
+        "size": 132
+      },
+      "path": "ucar-neighborhood.json",
+      "profiles": [
+        "meteorology/forecast_grid"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Retain the license reference for every use or modification, including partial or internal use; review third-party notices",
+    "license": "SciForge Dataset: MIT with mandatory traceability condition (LICENSE section 5); see individual notices for third-party material",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Exact periodic 2D temperature advection sampled on an 8 by 8 horizontal grid",
+    "parameters": {
+      "implementation": "dataset/src/meteorology.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:1917af50e077d3dcc64453cd4c71e5bc899c2b99b90e4d9f6c5d3a992d247348",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/meteorology.rs"
+    }
+  ],
+  "title": "meteorology/forecast_grid",
+  "version": "1"
+}

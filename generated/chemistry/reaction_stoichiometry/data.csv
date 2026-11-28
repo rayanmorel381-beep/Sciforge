@@ -1,0 +1,4 @@
+phase,reaction,signed_coefficient,species
+aqueous,2 H2O <=> H3O+ + OH-,-2.0,H2O
+aqueous,2 H2O <=> H3O+ + OH-,1.0,H3O+
+aqueous,2 H2O <=> H3O+ + OH-,1.0,OH-

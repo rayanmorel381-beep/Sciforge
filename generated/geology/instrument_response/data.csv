@@ -1,0 +1,2 @@
+channel,input_unit,output_unit,sensitivity,stages,validity
+MODEL.VEL,"{""quantity_kind"":""velocity"",""symbol"":""m/s""}","{""quantity_kind"":""count"",""symbol"":""count""}","{""unit"":{""quantity_kind"":""velocity sensor sensitivity"",""symbol"":""count/(m/s)""},""value"":1000000.0}","[""flat gain; no filter""]",ideal digital model below Nyquist

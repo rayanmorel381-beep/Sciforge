@@ -1,0 +1,17 @@
+density,depth_km,interface_side,vp_km_s,vs_km_s
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":2.72}",20,above,5.8,3.46
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":2.92}",20,below,6.5,3.85
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":2.92}",35,above,6.5,3.85
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":3.3198}",35,below,8.04,4.48
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":3.4258}",210,above,8.3,4.518
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":3.4258}",210,below,8.3,4.523
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":3.547}",410,above,9.03,4.87
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":3.7557}",410,below,9.36,5.08
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":4.0646}",660,above,10.2,5.61
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":4.3714}",660,below,10.79,5.96
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":5.4817}",2740,above,13.6494,7.249
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":5.4817}",2740,below,13.6494,7.249
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":5.5515}",2891.5,above,13.6602,7.2811
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":9.9145}",2891.5,below,8,0
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":12.1391}",5153.5,above,10.289,0
+"{""unit"":{""quantity_kind"":""mass density"",""symbol"":""g/cm3""},""value"":12.7037}",5153.5,below,11.0427,3.5043

@@ -1,0 +1,80 @@
+{
+  "description": "Constant-speed circular movement, radius 10 m and period 60 s",
+  "id": "biology-movement_track",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "brock-steps.json",
+      "integrity": {
+        "sha256": "6fb1fd8a49b77bdb706e454d1317e9ad154834452464eabceac1d01c38537cbf",
+        "size": 775
+      },
+      "path": "brock-steps.json",
+      "profiles": [
+        "biology/movement_track"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "a6dbb255189b5b9a0e3e7f6d3586d70a95d50a9646f814891ed5d4e4fbb6caaf",
+        "size": 61300
+      },
+      "path": "data.csv",
+      "profiles": [
+        "biology/movement_track"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Retain the license reference for every use or modification, including partial or internal use; review third-party notices",
+    "license": "SciForge Dataset: MIT with mandatory traceability condition (LICENSE section 5); see individual notices for third-party material",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Constant-speed circular movement, radius 10 m and period 60 s",
+    "parameters": {
+      "implementation": "dataset/src/biology.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:353e13fb1c6a94b020585ce1e2815e9bd01da20782207bef324116f18b916672",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/biology.rs"
+    }
+  ],
+  "title": "biology/movement_track",
+  "version": "1"
+}

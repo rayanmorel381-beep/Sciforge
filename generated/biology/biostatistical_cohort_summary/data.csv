@@ -1,0 +1,2 @@
+denominator,dispersion,estimate,estimator,group,population_definition,sample_size,variable
+24,"{""kind"":""population standard deviation"",""magnitude"":3.082207001484488,""unit"":{""quantity_kind"":""count"",""symbol"":""individuals""}}","{""unit"":{""quantity_kind"":""count"",""symbol"":""individuals""},""value"":5}",arithmetic mean,virtual quadrats,all 24 quadrats in model garden,24,plant count

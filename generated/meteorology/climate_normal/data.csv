@@ -1,0 +1,2 @@
+location,minimum_coverage,reference_period,season,statistic,value,variable
+virtual-diurnal,1.0,"model years 1–30, 365 days per year",annual,arithmetic mean of hourly values,"{""unit"":{""quantity_kind"":""temperature"",""symbol"":""K""},""value"":287.9999999999991}",temperature

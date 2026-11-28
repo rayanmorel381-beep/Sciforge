@@ -1,0 +1,2 @@
+axis_units,dimension,distinct,domain,nodes_resource,ordered,values_resource
+"[""1""]",1,true,"[0,1]",nodes.json,true,values.json

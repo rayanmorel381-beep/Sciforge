@@ -1,0 +1,124 @@
+{
+  "description": "Polynomial integral with exact value 1/3",
+  "id": "maths-quadrature_problem",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "cc11aff42e91c5ee4195fd00ba11a06225289f3c1d2fb7f16f795c3e37d21c10",
+        "size": 87
+      },
+      "path": "data.csv",
+      "profiles": [
+        "maths/quadrature_problem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "integrand.json",
+      "integrity": {
+        "sha256": "33accee78d0468052f6695a6f704ceb8eaa184388c2199f19f2d8af457a913ae",
+        "size": 35
+      },
+      "path": "integrand.json",
+      "profiles": [
+        "maths/quadrature_problem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "rule.json",
+      "integrity": {
+        "sha256": "9baaed211ab05aae84b8e5b250e09ed45e4460c2629588e07b82e689fb273dae",
+        "size": 94
+      },
+      "path": "rule.json",
+      "profiles": [
+        "maths/quadrature_problem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "scipy-cubic-results.json",
+      "integrity": {
+        "sha256": "61727eaa63d392189768e546c22941221341a20d909e4db021dad1740cc0bdd9",
+        "size": 406
+      },
+      "path": "scipy-cubic-results.json",
+      "profiles": [
+        "maths/quadrature_problem"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Retain the license reference for every use or modification, including partial or internal use; review third-party notices",
+    "license": "SciForge Dataset: MIT with mandatory traceability condition (LICENSE section 5); see individual notices for third-party material",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Polynomial integral with exact value 1/3",
+    "parameters": {
+      "implementation": "dataset/src/maths.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:5d53eb76eb2572ef310e638115aa5680be246576d5a24bc63fec6c4dc56a9a3d",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/maths.rs"
+    }
+  ],
+  "title": "maths/quadrature_problem",
+  "version": "1"
+}
