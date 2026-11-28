@@ -9,9 +9,9 @@
 **Rejouer le générateur.** Placez le moteur à la révision voulue dans `../sciforge/`. Depuis la racine de la branche `datasets`, les commandes suivantes utilisent le verrou Cargo et les dépendances déjà présentes en cache.
 
 ```bash
-cargo test --frozen
-cargo run --frozen -- update
-cargo run --frozen -- audit
+cargo test --frozen --target "$(rustc -vV | sed -n 's/^host: //p')"
+cargo run --frozen --target "$(rustc -vV | sed -n 's/^host: //p')" -- update
+cargo run --frozen --target "$(rustc -vV | sed -n 's/^host: //p')" -- audit
 ```
 
 `update` crée ou actualise `generated/` et écrit les rapports locaux. `audit` compare ce candidat à deux régénérations. Les collections approuvées sont dans `generated/` sur la branche. Pour interpréter un résultat, consultez [review.json](../reports/review.json) et sa portée de contrôle. Un fichier intègre et un calcul reproductible peuvent encore présenter un écart avec une mesure publique. Le README déroule le [cas de la halite](../README.md).

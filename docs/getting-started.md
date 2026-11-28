@@ -43,8 +43,8 @@ Choose a fresh temporary destination. The commands alter only its CSV. Cargo use
 
 ```bash
 trial=$(mktemp -d)
-cargo run --frozen -- generate "$trial/candidate"
-cargo run --frozen -- check "$trial/candidate"
+cargo run --frozen --target "$(rustc -vV | sed -n 's/^host: //p')" -- generate "$trial/candidate"
+cargo run --frozen --target "$(rustc -vV | sed -n 's/^host: //p')" -- check "$trial/candidate"
 printf '\n' >> "$trial/candidate/chemistry/crystal_structure/data.csv"
 if cargo run --frozen -- check "$trial/candidate" >"$trial/check.log" 2>&1; then
   echo "Unexpected success: inspect the candidate path."

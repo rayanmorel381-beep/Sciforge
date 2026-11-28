@@ -48,7 +48,7 @@ Use a full 40-digit commit SHA for reproducibility. The historical method name `
 ## Tester l’intégration hors ligne / Offline integration test
 
 ```bash
-cargo test --frozen --manifest-path ../sciforge/Cargo.toml \
+cargo test --frozen --target "$(rustc -vV | sed -n 's/^host: //p')" --manifest-path ../sciforge/Cargo.toml \
   -p sciforge-hub --lib --no-default-features --features dataset tools::repository::
 ```
 

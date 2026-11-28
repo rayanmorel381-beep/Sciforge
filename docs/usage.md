@@ -2,6 +2,10 @@
 
 # Notice d’utilisation / User guide
 
+Un `cargo build` lancé depuis ce dossier sélectionne les 53 cibles de la matrice SciForge. Chaque cible nécessite sa bibliothèque standard ainsi que les outils d’édition de liens appropriés. Pour exécuter le générateur ou ses tests, les exemples sélectionnent explicitement la cible de la machine. Le workflow compile depuis le répertoire temporaire du runner avec `--manifest-path` pour produire son exécutable Linux.
+
+Running `cargo build` here selects the 53 targets in the SciForge matrix. Each target requires its standard library and suitable linker tooling. The examples explicitly select the host for tests and dataset generation. The workflow builds its Linux executable from the runner’s temporary directory using `--manifest-path`.
+
 ## Première exécution / First run
 
 Le projet est un exécutable Rust indépendant. Placez les deux copies de travail côte à côte, avec cette branche dans un répertoire et le moteur dans `../sciforge/`. Le manifeste utilise le hub par chemin local. Depuis le répertoire contenant son [Cargo.toml](../Cargo.toml), vérifiez les deux révisions puis lancez les commandes ci-dessous. Le workflow utilise Rust 1.94.1. En mode `--frozen`, Cargo exige les dépendances verrouillées déjà en cache.
@@ -11,9 +15,9 @@ This is a standalone Rust executable. Keep the engine checkout at `../sciforge/`
 ```bash
 git rev-parse HEAD
 git -C ../sciforge rev-parse HEAD
-cargo test --frozen
-cargo run --frozen -- update
-cargo run --frozen -- audit
+cargo test --frozen --target "$(rustc -vV | sed -n 's/^host: //p')"
+cargo run --frozen --target "$(rustc -vV | sed -n 's/^host: //p')" -- update
+cargo run --frozen --target "$(rustc -vV | sed -n 's/^host: //p')" -- audit
 ```
 
 Après `update`, ouvrez `reports/update-report.json` pour le statut et les fichiers affectés, puis `reports/review.json` pour les conclusions scientifiques du candidat. Le journal `reports/benchmark-report.jsonl` contient les rapports des exécutions. Les collections d’une révision publiée se trouvent dans son dossier `generated/`. Une exécution locale ne les publie pas.
@@ -38,8 +42,8 @@ Arguments après `cargo run --frozen --` / Arguments after `cargo run --frozen -
 Pour essayer la génération dans un répertoire dédié, choisissez un nom de destination encore inexistant / To try generation separately, choose a destination that does not yet exist:
 
 ```bash
-cargo run --frozen -- generate ./candidate-local
-cargo run --frozen -- check ./candidate-local
+cargo run --frozen --target "$(rustc -vV | sed -n 's/^host: //p')" -- generate ./candidate-local
+cargo run --frozen --target "$(rustc -vV | sed -n 's/^host: //p')" -- check ./candidate-local
 ```
 
 Pour la branche, `update` alimente trois dossiers voisins, `generated/`, `reports/` et `references/`. Pour la commande isolée `generate DEST` ou `import-local DEST SNAPSHOTS`, le rapport est écrit dans `DEST/reports/review.json` afin que chaque essai reste autonome. La commande `check DEST` recalcule les contrôles en lecture seule. `audit` compare aussi les octets du rapport scientifique aux deux rejeux.
