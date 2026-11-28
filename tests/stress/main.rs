@@ -127,8 +127,9 @@ struct StressJob {
     cargo_args: Vec<String>,
 }
 
-fn cargo_output(args: &[String]) -> std::process::Output {
-    Command::new("cargo")
+fn cargo_test_output(args: &[String]) -> std::process::Output {
+    Command::new(env!("CARGO"))
+        .args(["test", "--target", "host-tuple"])
         .args(args)
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
@@ -159,7 +160,7 @@ fn discover_test_jobs(target: &str, selector: &[&str]) -> Vec<StressJob> {
     list_args.push("--".to_string());
     list_args.push("--list".to_string());
 
-    let output = cargo_output(&list_args);
+    let output = cargo_test_output(&list_args);
     assert!(
         output.status.success(),
         "failed to list tests for target {target}: {}",
@@ -214,25 +215,25 @@ fn discover_test_jobs(target: &str, selector: &[&str]) -> Vec<StressJob> {
 
 fn discover_all_test_jobs() -> (Vec<String>, Vec<StressJob>) {
     let selectors = [
-        ("lib", vec!["test", "--lib"]),
-        ("benchmark", vec!["test", "--test", "benchmark"]),
-        ("parser", vec!["test", "--test", "parser"]),
-        ("constants", vec!["test", "--test", "constants"]),
-        ("maths", vec!["test", "--test", "maths"]),
-        ("physics", vec!["test", "--test", "physics"]),
-        ("chemistry", vec!["test", "--test", "chemistry"]),
-        ("biology", vec!["test", "--test", "biology"]),
-        ("geology", vec!["test", "--test", "geology"]),
-        ("astronomy", vec!["test", "--test", "astronomy"]),
-        ("meteorology", vec!["test", "--test", "meteorology"]),
-        ("hub", vec!["test", "--test", "hub"]),
+        ("lib", vec!["--lib"]),
+        ("benchmark", vec!["--test", "benchmark"]),
+        ("parser", vec!["--test", "parser"]),
+        ("constants", vec!["--test", "constants"]),
+        ("maths", vec!["--test", "maths"]),
+        ("physics", vec!["--test", "physics"]),
+        ("chemistry", vec!["--test", "chemistry"]),
+        ("biology", vec!["--test", "biology"]),
+        ("geology", vec!["--test", "geology"]),
+        ("astronomy", vec!["--test", "astronomy"]),
+        ("meteorology", vec!["--test", "meteorology"]),
+        ("hub", vec!["--test", "hub"]),
         (
             "scientific_validation",
-            vec!["test", "--test", "scientific_validation"],
+            vec!["--test", "scientific_validation"],
         ),
         (
             "scientific_properties",
-            vec!["test", "--test", "scientific_properties"],
+            vec!["--test", "scientific_properties"],
         ),
     ];
 
@@ -345,11 +346,7 @@ fn stress_noise() {
     let worker_count_str = worker_count.to_string();
     let noise_result = format!(
         "workers={} rounds_per_worker={} rounds_total={} checksum={} rounds_per_sec={:.2}",
-        worker_count,
-        rounds_per_worker,
-        total_rounds,
-        checksum,
-        rounds_per_sec,
+        worker_count, rounds_per_worker, total_rounds, checksum, rounds_per_sec,
     );
     let bench_result = String::from("bench(stress_noise_pipeline)");
 
@@ -383,8 +380,12 @@ fn stress_noise() {
             grid_col: Some(2),
         },
     ];
-    export("Stress Noise", &noise_entries, &reset_stress_output_dir("noise"))
-        .expect("failed to export stress report");
+    export(
+        "Stress Noise",
+        &noise_entries,
+        &reset_stress_output_dir("noise"),
+    )
+    .expect("failed to export stress report");
 
     assert_eq!(finite_count, worker_count);
     assert!(checksum != 0);
@@ -405,7 +406,7 @@ struct RunResult {
 
 fn run_cargo(args: Vec<String>) -> RunResult {
     let start = Instant::now();
-    let output = cargo_output(&args);
+    let output = cargo_test_output(&args);
 
     RunResult {
         elapsed_ms: start.elapsed().as_millis(),
@@ -423,17 +424,26 @@ fn stress_global() {
     let total_jobs = jobs.len();
     let launch_start = Instant::now();
 
-    let mut handles = Vec::with_capacity(total_jobs);
-    for job in jobs {
-        handles.push(thread::spawn(move || {
-            let result = run_cargo(job.cargo_args.clone());
-            (job, result)
-        }));
-    }
-
+    // Each worker launches Cargo. Bound concurrency independently of the number of tests.
+    let workers = thread::available_parallelism()
+        .map_or(2, usize::from)
+        .clamp(2, 8);
     let mut results = Vec::with_capacity(total_jobs);
-    for handle in handles {
-        results.push(handle.join().expect("stress worker panicked"));
+    let mut jobs = jobs.into_iter();
+    while jobs.len() > 0 {
+        let handles: Vec<_> = jobs
+            .by_ref()
+            .take(workers)
+            .map(|job| {
+                thread::spawn(move || {
+                    let result = run_cargo(job.cargo_args.clone());
+                    (job, result)
+                })
+            })
+            .collect();
+        for handle in handles {
+            results.push(handle.join().expect("stress worker panicked"));
+        }
     }
 
     let total_elapsed_ms = launch_start.elapsed().as_millis();
@@ -660,8 +670,12 @@ fn stress_global() {
         })
         .collect();
 
-    export("Stress Global", &entries, &reset_stress_output_dir("global"))
-        .expect("failed to export stress report");
+    export(
+        "Stress Global",
+        &entries,
+        &reset_stress_output_dir("global"),
+    )
+    .expect("failed to export stress report");
 
     assert_eq!(successful_jobs, total_jobs);
     assert!(total_elapsed_ms > 0);
