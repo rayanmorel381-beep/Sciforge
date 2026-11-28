@@ -1,0 +1,85 @@
+{
+  "description": "Hourly integrals of triangular rain rate: 0 at hour 9, 6 mm/h at noon, 0 at hour 15",
+  "id": "meteorology-precipitation_accumulation",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "fc0cf9cb420ae01113848923b5ac056a77a9addb548bb610118c95944e4009af",
+        "size": 4824
+      },
+      "path": "data.csv",
+      "profiles": [
+        "meteorology/precipitation_accumulation"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": {
+        "media_type": "application/json"
+      },
+      "id": "pittsfield-2023-06.json",
+      "integrity": {
+        "sha256": "e63c6a95bd42d5e03f394daca81dfd17a844ef348b1a4b8ae62f7c2fbacb4bab",
+        "size": 291
+      },
+      "path": "pittsfield-2023-06.json",
+      "profiles": [
+        "meteorology/precipitation_accumulation"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "application/json"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Retain the license reference for every use or modification, including partial or internal use; review third-party notices",
+    "license": "SciForge Dataset: MIT with mandatory traceability condition (LICENSE section 5); see individual notices for third-party material",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Hourly integrals of triangular rain rate: 0 at hour 9, 6 mm/h at noon, 0 at hour 15",
+    "parameters": {
+      "implementation": "dataset/src/meteorology.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:1917af50e077d3dcc64453cd4c71e5bc899c2b99b90e4d9f6c5d3a992d247348",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/meteorology.rs"
+    },
+    {
+      "revision": "CF6PSF FINAL-06-23",
+      "title": "Pittsfield MA daily precipitation and monthly total",
+      "uri": "https://www.weather.gov/media/aly/Climate/LCD/PSF/2023/psflcdjun23.pdf"
+    }
+  ],
+  "title": "meteorology/precipitation_accumulation",
+  "version": "1"
+}

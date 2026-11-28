@@ -27,7 +27,7 @@ fn read_bindings(path: &Path, profile: &str, resource: &str, spec: &Value) -> Re
     }
     Ok(sciforge_hub::api::document::from_slice(&bytes)?)
 }
-pub fn check(root: &Path, complete: bool) -> Result<()> {
+pub fn check(root: &Path, complete: bool) -> Result<Vec<Value>> {
     let mut seen = std::collections::BTreeSet::new();
     let mut schemas = Schemas::new()?;
     let catalogue = read(&root.join("catalogue.json"))?;
@@ -35,7 +35,7 @@ pub fn check(root: &Path, complete: bool) -> Result<()> {
         .validator("catalogue")?
         .validate(&catalogue)
         .map_err(|e| e.to_string())?;
-    let contract: Value = sciforge_hub::api::document::from_str(include_str!("../references/coverage.json"))?;
+    let contract: Value = sciforge_hub::api::document::from_str(include_str!("contracts/coverage.json"))?;
     let mut review = vec![];
     let published = crate::public_records::collections()?;
     let mut seen_public = std::collections::BTreeSet::new();
@@ -328,11 +328,7 @@ pub fn check(root: &Path, complete: bool) -> Result<()> {
             .into());
         }
     }
-    fs::write(
-        root.join("review.json"),
-        sciforge_hub::api::document::to_vec_pretty(&review)?,
-    )?;
-    Ok(())
+    Ok(review)
 }
 
 #[cfg(test)]

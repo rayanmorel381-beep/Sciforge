@@ -1,0 +1,43 @@
+{
+  "leaps": {
+    "uri": "https://raw.githubusercontent.com/eggert/tz/main/leap-seconds.list",
+    "sha256": "db5a895f16853b03bfc865e8d68f9fc8710ef1740e3400c701cd46a5bbbc3433"
+  },
+  "rawpeng": {
+    "uri": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins_raw.csv",
+    "sha256": "144f623143c9360fd77322a4f86acb06dc198814dbd2669724c63e6457b907bd"
+  },
+  "elements": {
+    "uri": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON",
+    "sha256": "6abc1932a117fccc4c61bf9cdbcf96a0355beac82cddba82bd436e6ce4aee72a"
+  },
+  "gri": {
+    "uri": "https://raw.githubusercontent.com/Cantera/cantera/main/data/gri30.yaml",
+    "sha256": "06650b1e0ee0012f6903d5328b1bb218cb6007d07f8ebe375d18f24811039345"
+  },
+  "quakes": {
+    "uri": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2020-01-01&endtime=2021-01-01&minmagnitude=6",
+    "sha256": "e6d12a353219a55e1d03dc42f1460bd090ed5373602c52d51b7d30a4d006a8d6",
+    "hash_json_field": "features"
+  },
+  "iasp": {
+    "uri": "https://raw.githubusercontent.com/obspy/obspy/master/obspy/taup/data/iasp91.tvel",
+    "sha256": "c16b31d1eeae292e857a4224ac98719abcad7aff5c0068204fcadeb2868dd6f2"
+  },
+  "matrix": {
+    "uri": "https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/bcsstruc1/bcsstk01.mtx.gz",
+    "sha256": "567560f75b952d9c14c0d193ded5d80370d7ca26fe49f9e67deee55f22e55699"
+  },
+  "mass": {
+    "uri": "https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/bcsstruc1/bcsstm01.mtx.gz",
+    "sha256": "6e4b43a7d55aba7746d83238bb312cca518613552df33108fd92b7fb7ad2c8c5"
+  },
+  "central_park": {
+    "uri": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/USW00094728.csv",
+    "sha256": "759c4d69753cbc9c605d970de3c2598c7a8bcd951e241e0b023d4884aab7e647"
+  },
+  "silicon": {
+    "uri": "https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/master/database/data/main/Si/nk/Green-2008.yml",
+    "sha256": "4b785ec47ca9a5ac71626dc90194115fba00575689a52c2baf1e78676c752ce4"
+  }
+}

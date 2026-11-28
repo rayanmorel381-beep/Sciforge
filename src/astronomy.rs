@@ -95,7 +95,7 @@ pub fn generate(b: &mut Batch, reports: &mut dyn std::io::Write) -> Result<()> {
     b.emit("redshift_distance","Milne model and four flat Lambda-CDM distances with zero radiation",distances)?;
     b.emit("rotation_curve","Circular test particles orbiting a point mass with GM=4.30091e5 kpc (km/s)^2",(1..=80).map(|i|{let r=i as f64/2.;Ok(json!({"galaxy":"point-mass model","distance":q(10.,"Mpc"),"radius":q(r,"kpc"),"velocity":q(crate::lineage::scalar(reports,DomainType::Astronomy,"circular_velocity",&[("mu",430091.),("r",r)])?,"km/s"),"inclination":q(90.,"deg"),"uncertainty":unc(0.,"km/s","no injected noise"),"deprojected":true}))}).collect::<Result<Vec<_>>>()?)?;
     let mut orbits=(1..=32).map(|i|Ok(json!({"body":format!("circular orbit {i}"),"centre":"Sun","epoch":time(2451545,"JD TDB"),"frame":frame("ecliptic J2000","Sun",["X","Y","Z"]),"semimajor_axis":q(polynomial_field(reports,&[0.,0.25],i as f64)?,"au"),"eccentricity":0.,"inclination":q(0.,"rad"),"ascending_node":q(0.,"rad"),"periapsis_argument":q(0.,"rad"),"anomaly":q(0.,"rad"),"anomaly_type":"mean; degenerate angles fixed at zero"}))).collect::<Result<Vec<_>>>()?;
-    let table:std::collections::BTreeMap<String,[[f64;6];2]>=sciforge_hub::api::document::from_str(include_str!("../references/jpl-table1.json"))?;
+    let table:std::collections::BTreeMap<String,[[f64;6];2]>=sciforge_hub::api::document::from_str(include_str!("reference_inputs/jpl-table1.json"))?;
     for (body,[base,rate]) in table {
         for centuries in [-1.,0.,0.25] {
             let mut element=|intercept,slope|polynomial_field(reports,&[intercept,slope],centuries);

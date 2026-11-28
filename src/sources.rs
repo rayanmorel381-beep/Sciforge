@@ -3,8 +3,55 @@ use crate::{Result, generate::hash};
 use chrono::{DateTime, Utc};
 use sciforge_hub::api::document::Value;
 use std::{collections::BTreeMap, fs, path::Path};
+// Published paths stay stable while the generator builds entirely from source inputs.
+const REFERENCE_INPUTS: &[(&str, &[u8])] = &[
+    ("epsg-7030.json", include_bytes!("reference_inputs/epsg-7030.json")),
+    ("jpl-table1.json", include_bytes!("reference_inputs/jpl-table1.json")),
+    ("leap-seconds.list", include_bytes!("reference_inputs/leap-seconds.list")),
+    ("leapseconds", include_bytes!("reference_inputs/leapseconds")),
+    ("opencv-gaussian.json", include_bytes!("reference_inputs/opencv-gaussian.json")),
+    ("public-records.json", include_bytes!("reference_inputs/public-records.json")),
+    ("upstream.json", include_bytes!("reference_inputs/upstream.json")),
+];
+
+pub fn publish_references(root: &Path) -> Result<()> {
+    use std::io::Write;
+    let directory = root.join("references");
+    fs::create_dir_all(&directory)?;
+    for &(name, bytes) in REFERENCE_INPUTS {
+        let path = directory.join(name);
+        match fs::read(&path) {
+            Ok(previous) if previous == bytes => continue,
+            Ok(_) => (),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => (),
+            Err(error) => return Err(error.into()),
+        }
+        let mut staged = tempfile::NamedTempFile::new_in(&directory)?;
+        staged.write_all(bytes)?;
+        staged.persist(path)?;
+    }
+    check_published_references(root)
+}
+
+pub fn check_published_references(root: &Path) -> Result<()> {
+    let directory = root.join("references");
+    if fs::read_dir(&directory)?.count() != REFERENCE_INPUTS.len() {
+        return Err("unexpected published reference inventory".into());
+    }
+    for &(name, bytes) in REFERENCE_INPUTS {
+        if fs::read(directory.join(name))? != bytes {
+            return Err(format!("published reference differs: {name}").into());
+        }
+    }
+    Ok(())
+}
+
 fn source_path(name: &str) -> Result<std::path::PathBuf> {
     let dataset = Path::new(env!("CARGO_MANIFEST_DIR"));
+    if let Some(file) = name.strip_prefix("dataset/references/") {
+        if !REFERENCE_INPUTS.iter().any(|(name, _)| *name == file) { return Err("unknown reference input".into()); }
+        return Ok(dataset.join("src/reference_inputs").join(file));
+    }
     let (base, relative) = match name.strip_prefix("dataset/") {
         Some(path) => (dataset.to_owned(), path),
         None => (dataset.join("../sciforge"), name),
@@ -16,7 +63,7 @@ fn source_path(name: &str) -> Result<std::path::PathBuf> {
 }
 pub fn check() -> Result<()> {
     let pins: BTreeMap<String, String> =
-        sciforge_hub::api::document::from_str(include_str!("../references/local.json"))?;
+        sciforge_hub::api::document::from_str(include_str!("contracts/local.json"))?;
     let mut faults = Vec::new();
     for (name, expected) in &pins {
         let path = source_path(name)?;
@@ -25,7 +72,7 @@ pub fn check() -> Result<()> {
         }
     }
     let upstream: BTreeMap<String, Value> =
-        sciforge_hub::api::document::from_str(include_str!("../references/upstream.json"))?;
+        sciforge_hub::api::document::from_str(include_str!("reference_inputs/upstream.json"))?;
     if upstream.is_empty() || pins.is_empty() {
         return Err("empty source registry".into());
     }
@@ -40,7 +87,7 @@ pub fn check() -> Result<()> {
             faults.push(format!("invalid registry entry: {name}"));
         }
     }
-    let text = include_str!("../references/leap-seconds.list");
+    let text = include_str!("reference_inputs/leap-seconds.list");
     let expires = text
         .lines()
         .find_map(|l| l.strip_prefix("#@"))
@@ -115,7 +162,7 @@ pub fn manifest_sources(profile: &str) -> Result<Value> {
         inputs.extend(["crates/lib/src/astronomy/planetary.rs","crates/lib/src/astronomy/celestial.rs"]);
     }
     let pins: BTreeMap<String, String> =
-        sciforge_hub::api::document::from_str(include_str!("../references/local.json"))?;
+        sciforge_hub::api::document::from_str(include_str!("contracts/local.json"))?;
     let mut records = Vec::new();
     for uri in inputs {
         let expected = pins

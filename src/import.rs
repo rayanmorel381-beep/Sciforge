@@ -337,9 +337,7 @@ fn build(source: &str, bytes: &[u8], out: &mut Collection) -> Result<()> {
 }
 
 pub fn import(schemas: &mut crate::schema::Schemas, snapshots: &Path, output: &Path) -> Result<()> {
-    let sources: V = sciforge_hub::api::document::from_reader(fs::File::open(
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("references/upstream.json"),
-    )?)?;
+    let sources: V = sciforge_hub::api::document::from_str(include_str!("reference_inputs/upstream.json"))?;
     let mut collection = Collection {
         repository: schemas,
         output: output.to_owned(),

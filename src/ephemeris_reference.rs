@@ -35,7 +35,7 @@ fn position(elements: &Elements, days: f64) -> [f64; 3] {
 }
 pub fn check(rows: &[Value]) -> Result<Value> {
     let table: BTreeMap<String, Elements> =
-        sciforge_hub::api::document::from_str(include_str!("../references/jpl-table1.json"))?;
+        sciforge_hub::api::document::from_str(include_str!("reference_inputs/jpl-table1.json"))?;
     let mut seen = BTreeSet::new();
     let mut pos_err = 0f64;
     let mut vel_err = 0f64;

@@ -1,0 +1,58 @@
+{
+  "description": "Constant velocity and NOAA HTDP Ridgecrest decade displacement",
+  "id": "geology-ground_displacement",
+  "nature": "scientific_product",
+  "production": "simulated",
+  "resources": [
+    {
+      "encoding": {
+        "media_type": "text/csv"
+      },
+      "id": "data.csv",
+      "integrity": {
+        "sha256": "0587539dde8cfac5f617dad9047337105c0c459d556c4ccfee41cee011ab41a4",
+        "size": 21942
+      },
+      "path": "data.csv",
+      "profiles": [
+        "geology/ground_displacement"
+      ],
+      "structures": [
+        {
+          "document": {
+            "language": "und",
+            "media_type": "text/csv"
+          }
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "attribution": [
+      {
+        "name": "SciForge and source maintainers"
+      }
+    ],
+    "conditions": "Retain the license reference for every use or modification, including partial or internal use; review third-party notices",
+    "license": "SciForge Dataset: MIT with mandatory traceability condition (LICENSE section 5); see individual notices for third-party material",
+    "redistribution": "conditional"
+  },
+  "schema_version": 1,
+  "simulation_run": {
+    "inputs": [],
+    "model": "Constant velocity and NOAA HTDP Ridgecrest decade displacement",
+    "parameters": {
+      "implementation": "dataset/src/geology.rs"
+    },
+    "version": "0.0.5"
+  },
+  "sources": [
+    {
+      "revision": "sha256:584ba207b4e525660051b826710b2fdc7734085f2544d1d3608c7494924b7219",
+      "title": "SciForge profile generator",
+      "uri": "dataset/src/geology.rs"
+    }
+  ],
+  "title": "geology/ground_displacement",
+  "version": "1"
+}

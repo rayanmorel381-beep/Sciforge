@@ -7,7 +7,7 @@ use chrono::{DateTime, Days, NaiveDate};
 use sciforge_hub::api::document::{Value, json};
 pub fn rows() -> Result<Vec<Value>> {
     let mut rows = vec![];
-    for line in include_str!("../references/leap-seconds.list")
+    for line in include_str!("reference_inputs/leap-seconds.list")
         .lines()
         .filter(|s| s.starts_with(|c: char| c.is_ascii_digit()))
     {
@@ -23,7 +23,7 @@ pub fn rows() -> Result<Vec<Value>> {
 }
 pub fn check(rows: &[Value]) -> Result<Value> {
     let mut expected = vec![("1972-01-01T00:00:00Z".to_string(), 10.)];
-    for line in include_str!("../references/leapseconds")
+    for line in include_str!("reference_inputs/leapseconds")
         .lines()
         .filter(|s| s.starts_with("Leap"))
     {

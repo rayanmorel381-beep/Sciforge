@@ -18,8 +18,8 @@ pub struct Collection {
     assets: std::collections::BTreeMap<String, Value>,
 }
 pub fn collections() -> Result<Vec<Collection>> {
-    let all: Vec<Value> = document::from_str(include_str!("../references/public-records.json"))?;
-    let contract:Value=document::from_str(include_str!("../references/coverage.json"))?;
+    let all: Vec<Value> = document::from_str(include_str!("reference_inputs/public-records.json"))?;
+    let contract:Value=document::from_str(include_str!("contracts/coverage.json"))?;
     let mut result = Vec::new();
     for spec in all {
         let field = |key: &str| spec[key].as_str().ok_or("missing public collection field");

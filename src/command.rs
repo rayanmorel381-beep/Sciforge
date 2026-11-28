@@ -6,14 +6,16 @@ pub fn run(args: &[std::ffi::OsString]) -> Result<()> {
         [] => update(root),
         [cmd] if cmd == "update" => update(root),
         [cmd] if cmd == "audit" => {
+            crate::sources::check_published_references(root)?;
             crate::sources::check()?;
             audit()
         }
         [cmd] if cmd == "check-sources" => {
+            crate::sources::check_published_references(root)?;
             crate::sources::check()?;
-            verify::check(&root.join("generated"), true)
+            verify::check(&root.join("generated"), true).map(|_| ())
         }
-        [cmd, path] if cmd == "check" => verify::check(Path::new(path), true),
+        [cmd, path] if cmd == "check" => verify::check(Path::new(path), true).map(|_| ()),
         [cmd, path] if cmd == "generate" => {
             crate::sources::check()?;
             stage(Path::new(path), None)
@@ -41,7 +43,10 @@ fn stage(path: &Path, sources: Option<&Path>) -> Result<()> {
         Some(dir) => crate::import::import(&mut Schemas::new()?, dir, tmp.path())?,
         None => generate::all(tmp.path())?,
     }
-    verify::check(tmp.path(), sources.is_none())?;
+    let review = verify::check(tmp.path(), sources.is_none())?;
+    let report_dir = tmp.path().join("reports");
+    fs::create_dir(&report_dir)?;
+    fs::write(report_dir.join("review.json"), sciforge_hub::api::document::to_vec_pretty(&review)?)?;
     fs::rename(tmp.path(), path)?;
     println!("Candidate: {}", path.display());
     Ok(())
@@ -95,10 +100,14 @@ fn missing_public_series(review: &[sciforge_hub::api::document::Value]) -> std::
 fn audit() -> Result<()> {
     let published = Path::new(env!("CARGO_MANIFEST_DIR")).join("generated");
     let expected = inventory(&published)?;
+    let expected_review = fs::read(published.with_file_name("reports").join("review.json"))?;
     for pass in 1..=2 {
         let tmp = tempfile::tempdir()?;
         generate::all(tmp.path())?;
-        verify::check(tmp.path(), true)?;
+        let review = verify::check(tmp.path(), true)?;
+        if sciforge_hub::api::document::to_vec_pretty(&review)? != expected_review {
+            return Err(format!("replay {pass} differs from reports/review.json").into());
+        }
         let actual = inventory(tmp.path())?;
         if let Some(path) = expected
             .keys()
@@ -113,7 +122,7 @@ fn audit() -> Result<()> {
         }
     }
     let review: Vec<sciforge_hub::api::document::Value> =
-        sciforge_hub::api::document::from_slice(&fs::read(published.join("review.json"))?)?;
+        sciforge_hub::api::document::from_slice(&expected_review)?;
     let pending = review
         .iter()
         .filter(|r| r["reference_status"] == "no independent reference compared")
@@ -146,6 +155,7 @@ fn update(root: &Path) -> Result<()> {
         .write(true)
         .open(root.join(".update.lock"))?;
     lock.lock()?;
+    fs::create_dir_all(root.join("reports"))?;
     recover_collection(root)?;
     let result = build_update(root);
     let report = match &result {
@@ -157,7 +167,7 @@ fn update(root: &Path) -> Result<()> {
             } else {
                 "generated_with_public_comparison_gaps"
             };
-            json!({"status":status,"retained_differences":diagnoses,"missing_comparable_public_series":missing,"changes":changes,"profile_report":"generated/review.json","benchmark_report":"benchmark-report.jsonl"})
+            json!({"status":status,"retained_differences":diagnoses,"missing_comparable_public_series":missing,"changes":changes,"profile_report":"reports/review.json","benchmark_report":"reports/benchmark-report.jsonl"})
         }
         Err(e) => {
             let findings=e.downcast_ref::<crate::diagnostic::Failures>().map(|report| &report.0);
@@ -166,12 +176,13 @@ fn update(root: &Path) -> Result<()> {
     };
     let mut file = tempfile::NamedTempFile::new_in(root)?;
     file.write_all(&to_vec_pretty(&report)?)?;
-    file.persist(root.join("update-report.json"))?;
+    file.persist(root.join("reports/update-report.json"))?;
     result.map(|_| ())
 }
 
 fn build_update(root: &Path) -> Result<(Vec<String>,std::collections::BTreeMap<String,sciforge_hub::api::document::Value>,Vec<sciforge_hub::api::document::Value>)> {
     crate::sources::check()?;
+    crate::sources::publish_references(root)?;
     let live = root.join("generated");
     let temp = tempfile::tempdir_in(root)?;
     let candidate = temp.path().join("candidate");
@@ -232,8 +243,9 @@ fn build_update(root: &Path) -> Result<(Vec<String>,std::collections::BTreeMap<S
                 })?;
         }
     }
-    verify::check(&candidate, true)?;
-    let review = sciforge_hub::api::document::from_slice::<Vec<sciforge_hub::api::document::Value>>(&fs::read(candidate.join("review.json"))?)?;
+    let review = verify::check(&candidate, true)?;
+    let mut review_file = tempfile::NamedTempFile::new_in(root.join("reports"))?;
+    std::io::Write::write_all(&mut review_file, &sciforge_hub::api::document::to_vec_pretty(&review)?)?;
     let missing = missing_public_series(&review);
     let mut diagnoses=Vec::new();
     for entry in &review {
@@ -262,7 +274,8 @@ fn build_update(root: &Path) -> Result<(Vec<String>,std::collections::BTreeMap<S
     } else if !changes.is_empty() {
         replace_collection(&candidate, &live)?;
     }
-    reports.persist(root.join("benchmark-report.jsonl"))?;
+    review_file.persist(root.join("reports/review.json"))?;
+    reports.persist(root.join("reports/benchmark-report.jsonl"))?;
     Ok((changes,missing,diagnoses))
 }
 
@@ -307,10 +320,10 @@ mod update_tests {
         fs::write(&file, b"stale")?;
         update(temp.path())?;
         assert_eq!(fs::read(&file)?, expected);
-        let report = fs::read_to_string(temp.path().join("update-report.json"))?;
+        let report = fs::read_to_string(temp.path().join("reports/update-report.json"))?;
         assert!(report.contains("geology/seismic_station/data.csv"));
         update(temp.path())?;
-        let report = fs::read_to_string(temp.path().join("update-report.json"))?;
+        let report = fs::read_to_string(temp.path().join("reports/update-report.json"))?;
         assert!(report.contains("\"changes\": []"));
         Ok(())
     }

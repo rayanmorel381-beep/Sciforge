@@ -35,7 +35,7 @@ pub fn row(profile: &str, r: &Value) -> Result<Option<&'static str>> {
         }
         "astronomy/orbital_elements" => {
             if r["anomaly_type"]=="mean; unwrapped JPL Table 1 fit" {
-                let table:std::collections::BTreeMap<String,[[f64;6];2]>=sciforge_hub::api::document::from_str(include_str!("../references/jpl-table1.json"))?;
+                let table:std::collections::BTreeMap<String,[[f64;6];2]>=sciforge_hub::api::document::from_str(include_str!("reference_inputs/jpl-table1.json"))?;
                 let [base,rate]=table.get(r["body"].as_str().ok_or("missing planet")?).ok_or("unknown JPL planet")?;
                 let t=(r["epoch"]["epoch"].as_str().ok_or("missing epoch")?.parse::<f64>()?-2451545.)/36525.;
                 if ![-1.,0.,0.25].contains(&t) || r["epoch"]["scale"]!="JD TDB" || r["centre"]!="Sun" {return Err("incorrect JPL epoch or centre".into());}
@@ -127,7 +127,7 @@ pub fn collection(profile: &str, rows: &[Value], dir: &Path) -> Result<Option<Va
         |p: &str| -> Result<Value> { Ok(sciforge_hub::api::document::from_reader(File::open(dir.join(p))?)?) };
     let control = match profile {
         "astronomy/filter_response" | "chemistry/spectrum" | "astronomy/sky_image" => {
-            let reference: Value = sciforge_hub::api::document::from_str(include_str!("../references/opencv-gaussian.json"))?;
+            let reference: Value = sciforge_hub::api::document::from_str(include_str!("reference_inputs/opencv-gaussian.json"))?;
             let case = &reference["cases"][profile];
             let expected = case["values"].as_array().ok_or("missing Gaussian reference")?;
             let width = usize::try_from(case["width"].as_u64().ok_or("missing Gaussian width")?)?;

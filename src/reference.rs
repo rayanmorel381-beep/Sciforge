@@ -777,7 +777,7 @@ pub fn check(profile: &str, rows: &[Value], dir: &Path) -> Result<Value> {
         }
         "geology/earth_velocity_model" => {
             let bytes = include_bytes!("../../sciforge/crates/lib/src/geology/iasp91.tvel");
-            let sources: Value = sciforge_hub::api::document::from_str(include_str!("../references/upstream.json"))?;
+            let sources: Value = sciforge_hub::api::document::from_str(include_str!("reference_inputs/upstream.json"))?;
             if hash(bytes) != sources["iasp"]["sha256"] {
                 return Err("IASP91 source digest mismatch".into());
             }

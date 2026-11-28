@@ -5,7 +5,7 @@ use std::{collections::BTreeMap, fs, path::Path};
 
 fn registry() -> Result<BTreeMap<String, Value>> {
     Ok(sciforge_hub::api::document::from_str(include_str!(
-        "../references/upstream.json"
+        "reference_inputs/upstream.json"
     ))?)
 }
 pub fn monitor(baseline: &Path) -> Result<()> {

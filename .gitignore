@@ -1,5 +1,4 @@
 /target/
-/generated/
 /.update.lock
 /.generated-before-update/
 /.dataset-headers.json

@@ -39,6 +39,8 @@ jobs:
           cd "$RUNNER_TEMP"
           rustup toolchain install 1.94.1 --profile minimal
           cargo +1.94.1 fetch --locked --manifest-path "$GITHUB_WORKSPACE/dataset/Cargo.toml"
+      - name: Remove previous outputs from the runner checkout
+        run: rm -rf -- dataset/generated dataset/reports dataset/references
       - name: Test and build offline
         run: |
           set -eu
@@ -57,8 +59,8 @@ jobs:
           mkdir "$RUNNER_TEMP/publication"
           git -C sciforge rev-parse HEAD > "$RUNNER_TEMP/publication/engine-revision.txt"
           git -C dataset rev-parse HEAD > "$RUNNER_TEMP/publication/generator-revision.txt"
-          cp -R dataset/generated/. "$RUNNER_TEMP/publication/"
-          cp -R dataset/{schemas,references,update-report.json,benchmark-report.jsonl} "$RUNNER_TEMP/publication/"
+          cp -R dataset/generated "$RUNNER_TEMP/publication/"
+          cp -R dataset/{schemas,references,reports} "$RUNNER_TEMP/publication/"
       - uses: actions/upload-artifact@v4
         id: candidate
         if: github.ref == 'refs/heads/datasets'
@@ -92,7 +94,7 @@ jobs:
         id: baseline
         with:
           path: .dataset-headers.json
-          key: dataset-headers-v1-${{ hashFiles('dataset/references/upstream.json', 'dataset/src/headers.rs') }}
+          key: dataset-headers-v1-${{ hashFiles('dataset/src/reference_inputs/upstream.json', 'dataset/src/headers.rs') }}
       - name: Build the Rust source auditor
         run: |
           set -eu
@@ -107,7 +109,7 @@ jobs:
         if: success() && steps.baseline.outputs.cache-hit != 'true'
         with:
           path: .dataset-headers.json
-          key: dataset-headers-v1-${{ hashFiles('dataset/references/upstream.json', 'dataset/src/headers.rs') }}
+          key: dataset-headers-v1-${{ hashFiles('dataset/src/reference_inputs/upstream.json', 'dataset/src/headers.rs') }}
 
   publish:
     if: startsWith(github.ref, 'refs/tags/dataset-approve-') && !github.event.deleted && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1
@@ -156,11 +158,12 @@ jobs:
             exit 1
           fi
           # Replace only published outputs. Keep the generator and its inputs.
-          git rm -qr --ignore-unmatch -- astronomy biology chemistry geology maths meteorology physics asset-lineage lineage
+          git rm -qr --ignore-unmatch -- generated reports references
           unzip -oq "$RUNNER_TEMP/candidate.zip" -x generator-revision.txt
-          test -s catalogue.json
-          test -s review.json
-          test -s update-report.json
+          test -s generated/catalogue.json
+          test -s references/upstream.json
+          test -s reports/review.json
+          test -s reports/update-report.json
           git add -A
           if ! git diff --cached --quiet; then
             git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Publish dataset from $GITHUB_SHA (approved artifact $ARTIFACT_ID)"
