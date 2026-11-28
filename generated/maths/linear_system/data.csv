@@ -1,2 +1,0 @@
-columns,matrix_resource,properties,rhs_resource,rows,solution_resource
-3,matrix.json,"[""symmetric"",""positive_definite""]",rhs.json,3,solution.json

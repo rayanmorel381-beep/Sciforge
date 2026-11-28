@@ -165,6 +165,7 @@ jobs:
           test -s reports/review.json
           test -s reports/update-report.json
           git add -A
+          git add -f -- generated/
           if ! git diff --cached --quiet; then
             git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Publish dataset from $GITHUB_SHA (approved artifact $ARTIFACT_ID)"
             git push origin HEAD:refs/heads/datasets

@@ -1,2 +1,0 @@
-field_resource,grid_resource,initialized,lead_time,unit,valid_time,variable
-temperature-0.json,grid.json,"{""epoch"":""0"",""scale"":""elapsed hours""}","{""unit"":{""quantity_kind"":""time"",""symbol"":""h""},""value"":1.0}","{""quantity_kind"":""temperature"",""symbol"":""K""}","{""epoch"":""1"",""scale"":""elapsed hours""}",temperature

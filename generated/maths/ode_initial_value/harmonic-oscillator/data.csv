@@ -1,2 +1,0 @@
-final_time,initial_state,initial_time,parameters,state_units,states,system
-"{""unit"":{""quantity_kind"":""time"",""symbol"":""s""},""value"":6.283185307179586}","[1,0]","{""unit"":{""quantity_kind"":""time"",""symbol"":""s""},""value"":0}","{""omega"":1}","[""m"",""m/s""]","[""x"",""v""]","x'=v, v'=-omega^2*x"

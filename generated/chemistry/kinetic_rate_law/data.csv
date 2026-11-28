@@ -1,3 +1,0 @@
-expression,rate_constant,reaction,reaction_orders
-rate = k [A],"{""unit"":{""quantity_kind"":""rate"",""symbol"":""1/s""},""value"":0.01}",A -> B,"{""A"":1.0}"
--d[H2O2]/dt = k [H2O2],"{""unit"":{""quantity_kind"":""1/h"",""symbol"":""1/h""},""value"":0.1155}",2 H2O2 -> 2 H2O + O2,"{""H2O2"":1.0}"

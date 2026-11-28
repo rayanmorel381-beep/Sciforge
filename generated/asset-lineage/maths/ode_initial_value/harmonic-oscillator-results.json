@@ -1,1 +1,0 @@
-{"/outputs/0/value":{"component":"","domain":"Maths","format":"Matrix","operation":"rk4_harmonic_oscillator","parameters":{"duration":6.283185307179586,"initial":{"vector":[1.0,0.0]},"omega":1.0,"steps":{"integer":512}}}}

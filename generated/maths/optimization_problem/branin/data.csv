@@ -1,2 +1,0 @@
-bounds_resource,constraints_resource,objective,parameters,sense,variables
-bounds.json,constraints.json,a*(y-b*x^2+c*x-r)^2+s*(1-t)*cos(x)+s,"{""a"":1,""b"":0.12918450914398066,""c"":1.5915494309189535,""r"":6,""s"":10,""t"":0.039788735772973836}",minimize,"[""x"",""y""]"

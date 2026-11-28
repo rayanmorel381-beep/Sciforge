@@ -1,2 +1,0 @@
-data_resource,groups,missing,observation_unit,sampling_design,variables
-data.json,"[""tree""]","{""meaning"":""missing""}",individual tree at observation day,repeated measures,"[""tree"",""age_days"",""circumference_mm""]"

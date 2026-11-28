@@ -1,1 +1,0 @@
-[{"case":"Daily thermal accumulation at mean 75 F and base 50 F; not a calendar event","inputs":{"base_temp":50.0,"daily_mean_temp":75.0},"operation":"thermal_time","result":25.0,"source":"https://mrcc.purdue.edu/resources/growing-degree-day-description","unit":"degree F day"}]

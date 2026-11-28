@@ -1,2 +1,0 @@
-area,balance,glacier,period,uncertainty
-"{""unit"":{""quantity_kind"":""area"",""symbol"":""km2""},""value"":2.656}","{""unit"":{""quantity_kind"":""water equivalent thickness"",""symbol"":""m w.e.""},""value"":-1.04}",Hellstugubreen,2022/23,"{""kind"":""reported annual mass balance uncertainty"",""magnitude"":0.3,""unit"":{""quantity_kind"":""water equivalent thickness"",""symbol"":""m w.e.""}}"

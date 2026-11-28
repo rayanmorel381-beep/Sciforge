@@ -1,2 +1,0 @@
-altitude,frame,measurement_height,position,sensors,station,validity
-"{""unit"":{""quantity_kind"":""length"",""symbol"":""m""},""value"":0.0}","{""axes"":[""x"",""y"",""z""],""name"":""right-handed Cartesian"",""origin"":""model origin""}","{""unit"":{""quantity_kind"":""length"",""symbol"":""m""},""value"":2.0}","{""components"":[0.0,0.0,0.0],""unit"":{""quantity_kind"":""length"",""symbol"":""m""}}","[""temperature"",""pressure"",""relative humidity"",""horizontal wind""]",virtual-diurnal,model days 0–10949

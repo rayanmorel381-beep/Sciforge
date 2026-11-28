@@ -1,2 +1,0 @@
-exposure,height,image_resource,instrument,pixel_unit,width
-"{""unit"":{""quantity_kind"":""time"",""symbol"":""s""},""value"":1.0}",33,pixels.json,"virtual imager, unit peak","{""quantity_kind"":""dimensionless"",""symbol"":""1""}",33

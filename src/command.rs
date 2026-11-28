@@ -184,7 +184,8 @@ fn build_update(root: &Path) -> Result<(Vec<String>,std::collections::BTreeMap<S
     crate::sources::check()?;
     crate::sources::publish_references(root)?;
     let live = root.join("generated");
-    let temp = tempfile::tempdir_in(root)?;
+    let temp = tempfile::Builder::new().prefix(".dataset-stage-").tempdir_in(root)?;
+    fs::write(temp.path().join("owner"), b"sciforge-dataset:update")?;
     let candidate = temp.path().join("candidate");
     fs::create_dir(&candidate)?;
     let mut reports = tempfile::NamedTempFile::new_in(root)?;
@@ -282,20 +283,28 @@ fn build_update(root: &Path) -> Result<(Vec<String>,std::collections::BTreeMap<S
 // Some mounted media do not implement directory exchange. Keep a recoverable
 // previous collection across the two renames and clean it after installation.
 fn recover_collection(root: &Path) -> Result<()> {
-    let backup = root.join(".generated-before-update");
-    if backup.try_exists()? {
-        let live = root.join("generated");
-        if live.try_exists()? {
-            fs::remove_dir_all(&backup)?;
-        } else {
-            fs::rename(&backup, live)?;
+    let live = root.join("generated");
+    // The update lock is held. Recover a previous tree left in its staging area.
+    for entry in fs::read_dir(root)? {
+        let entry = entry?;
+        if !entry.file_name().to_string_lossy().starts_with(".dataset-stage-")
+            || !entry.file_type()?.is_dir() {
+            continue;
         }
+        if fs::read(entry.path().join("owner")).ok().as_deref() != Some(b"sciforge-dataset:update") {
+            continue;
+        }
+        let backup = entry.path().join("previous");
+        if backup.is_dir() && !live.try_exists()? {
+            fs::rename(backup, &live)?;
+        }
+        fs::remove_dir_all(entry.path())?;
     }
     Ok(())
 }
 
 fn replace_collection(candidate: &Path, live: &Path) -> Result<()> {
-    let backup = live.with_file_name(".generated-before-update");
+    let backup = candidate.with_file_name("previous");
     fs::rename(live, &backup)?;
     if let Err(e) = fs::rename(candidate, live) {
         fs::rename(&backup, live)?;
@@ -331,8 +340,9 @@ mod update_tests {
     #[test]
     fn recovers_interrupted_directory_replacement() -> Result<()> {
         let temp = tempfile::tempdir()?;
-        let old = temp.path().join(".generated-before-update");
-        fs::create_dir(&old)?;
+        let old = temp.path().join(".dataset-stage-test/previous");
+        fs::create_dir_all(&old)?;
+        fs::write(old.with_file_name("owner"), b"sciforge-dataset:update")?;
         fs::write(old.join("marker"), b"previous")?;
         recover_collection(temp.path())?;
         assert_eq!(fs::read(temp.path().join("generated/marker"))?, b"previous");

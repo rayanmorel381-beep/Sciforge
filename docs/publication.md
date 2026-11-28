@@ -6,6 +6,10 @@ Ce parcours concerne le mainteneur qui doit décider si un artefact précis peut
 
 This procedure is for reviewing a specific candidate artifact. The workflow is defined on the [datasets branch](../.github/workflows/dataset.yml).
 
+Le job de génération supprime les sorties du checkout du runner, puis lance `sciforge-dataset update` et `audit`. La collection proposée provient de cette exécution. Une génération locale sert à vérifier le code. Pour publier, approuvez l’artefact GitHub associé au commit du générateur. Le job de publication extrait son dossier `generated/` tel quel après vérification de l’empreinte de l’archive.
+
+The generation job clears the runner checkout’s outputs, then runs `sciforge-dataset update` and `audit`. Local runs are for testing. Approve the GitHub artifact for the generator commit to publish the exact `generated/` tree from that run after the archive digest is verified.
+
 ## 1. Associer les deux révisions / Identify both revisions
 
 Le workflow ouvre la branche `main` pour le moteur et le commit déclencheur de `datasets` pour le générateur. Dans l’archive candidate, `engine-revision.txt` identifie le moteur et `generator-revision.txt` le générateur. Un nom de branche ou la version Cargo ne suffit pas à retrouver exactement le code exécuté. Gardez également l’identifiant numérique de l’artefact et celui de l’exécution Actions.

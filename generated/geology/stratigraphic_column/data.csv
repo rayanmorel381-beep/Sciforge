@@ -1,4 +1,0 @@
-bottom,interpretation,layer_index,lithology,site,top
-"{""unit"":{""quantity_kind"":""length"",""symbol"":""m""},""value"":10}",prescribed homogeneous layer,1,sandstone,virtual basin,"{""unit"":{""quantity_kind"":""length"",""symbol"":""m""},""value"":0}"
-"{""unit"":{""quantity_kind"":""length"",""symbol"":""m""},""value"":20}",prescribed homogeneous layer,2,shale,virtual basin,"{""unit"":{""quantity_kind"":""length"",""symbol"":""m""},""value"":10}"
-"{""unit"":{""quantity_kind"":""length"",""symbol"":""m""},""value"":30}",prescribed homogeneous layer,3,limestone,virtual basin,"{""unit"":{""quantity_kind"":""length"",""symbol"":""m""},""value"":20}"

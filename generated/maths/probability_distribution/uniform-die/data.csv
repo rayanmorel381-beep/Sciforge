@@ -1,2 +1,0 @@
-dimension,family,normalization,parameters,support,table_resource
-1,discrete uniform,sum of probabilities equals one,"{""high"":7,""low"":1}",integers 1 through 6,mass.json

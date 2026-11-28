@@ -1,2 +1,0 @@
-band,body,depth,duration,host,midtime,origin,uncertainty
-bolometric,opaque model planet,"{""unit"":{""quantity_kind"":""dimensionless"",""symbol"":""1""},""value"":0.010000000000000009}","{""unit"":{""quantity_kind"":""time"",""symbol"":""s""},""value"":220}",uniform model star,"{""epoch"":""0"",""scale"":""seconds from conjunction""}",predicted,"{""kind"":""no injected timing noise"",""magnitude"":0.0,""unit"":{""quantity_kind"":""time"",""symbol"":""s""}}"

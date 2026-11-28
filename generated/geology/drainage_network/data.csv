@@ -1,4 +1,0 @@
-basin_id,downstream,drainage_area,length,reach_id,slope,upstream
-virtual Y basin,"[""C""]","{""unit"":{""quantity_kind"":""area"",""symbol"":""km2""},""value"":1.0}","{""unit"":{""quantity_kind"":""length"",""symbol"":""km""},""value"":1.0}",A,0.001,[]
-virtual Y basin,"[""C""]","{""unit"":{""quantity_kind"":""area"",""symbol"":""km2""},""value"":2.0}","{""unit"":{""quantity_kind"":""length"",""symbol"":""km""},""value"":1.0}",B,0.001,[]
-virtual Y basin,[],"{""unit"":{""quantity_kind"":""area"",""symbol"":""km2""},""value"":3.0}","{""unit"":{""quantity_kind"":""length"",""symbol"":""km""},""value"":1.0}",C,0.001,"[""A"",""B""]"

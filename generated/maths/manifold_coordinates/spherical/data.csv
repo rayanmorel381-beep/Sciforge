@@ -1,2 +1,0 @@
-chart,coordinate_units,domain,index_convention,manifold,metric_resource
-spherical,"[""m"",""rad"",""rad""]","r>0, 0<theta<2*pi (azimuth), 0<phi<pi (polar)","covariant (r,theta,phi)",Euclidean three-space off the polar axis,metric.json

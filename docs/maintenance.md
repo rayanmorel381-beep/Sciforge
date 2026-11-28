@@ -17,14 +17,14 @@
 2. **Construction.** Le candidat et le journal temporaire sont écrits à côté de la collection de travail. Prévoyez de l’espace pour le candidat pendant que la précédente collection est encore présente.
 3. **Contrats.** Le programme vérifie le schéma du rapport de benchmark, le nom du format du résultat et le contenu JSON du résultat selon le schéma natif du hub. Une incohérence à ce stade signale un problème de contrat de sérialisation.
 4. **Vérification scientifique.** Le contrôle de la collection intervient avant le remplacement du candidat. Le journal de benchmark et le rapport scientifique remplissent des rôles différents : le premier décrit une exécution ; le second rapproche une valeur d’une référence.
-5. **Installation.** Si l’inventaire a changé, le programme conserve provisoirement l’ancien `generated/` sous `.generated-before-update`, puis installe le candidat. Au prochain démarrage, la récupération restaure l’ancien répertoire si le répertoire actif manque. Lorsque le répertoire actif existe, le programme nettoie la sauvegarde.
+5. **Installation.** Si l’inventaire a changé, le programme conserve provisoirement l’ancien `generated/` dans le répertoire temporaire de construction, puis installe le candidat. Au prochain démarrage, la récupération restaure l’ancien répertoire si le répertoire actif manque. Lorsque le répertoire actif existe, le programme nettoie la sauvegarde.
 6. **Bilan.** Les rapports sont écrits séparément. Après une interruption, vérifiez la dernière commande terminée avant d’associer un rapport à un candidat. Si nécessaire, relancez `update` puis `audit`.
 
 1. **Lock.** Update acquires a file lock on `.update.lock`. The file can remain after the process exits. Removing it during an update could let another process acquire a different lock.
 2. **Build.** The generator stages the candidate and run log on the same filesystem. Allow space for the new tree while the old collection still exists.
 3. **Output format.** It checks the benchmark report schema, the result format name and the serialized JSON result against the hub’s native schema.
 4. **Scientific review.** Verification precedes installation. The run log records what the engine returned. The review identifies the reference, the comparison conditions and any discrepancy.
-5. **Installation and recovery.** When replacing a changed collection, the old tree is temporarily named `.generated-before-update`. The next update restores it if `generated/` is missing, or removes the backup if the active tree exists.
+5. **Installation and recovery.** When replacing a changed collection, the old tree is held inside the temporary build directory. The next update restores it if `generated/` is missing, or removes the backup if the active tree exists.
 6. **Reports.** Reports are written separately. After an interruption, check the last completed command and rerun `update` and `audit` before associating the reports with the candidate.
 
 ## Décider à partir du rapport / Act on the summary

@@ -1,1 +1,0 @@
-[{"case":"USGS volcano-location exercise, third receiver, homogeneous 3 km path at 6 km/s","inputs":{"distance":3.0,"velocity":6.0},"operation":"travel_time","result":0.5,"source":"https://volcanoes.usgs.gov/about/edu/predict/text_only.php","unit":"s"}]

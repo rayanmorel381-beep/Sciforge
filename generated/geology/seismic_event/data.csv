@@ -1,2 +1,0 @@
-depth,event_id,frame,latitude_deg,longitude_deg,magnitude,magnitude_type,origin
-"{""unit"":{""quantity_kind"":""length"",""symbol"":""km""},""value"":6.0}",virtual-source,"{""axes"":[""longitude"",""latitude"",""depth""],""name"":""geographic"",""origin"":""spherical Earth""}",0.0,0.0,2.0,prescribed Mw,"{""epoch"":""0"",""scale"":""elapsed seconds""}"

@@ -1,2 +1,0 @@
-channel,dip_deg,elevation,network,orientation,position,station,valid_from,valid_until
-BHZ,-90.0,"{""unit"":{""quantity_kind"":""length"",""symbol"":""m""},""value"":0.0}",MODEL,"{""axis_order"":""xyz"",""frame"":{""axes"":[""x"",""y"",""z""],""name"":""right-handed Cartesian"",""origin"":""model origin""},""handedness"":""right"",""representation"":""unit quaternion wxyz""}","{""components"":[0.0,0.0,0.0],""unit"":{""quantity_kind"":""length"",""symbol"":""m""}}",ORIGIN,model time 0 s,model time 60 s

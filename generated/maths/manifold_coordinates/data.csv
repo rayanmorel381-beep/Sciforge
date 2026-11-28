@@ -1,2 +1,0 @@
-chart,coordinate_units,domain,index_convention,manifold,metric_resource
-polar,"[""m"",""rad""]","r>0, -pi<theta<pi","covariant (r,theta)",punctured Euclidean plane,metric.json
