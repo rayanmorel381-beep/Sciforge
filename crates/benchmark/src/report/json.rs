@@ -5,6 +5,22 @@ pub fn generate_json(metrics: &BenchmarkMetrics<'_>, result: &str) -> String {
     generate_json_tagged(metrics, result, &[])
 }
 
+/// One record for a JSON Lines stream. String contents are already JSON-escaped.
+pub fn generate_json_line(metrics: &BenchmarkMetrics<'_>, result: &str) -> String {
+    generate_json_line_tagged(metrics, result, &[])
+}
+
+pub fn generate_json_line_tagged(
+    metrics: &BenchmarkMetrics<'_>,
+    result: &str,
+    tags: &[(&str, &str)],
+) -> String {
+    generate_json_tagged(metrics, result, tags)
+        .lines()
+        .map(str::trim_start)
+        .collect()
+}
+
 pub fn generate_json_tagged(
     metrics: &BenchmarkMetrics<'_>,
     result: &str,

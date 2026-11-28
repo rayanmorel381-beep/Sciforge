@@ -1,12 +1,13 @@
 //! Dispatch handler for planetary geology functions.
 
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::engine::experience::experiment::ParameterValue;
+use crate::domain::common::errors::HubError;
 use crate::domain::cross_domain::planetary_geology;
 use crate::engine::dispatch::params::*;
 use crate::engine::experience::runner::RunOutput;
 
 /// Dispatches a planetary geology function call by name and returns the computed result.
-pub fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<RunOutput, HubError> {
     match func {
         "impact_energy" => Ok(RunOutput::Scalar(planetary_geology::impact_energy(
             get_f(p, "projectile_mass")?,

@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod butadiene_1_3;
 pub mod butene_1;
 pub mod decene_1;
@@ -12,6 +10,9 @@ pub mod nonene_1;
 pub mod octene_1;
 pub mod pentene_1;
 pub mod propene;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

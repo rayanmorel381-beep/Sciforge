@@ -1,6 +1,10 @@
 //! Scientific validation pipeline: reference cases, monotonicity checks,
 //! NaN safety, blocking thresholds, and exports (Markdown, CSV, LaTeX, TSV).
 
+#[cfg(feature = "dataset")]
+pub use super::repository::Repository;
+pub use sciforge_lib::dataset::{log_profile, verify_value};
+
 use crate::engine::experience::experiment::{DomainType, Experiment, ParameterValue};
 use crate::engine::experience::runner::{ExperimentRunner, RunOutput};
 
@@ -51,6 +55,8 @@ impl ValidationCase {
 /// Result of an individual validation case.
 #[derive(Debug, Clone)]
 pub struct ValidationResult {
+    /// Wall-clock duration of the dispatch call, in nanoseconds.
+    pub elapsed_ns: u128,
     /// Case name.
     pub name: String,
     /// `true` if the relative error is below the tolerance.
@@ -117,13 +123,13 @@ impl ValidationReport {
             self.passed_count(),
             self.total()
         ));
-        out.push_str("| Test | Computed | Expected | Rel. Error | Tol | Status |\n");
-        out.push_str("|------|----------|----------|------------|-----|--------|\n");
+        out.push_str("| Test | Computed | Expected | Rel. Error | Tol | Status | elapsed_ns |\n");
+        out.push_str("|------|----------|----------|------------|-----|--------|------------|\n");
         for r in &self.results {
             let status = if r.passed { "✓" } else { "✗" };
             out.push_str(&format!(
-                "| {} | {:.6e} | {:.6e} | {:.2e} | {:.0e} | {} |\n",
-                r.name, r.computed, r.expected, r.relative_error, r.tolerance, status,
+                "| {} | {:.6e} | {:.6e} | {:.2e} | {:.0e} | {} | {} |\n",
+                r.name, r.computed, r.expected, r.relative_error, r.tolerance, status, r.elapsed_ns,
             ));
         }
         if let Some(w) = self.worst_error() {
@@ -137,11 +143,18 @@ impl ValidationReport {
 
     /// Exports the report in CSV format.
     pub fn to_csv(&self) -> String {
-        let mut out = String::from("name,computed,expected,relative_error,tolerance,passed\n");
+        let mut out =
+            String::from("name,computed,expected,relative_error,tolerance,passed,elapsed_ns\n");
         for r in &self.results {
             out.push_str(&format!(
-                "{},{:.10e},{:.10e},{:.6e},{:.0e},{}\n",
-                r.name, r.computed, r.expected, r.relative_error, r.tolerance, r.passed,
+                "{},{:.10e},{:.10e},{:.6e},{:.0e},{},{}\n",
+                r.name,
+                r.computed,
+                r.expected,
+                r.relative_error,
+                r.tolerance,
+                r.passed,
+                r.elapsed_ns,
             ));
         }
         out
@@ -159,7 +172,10 @@ pub fn run_validation(cases: &[ValidationCase]) -> ValidationReport {
             exp = exp.param(k, v.clone());
         }
 
-        let vr = match runner.run(&exp) {
+        let started = std::time::Instant::now();
+        let output = runner.run(&exp);
+        let elapsed_ns = started.elapsed().as_nanos();
+        let vr = match output {
             Ok(RunOutput::Scalar(v)) => {
                 let rel_err = if case.expected == 0.0 {
                     v.abs()
@@ -167,6 +183,7 @@ pub fn run_validation(cases: &[ValidationCase]) -> ValidationReport {
                     ((v - case.expected) / case.expected).abs()
                 };
                 ValidationResult {
+                    elapsed_ns,
                     name: case.name.clone(),
                     passed: rel_err <= case.tolerance,
                     computed: v,
@@ -177,6 +194,7 @@ pub fn run_validation(cases: &[ValidationCase]) -> ValidationReport {
                 }
             }
             Ok(other) => ValidationResult {
+                elapsed_ns,
                 name: case.name.clone(),
                 passed: false,
                 computed: f64::NAN,
@@ -186,6 +204,7 @@ pub fn run_validation(cases: &[ValidationCase]) -> ValidationReport {
                 error_message: Some(format!("expected Scalar, got {:?}", other)),
             },
             Err(e) => ValidationResult {
+                elapsed_ns,
                 name: case.name.clone(),
                 passed: false,
                 computed: f64::NAN,
@@ -277,11 +296,12 @@ pub fn report_to_latex(report: &ValidationReport) -> String {
 
 /// Exports the report in TSV format.
 pub fn report_to_tsv(report: &ValidationReport) -> String {
-    let mut out = String::from("name\tcomputed\texpected\trelative_error\ttolerance\tpassed\n");
+    let mut out =
+        String::from("name\tcomputed\texpected\trelative_error\ttolerance\tpassed\telapsed_ns\n");
     for r in &report.results {
         out.push_str(&format!(
-            "{}\t{:.10e}\t{:.10e}\t{:.6e}\t{:.0e}\t{}\n",
-            r.name, r.computed, r.expected, r.relative_error, r.tolerance, r.passed,
+            "{}\t{:.10e}\t{:.10e}\t{:.6e}\t{:.0e}\t{}\t{}\n",
+            r.name, r.computed, r.expected, r.relative_error, r.tolerance, r.passed, r.elapsed_ns,
         ));
     }
     out
@@ -654,7 +674,7 @@ pub fn default_cases() -> Vec<ValidationCase> {
             1e-12,
             "Uniform CDF on [0,1]",
         ),
-        #[cfg(feature = "cross_domain")]
+        #[cfg(feature = "astrophysics")]
         ValidationCase::new(
             "astrophysics_schwarzschild_radius_sun",
             DomainType::Astrophysics,
@@ -664,7 +684,7 @@ pub fn default_cases() -> Vec<ValidationCase> {
             1e-6,
             "r_s = 2GM/c^2",
         ),
-        #[cfg(feature = "cross_domain")]
+        #[cfg(feature = "biochemistry")]
         ValidationCase::new(
             "biochemistry_gibbs_free_energy",
             DomainType::Biochemistry,
@@ -678,7 +698,7 @@ pub fn default_cases() -> Vec<ValidationCase> {
             1e-12,
             "G = H - TS",
         ),
-        #[cfg(feature = "cross_domain")]
+        #[cfg(feature = "geochemistry")]
         ValidationCase::new(
             "geochemistry_partition_coefficient",
             DomainType::Geochemistry,
@@ -688,7 +708,7 @@ pub fn default_cases() -> Vec<ValidationCase> {
             1e-12,
             "Kd = Cs/Cl",
         ),
-        #[cfg(feature = "cross_domain")]
+        #[cfg(feature = "atmospheric_chemistry")]
         ValidationCase::new(
             "atmospheric_chemistry_photolysis_rate",
             DomainType::AtmosphericChemistry,
@@ -702,7 +722,7 @@ pub fn default_cases() -> Vec<ValidationCase> {
             1e-12,
             "J = sigma * phi * F",
         ),
-        #[cfg(feature = "cross_domain")]
+        #[cfg(feature = "atmospheric_physics")]
         ValidationCase::new(
             "atmospheric_physics_stefan_boltzmann",
             DomainType::AtmosphericPhysics,
@@ -712,7 +732,7 @@ pub fn default_cases() -> Vec<ValidationCase> {
             1e-6,
             "F = sigma * T^4",
         ),
-        #[cfg(feature = "cross_domain")]
+        #[cfg(feature = "planetary_geology")]
         ValidationCase::new(
             "planetary_geology_impact_energy",
             DomainType::PlanetaryGeology,
@@ -722,7 +742,7 @@ pub fn default_cases() -> Vec<ValidationCase> {
             1e-12,
             "KE = 0.5 * m * v^2",
         ),
-        #[cfg(feature = "cross_domain")]
+        #[cfg(feature = "biomathematics")]
         ValidationCase::new(
             "biomathematics_logistic_growth_zero_at_capacity",
             DomainType::Biomathematics,
@@ -736,7 +756,7 @@ pub fn default_cases() -> Vec<ValidationCase> {
             1e-12,
             "dN/dt = 0 when N = K",
         ),
-        #[cfg(feature = "cross_domain")]
+        #[cfg(feature = "mathematical_physics")]
         ValidationCase::new(
             "mathematical_physics_de_broglie",
             DomainType::MathematicalPhysics,
@@ -746,7 +766,7 @@ pub fn default_cases() -> Vec<ValidationCase> {
             1e-6,
             "lambda = h/p",
         ),
-        #[cfg(feature = "cross_domain")]
+        #[cfg(feature = "biophysics")]
         ValidationCase::new(
             "biophysics_stokes_drag",
             DomainType::Biophysics,
@@ -756,7 +776,7 @@ pub fn default_cases() -> Vec<ValidationCase> {
             1e-6,
             "F = 6*pi*eta*r*v",
         ),
-        #[cfg(feature = "cross_domain")]
+        #[cfg(feature = "geophysics")]
         ValidationCase::new(
             "geophysics_bouguer_anomaly_zero_elevation",
             DomainType::Geophysics,
@@ -771,7 +791,7 @@ pub fn default_cases() -> Vec<ValidationCase> {
             1e-6,
             "At zero elevation: anomaly = g_obs - g_ref",
         ),
-        #[cfg(feature = "cross_domain")]
+        #[cfg(feature = "astrochemistry")]
         ValidationCase::new(
             "astrochemistry_freefall_time",
             DomainType::Astrochemistry,
@@ -783,7 +803,7 @@ pub fn default_cases() -> Vec<ValidationCase> {
             5e-2,
             "t_ff = sqrt(3*pi/(32*G*rho))",
         ),
-        #[cfg(feature = "cross_domain")]
+        #[cfg(feature = "astrobiology")]
         ValidationCase::new(
             "astrobiology_habitable_zone_sun",
             DomainType::Astrobiology,
@@ -889,7 +909,7 @@ pub fn default_nan_safety_checks() -> Vec<NanSafetyCheck> {
             "half_life",
             vec![("lambda", 0.0)],
         ),
-        #[cfg(feature = "cross_domain")]
+        #[cfg(feature = "biomathematics")]
         NanSafetyCheck::new(
             "logistic_growth_zero_population",
             DomainType::Biomathematics,

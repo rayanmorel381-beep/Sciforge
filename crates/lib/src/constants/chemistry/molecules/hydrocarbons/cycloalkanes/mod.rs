@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod cyclobutane;
 pub mod cycloheptane;
 pub mod cyclohexane;
@@ -8,6 +6,9 @@ pub mod cyclopentane;
 pub mod cyclopropane;
 pub mod decalin;
 pub mod methylcyclohexane;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

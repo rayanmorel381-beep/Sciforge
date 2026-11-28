@@ -5,7 +5,8 @@ pub const SOLAR_MASS: f64 = 1.989_1e30;
 pub const SOLAR_RADIUS: f64 = 6.957e8;
 pub const SOLAR_LUMINOSITY: f64 = 3.828e26;
 pub const EARTH_MASS: f64 = 5.972_37e24;
-pub const EARTH_RADIUS: f64 = 6.372_0e6;
+/// Arithmetic mean radius in metres of the WGS 84 ellipsoid (EPSG:7030): (2a + b) / 3.
+pub const EARTH_RADIUS: f64 = 6_378_137.0 * (1.0 - 1.0 / (3.0 * 298.257_223_563));
 pub const HUBBLE_CONSTANT: f64 = 67.4;
 pub const CMB_TEMPERATURE: f64 = 2.725;
 pub const SOLAR_DENSITY: f64 =

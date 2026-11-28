@@ -1,4 +1,3 @@
-type HillClimbOptimizer = fn(fn(&[f64]) -> f64, &[f64], &[(f64, f64)], f64, usize, u64) -> Vec<f64>;
 
 pub fn simulated_annealing(
     objective: fn(&[f64]) -> f64,
@@ -403,8 +402,10 @@ pub fn random_search(
     best
 }
 
+type LocalOptimizer = fn(fn(&[f64]) -> f64, &[f64], &[(f64, f64)], f64, usize, u64) -> Vec<f64>;
+
 pub fn multistart(
-    optimizer: HillClimbOptimizer,
+    optimizer: LocalOptimizer,
     objective: fn(&[f64]) -> f64,
     bounds: &[(f64, f64)],
     step_size: f64,
@@ -494,4 +495,12 @@ pub fn whale_optimization(
         .unwrap()
         .0;
     pop[best].clone()
+}
+
+/// Branin function for testing a two-dimensional minimizer.
+pub fn branin(x: &[f64; 2]) -> f64 {
+    let pi = std::f64::consts::PI;
+    (x[1] - 5.1 * x[0].powi(2) / (4. * pi * pi) + 5. * x[0] / pi - 6.).powi(2)
+        + 10. * (1. - 1. / (8. * pi)) * x[0].cos()
+        + 10.
 }

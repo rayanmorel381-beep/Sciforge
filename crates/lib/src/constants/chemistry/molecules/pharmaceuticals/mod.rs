@@ -1,5 +1,3 @@
-use super::Molecule;
-
 pub mod albendazole;
 pub mod amitriptyline;
 pub mod amlodipine;
@@ -52,6 +50,9 @@ pub mod sulfamethoxazole;
 pub mod tramadol;
 pub mod trimethoprim;
 pub mod warfarin;
+
+use super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

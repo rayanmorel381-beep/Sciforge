@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod acenaphthylene;
 pub mod anthracene;
 pub mod benzene;
@@ -18,6 +16,9 @@ pub mod toluene;
 pub mod xylene_m;
 pub mod xylene_o;
 pub mod xylene_p;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

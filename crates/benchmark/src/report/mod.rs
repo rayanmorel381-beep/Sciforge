@@ -7,7 +7,7 @@ mod yaml;
 
 pub use csv::generate_csv;
 pub use html::generate_html;
-pub use json::{generate_json, generate_json_tagged};
+pub use json::{generate_json, generate_json_line, generate_json_line_tagged, generate_json_tagged};
 pub use markdown::generate_markdown;
 pub use toml::{generate_toml, generate_toml_tagged};
 pub use yaml::{generate_yaml, generate_yaml_tagged};

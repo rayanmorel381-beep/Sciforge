@@ -45,3 +45,26 @@ pub fn unit_hydrograph_peak(a: f64, tp: f64) -> f64 {
 pub fn antecedent_precipitation_index(prev_api: f64, rainfall: f64, k: f64) -> f64 {
     k * prev_api + rainfall
 }
+
+/// Exact integrated depth for a symmetric triangular rain pulse (time in hours, rate in mm/h).
+pub fn triangular_rain_depth(start: f64, end: f64, peak_hour: f64, half_width: f64, peak_rate: f64) -> f64 {
+    let cumulative = |hour: f64| {
+        let t = hour - peak_hour;
+        if t <= -half_width { 0. }
+        else if t < 0. { peak_rate * (t + half_width).powi(2) / (2. * half_width) }
+        else if t < half_width { peak_rate * (half_width - (half_width - t).powi(2) / (2. * half_width)) }
+        else { peak_rate * half_width }
+    };
+    cumulative(end) - cumulative(start)
+}
+
+/// Sum liquid-equivalent depths over consecutive, non-overlapping intervals.
+/// All depths and the result use the same unit. Missing readings must be
+/// resolved by the caller. A trace contributes zero to the measurable total.
+pub fn accumulated_precipitation(depths: &[f64]) -> Option<f64> {
+    if depths.is_empty() || depths.iter().any(|d| !d.is_finite() || *d < 0.) {
+        return None;
+    }
+    let total = depths.iter().sum::<f64>();
+    total.is_finite().then_some(total)
+}

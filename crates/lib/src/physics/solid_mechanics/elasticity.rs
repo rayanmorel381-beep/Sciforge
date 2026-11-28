@@ -47,3 +47,13 @@ pub fn volumetric_strain(ex: f64, ey: f64, ez: f64) -> f64 {
 pub fn hydrostatic_stress(sx: f64, sy: f64, sz: f64) -> f64 {
     (sx + sy + sz) / 3.0
 }
+
+/// Isotropic stiffness in engineering-shear Voigt order xx, yy, zz, yz, xz, xy.
+pub fn isotropic_voigt_stiffness(lambda: f64, mu: f64) -> [[f64; 6]; 6] {
+    std::array::from_fn(|i| std::array::from_fn(|j| match (i, j) {
+        (0..3, 0..3) if i == j => lambda + 2. * mu,
+        (0..3, 0..3) => lambda,
+        _ if i == j => mu,
+        _ => 0.,
+    }))
+}

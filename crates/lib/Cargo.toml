@@ -2,22 +2,255 @@
 name = "sciforge-lib"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+readme = "README.md"
+license-file = "LICENSE"
 description = "Scientific computing library — mathematics, physics, chemistry, biology, astronomy, geology, meteorology."
 documentation.workspace = true
 homepage.workspace = true
 repository.workspace = true
 
 [features]
-default = ["full"]
-full = ["astronomy", "biology", "chemistry", "geology", "maths", "meteorology", "physics"]
+dataset = []
+
+default = []
 
 astronomy = []
 biology = []
-chemistry = []
-geology = []
+chemistry = ["maths"]
+geology = ["maths"]
 maths = []
-meteorology = []
+meteorology = ["maths"]
 physics = ["maths"]
 
-[dependencies]
+full = ["astronomy", "biology", "chemistry", "geology", "maths", "meteorology", "physics"]
+
+[[example]]
+name = "astronomy"
+required-features = ["astronomy"]
+
+[[example]]
+name = "biology"
+required-features = ["biology"]
+
+[[example]]
+name = "chemistry"
+required-features = ["chemistry"]
+
+[[example]]
+name = "geology"
+required-features = ["geology"]
+
+[[example]]
+name = "maths"
+required-features = ["maths"]
+
+[[example]]
+name = "meteorology"
+required-features = ["meteorology"]
+
+[[example]]
+name = "physics"
+required-features = ["physics"]
+
+[[example]]
+name = "astronomy_tides"
+required-features = ["astronomy"]
+
+[[example]]
+name = "biology_learning"
+required-features = ["biology"]
+
+[[example]]
+name = "chemistry_film"
+required-features = ["chemistry"]
+
+[[example]]
+name = "geology_plate_motion"
+required-features = ["geology"]
+
+[[example]]
+name = "maths_quadrature"
+required-features = ["maths"]
+
+[[example]]
+name = "meteorology_wind_stress"
+required-features = ["meteorology"]
+
+[[example]]
+name = "physics_convection"
+required-features = ["physics"]
+
+[[example]]
+name = "astronomy_parallax"
+required-features = ["astronomy"]
+
+[[example]]
+name = "astronomy_photometry"
+required-features = ["astronomy"]
+
+[[example]]
+name = "astronomy_rotation"
+required-features = ["astronomy"]
+
+[[example]]
+name = "astronomy_redshift"
+required-features = ["astronomy"]
+
+[[example]]
+name = "astronomy_tidal_bulge"
+required-features = ["astronomy"]
+
+[[example]]
+name = "biology_canopy"
+required-features = ["biology"]
+
+[[example]]
+name = "biology_diversity"
+required-features = ["biology"]
+
+[[example]]
+name = "biology_heterozygosity"
+required-features = ["biology"]
+
+[[example]]
+name = "biology_retention"
+required-features = ["biology"]
+
+[[example]]
+name = "biology_molecular_motion"
+required-features = ["biology"]
+
+[[example]]
+name = "chemistry_buffer"
+required-features = ["chemistry"]
+
+[[example]]
+name = "chemistry_absorbance"
+required-features = ["chemistry"]
+
+[[example]]
+name = "chemistry_porous_diffusion"
+required-features = ["chemistry"]
+
+[[example]]
+name = "chemistry_acid_dilution"
+required-features = ["chemistry"]
+
+[[example]]
+name = "chemistry_diffusion_time"
+required-features = ["chemistry"]
+
+[[example]]
+name = "geology_groundwater"
+required-features = ["geology"]
+
+[[example]]
+name = "geology_crustal_root"
+required-features = ["geology"]
+
+[[example]]
+name = "geology_borehole"
+required-features = ["geology"]
+
+[[example]]
+name = "geology_chamber_pressure"
+required-features = ["geology"]
+
+[[example]]
+name = "geology_streamflow"
+required-features = ["geology"]
+
+[[example]]
+name = "maths_coin_toss"
+required-features = ["maths"]
+
+[[example]]
+name = "maths_robust_center"
+required-features = ["maths"]
+
+[[example]]
+name = "maths_exponential_integral"
+required-features = ["maths"]
+
+[[example]]
+name = "maths_polynomial_fit"
+required-features = ["maths"]
+
+[[example]]
+name = "maths_smoothed_signal"
+required-features = ["maths"]
+
+[[example]]
+name = "meteorology_humidity"
+required-features = ["meteorology"]
+
+[[example]]
+name = "meteorology_coriolis"
+required-features = ["meteorology"]
+
+[[example]]
+name = "meteorology_sunlight"
+required-features = ["meteorology"]
+
+[[example]]
+name = "meteorology_rain_index"
+required-features = ["meteorology"]
+
+[[example]]
+name = "meteorology_ekman"
+required-features = ["meteorology"]
+
+[[example]]
+name = "physics_resistor"
+required-features = ["physics"]
+
+[[example]]
+name = "physics_acoustic_doppler"
+required-features = ["physics"]
+
+[[example]]
+name = "physics_optical_filter"
+required-features = ["physics"]
+
+[[example]]
+name = "physics_insulation"
+required-features = ["physics"]
+
+[[example]]
+name = "physics_photon"
+required-features = ["physics"]
+
+[[example]]
+name = "astronomy_star_flux"
+required-features = ["astronomy"]
+
+[[example]]
+name = "biology_walking_stride"
+required-features = ["biology"]
+
+[[example]]
+name = "chemistry_gas_mixture"
+required-features = ["chemistry"]
+
+[[example]]
+name = "geology_soil_conservation"
+required-features = ["geology"]
+
+[[example]]
+name = "maths_tensor_sensors"
+required-features = ["maths"]
+
+[[example]]
+name = "meteorology_wind_ocean"
+required-features = ["meteorology"]
+
+[[example]]
+name = "physics_fiber_coupling"
+required-features = ["physics"]
+
+[dev-dependencies]
+sciforge-parser.workspace = true
+
+[[example]]
+name = "norman_sounding_dataset"
+required-features = ["meteorology"]

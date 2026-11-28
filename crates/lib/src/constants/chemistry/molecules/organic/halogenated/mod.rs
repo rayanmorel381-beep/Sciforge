@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod bromomethane;
 pub mod carbon_tetrachloride;
 pub mod chlorobenzene;
@@ -7,8 +5,8 @@ pub mod chloroethane;
 pub mod chloroform;
 pub mod chloromethane;
 pub mod dichloromethane;
-pub mod hfc_134a;
 pub mod hfc_125;
+pub mod hfc_134a;
 pub mod hfc_32;
 pub mod hfo_1234yf;
 pub mod iodomethane;
@@ -19,6 +17,9 @@ pub mod tetrafluoromethane;
 pub mod trichloroethylene;
 pub mod vinyl_bromide;
 pub mod vinyl_chloride;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

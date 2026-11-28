@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod acetaldehyde;
 pub mod benzaldehyde;
 pub mod butyraldehyde;
@@ -10,6 +8,9 @@ pub mod glyoxal;
 pub mod propionaldehyde;
 pub mod valeraldehyde;
 pub mod vanillin;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

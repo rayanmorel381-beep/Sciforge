@@ -5,8 +5,7 @@ pub fn limiting_reagent(moles: &[f64], coefficients: &[f64]) -> usize {
         .enumerate()
         .min_by(|(_, (m1, c1)), (_, (m2, c2))| {
             (*m1 / c1.max(1e-30))
-                .partial_cmp(&(*m2 / c2.max(1e-30)))
-                .unwrap()
+                .total_cmp(&(*m2 / c2.max(1e-30)))
         })
         .map(|(i, _)| i)
         .unwrap_or(0)

@@ -1,7 +1,7 @@
 use super::integrator::{IntegratorConfig, integrate};
 use super::model::DynamicalSystem;
 use super::result::SimulationResult;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 
 /// High-level ODE solver wrapping the integrator.
 pub struct Solver {
@@ -15,7 +15,7 @@ impl Solver {
     }
 
     /// Solves the dynamical system and returns the simulation result.
-    pub fn solve(&self, system: &dyn DynamicalSystem) -> HubResult<SimulationResult> {
+    pub fn solve(&self, system: &dyn DynamicalSystem) -> Result<SimulationResult, HubError> {
         let dim = system.dimension();
         if dim == 0 {
             return Err(HubError::EmptyData);

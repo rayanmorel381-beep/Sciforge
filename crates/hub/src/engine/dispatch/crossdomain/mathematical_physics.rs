@@ -1,12 +1,13 @@
 //! Dispatch handler for mathematical physics functions.
 
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::engine::experience::experiment::ParameterValue;
+use crate::domain::common::errors::HubError;
 use crate::domain::cross_domain::mathematical_physics;
 use crate::engine::dispatch::params::*;
 use crate::engine::experience::runner::RunOutput;
 
 /// Dispatches a mathematical physics function call by name and returns the computed result.
-pub fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<RunOutput, HubError> {
     match func {
         "de_broglie_wavelength" => Ok(RunOutput::Scalar(
             mathematical_physics::de_broglie_wavelength(get_f(p, "momentum")?),

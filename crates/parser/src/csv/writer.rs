@@ -19,7 +19,7 @@ pub fn write_csv(header: &[&str], rows: &[Vec<String>]) -> String {
 }
 
 fn write_field(out: &mut String, field: &str) {
-    if field.contains(',') || field.contains('"') || field.contains('\n') {
+    if field.contains(',') || field.contains('"') || field.contains(['\n', '\r']) {
         out.push('"');
         for c in field.chars() {
             if c == '"' {

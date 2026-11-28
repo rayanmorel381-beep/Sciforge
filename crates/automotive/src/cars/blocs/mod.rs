@@ -1,31 +1,26 @@
 pub mod engines;
 pub mod gearboxes;
+pub mod bellhousings;
+pub mod clutches;
+pub mod differentials;
+pub mod drivelines;
+pub mod drivingwheels;
+pub mod powerpacks;
 
-pub use crate::components::powertrain::{
+pub use bellhousings::Bellhousing;
+pub use clutches::Clutch;
+pub use differentials::Differential;
+pub use drivelines::{
+    CvJoint, CvJointKind, Halfshaft, HalfshaftKind, HubKind, LowRange, Propshaft, PropshaftKind,
+    TransferCase, TransferCaseKind, WheelBoltPattern, WheelHub,
+};
+pub use drivingwheels::{DriveLayout, Fwd, Rwd, Awd};
+pub use gearboxes::Gearbox;
+
+
+pub use sciforge_components::powertrain::{
     engines::{
         electrics::{BatteryPack, CellFormat, EMotor, Inverter},
         thermals::assemblies::{bloc::Bloc, engine::Engine, fuel::Fuel},
-    },
-    powerpacks::{
-        driveline::{DrivelineSpec, EngineOrientation},
-        hev::{assemble as assemble_hev, HevPosition, HevPowerpack, HevSpec},
-        IcePowerpack,
-    },
-    transmissions::{
-        assemblies::{
-            automatics::AutomaticGearbox,
-            cvts::Cvt,
-            manuals::ManualGearbox,
-            robotized::{RobotizedManual, with_latency},
-            sequentials::SequentialGearbox,
-        },
-        clutches::{Clutch, DryCutch},
-        drivelines::hubs::WheelBoltPattern,
-        drivingwheels::{
-            alls::{Awd, FullTime},
-            front::{Fwd, Longitudinal, Transverse},
-            rear::{Independent, Rwd},
-            DriveLayout,
-        },
     },
 };

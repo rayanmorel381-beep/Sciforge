@@ -5,7 +5,7 @@ pub fn assembly_n50(contig_lengths: &[usize]) -> usize {
     let mut sorted = contig_lengths.to_vec();
     sorted.sort_unstable_by(|a, b| b.cmp(a));
     let total: usize = sorted.iter().sum();
-    let half = total / 2;
+    let half = total.div_ceil(2);
     let mut cumulative = 0;
     for &len in &sorted {
         cumulative += len;
@@ -23,7 +23,7 @@ pub fn n_metric(contig_lengths: &[usize], fraction: f64) -> usize {
     let mut sorted = contig_lengths.to_vec();
     sorted.sort_unstable_by(|a, b| b.cmp(a));
     let total: usize = sorted.iter().sum();
-    let target = (total as f64 * fraction) as usize;
+    let target = (total as f64 * fraction).ceil() as usize;
     let mut cumulative = 0;
     for &len in &sorted {
         cumulative += len;
@@ -41,7 +41,7 @@ pub fn l50(contig_lengths: &[usize]) -> usize {
     let mut sorted = contig_lengths.to_vec();
     sorted.sort_unstable_by(|a, b| b.cmp(a));
     let total: usize = sorted.iter().sum();
-    let half = total / 2;
+    let half = total.div_ceil(2);
     let mut cumulative = 0;
     for (i, &len) in sorted.iter().enumerate() {
         cumulative += len;
@@ -100,7 +100,7 @@ pub fn ng50(contig_lengths: &[usize], genome_size: usize) -> usize {
     }
     let mut sorted = contig_lengths.to_vec();
     sorted.sort_unstable_by(|a, b| b.cmp(a));
-    let half = genome_size / 2;
+    let half = genome_size.div_ceil(2);
     let mut cumulative = 0;
     for &len in &sorted {
         cumulative += len;

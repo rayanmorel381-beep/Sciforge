@@ -1,8 +1,13 @@
+pub mod analysis;
 pub mod atmosphere;
 pub mod clouds;
 pub mod dynamics;
+pub mod observations;
 pub mod ocean;
 pub mod precipitation;
+pub mod radar;
+pub mod radar_bzip;
 pub mod radiation;
+pub mod sounding;
 pub mod storms;
 pub mod winds;

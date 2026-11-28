@@ -117,3 +117,24 @@ pub fn yoshida4_weights() -> (f64, f64) {
     use crate::constants::{YOSHIDA4_W0, YOSHIDA4_W1};
     (YOSHIDA4_W0, YOSHIDA4_W1)
 }
+
+/// Dimensionless Tisserand parameter relative to a planet on a circular orbit.
+/// Both semimajor axes use the same units; inclination is relative to the planet in degrees.
+pub fn tisserand(semi_major: f64, eccentricity: f64, inclination_deg: f64, planet_semi_major: f64) -> f64 {
+    if !(semi_major.is_finite() && semi_major > 0.0 && planet_semi_major.is_finite()
+        && planet_semi_major > 0.0 && (0.0..1.0).contains(&eccentricity) && inclination_deg.is_finite()) {
+        return f64::NAN;
+    }
+    let ratio = planet_semi_major / semi_major;
+    ratio + 2.0 * ((1.0 - eccentricity) * (1.0 + eccentricity) / ratio).sqrt() * inclination_deg.to_radians().cos()
+}
+
+/// Circular-orbit inspiral time (seconds) for a spherical grain with unit
+/// radiation-pressure efficiency in isotropic starlight. SI inputs.
+pub fn poynting_robertson_drag_timescale(grain_radius_m: f64, density_kg_m3: f64, orbit_radius_m: f64, luminosity_w: f64) -> f64 {
+    if ![grain_radius_m, density_kg_m3, orbit_radius_m, luminosity_w].iter().all(|v| v.is_finite() && *v > 0.0) {
+        return f64::NAN;
+    }
+    (4.0 * std::f64::consts::PI / 3.0) * (density_kg_m3 * grain_radius_m / luminosity_w)
+        * (crate::constants::C * orbit_radius_m).powi(2)
+}

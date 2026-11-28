@@ -1,3 +1,5 @@
+pub mod schema;
+pub mod document;
 mod error;
 mod lexer;
 mod number;

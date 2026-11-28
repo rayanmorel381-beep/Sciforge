@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn monte_carlo_integrate(f: fn(f64) -> f64, a: f64, b: f64, n: usize, seed: u64) -> f64 {
     let mut rng = McRng::new(seed);
     let mut sum = 0.0;
@@ -8,6 +10,8 @@ pub fn monte_carlo_integrate(f: fn(f64) -> f64, a: f64, b: f64, n: usize, seed: 
     (b - a) * sum / n as f64
 }
 
+#[inline]
+#[must_use]
 pub fn monte_carlo_pi(n: usize, seed: u64) -> f64 {
     let mut rng = McRng::new(seed);
     let mut inside = 0u64;
@@ -21,6 +25,8 @@ pub fn monte_carlo_pi(n: usize, seed: u64) -> f64 {
     4.0 * inside as f64 / n as f64
 }
 
+#[inline]
+#[must_use]
 pub fn importance_sampling(
     f: fn(f64) -> f64,
     proposal_sample: fn(&mut McRng) -> f64,
@@ -39,6 +45,8 @@ pub fn importance_sampling(
     sum / n as f64
 }
 
+#[inline]
+#[must_use]
 pub fn metropolis_hastings(
     target_log_pdf: fn(f64) -> f64,
     proposal_step: f64,
@@ -63,6 +71,8 @@ pub fn metropolis_hastings(
     samples
 }
 
+#[inline]
+#[must_use]
 pub fn rejection_sampling(
     target_pdf: fn(f64) -> f64,
     proposal_sample: fn(&mut McRng) -> f64,
@@ -83,6 +93,8 @@ pub fn rejection_sampling(
     samples
 }
 
+#[inline]
+#[must_use]
 pub fn bootstrap_mean(data: &[f64], n_bootstrap: usize, seed: u64) -> (f64, f64) {
     let mut rng = McRng::new(seed);
     let n = data.len();
@@ -104,9 +116,13 @@ pub struct McRng {
     state: u64,
 }
 impl McRng {
+    #[inline]
+    #[must_use]
     pub fn new(seed: u64) -> Self {
         Self { state: seed }
     }
+    #[inline]
+    #[must_use]
     pub fn next_u64(&mut self) -> u64 {
         self.state = self
             .state
@@ -114,14 +130,20 @@ impl McRng {
             .wrapping_add(1442695040888963407);
         self.state
     }
+    #[inline]
+    #[must_use]
     pub fn next_f64(&mut self) -> f64 {
         (self.next_u64() >> 11) as f64 / (1u64 << 53) as f64
     }
+    #[inline]
+    #[must_use]
     pub fn next_usize(&mut self, max: usize) -> usize {
         (self.next_f64() * max as f64) as usize % max
     }
 }
 
+#[inline]
+#[must_use]
 pub fn monte_carlo_integrate_nd(
     f: fn(&[f64]) -> f64,
     bounds: &[(f64, f64)],
@@ -142,6 +164,8 @@ pub fn monte_carlo_integrate_nd(
     volume * sum / n as f64
 }
 
+#[inline]
+#[must_use]
 pub fn monte_carlo_variance(f: fn(f64) -> f64, a: f64, b: f64, n: usize, seed: u64) -> f64 {
     let mut rng = McRng::new(seed);
     let mut sum = 0.0;
@@ -156,6 +180,8 @@ pub fn monte_carlo_variance(f: fn(f64) -> f64, a: f64, b: f64, n: usize, seed: u
     (b - a) * (b - a) * (sum2 / n as f64 - mean * mean)
 }
 
+#[inline]
+#[must_use]
 pub fn antithetic_variates(f: fn(f64) -> f64, a: f64, b: f64, n: usize, seed: u64) -> f64 {
     let mut rng = McRng::new(seed);
     let mut sum = 0.0;
@@ -168,6 +194,8 @@ pub fn antithetic_variates(f: fn(f64) -> f64, a: f64, b: f64, n: usize, seed: u6
     (b - a) * sum / n as f64
 }
 
+#[inline]
+#[must_use]
 pub fn control_variates(
     f: fn(f64) -> f64,
     g: fn(f64) -> f64,
@@ -197,6 +225,8 @@ pub fn control_variates(
     (b - a) * (f_mean + c_star * (g_mean - expected_g / (b - a)))
 }
 
+#[inline]
+#[must_use]
 pub fn quasi_monte_carlo_integrate(f: fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     let mut sum = 0.0;
     let phi = (1.0 + 5.0_f64.sqrt()) / 2.0;
@@ -208,6 +238,8 @@ pub fn quasi_monte_carlo_integrate(f: fn(f64) -> f64, a: f64, b: f64, n: usize) 
     (b - a) * sum / n as f64
 }
 
+#[inline]
+#[must_use]
 pub fn error_propagation(partials: &[f64], uncertainties: &[f64]) -> f64 {
     partials
         .iter()
@@ -217,6 +249,8 @@ pub fn error_propagation(partials: &[f64], uncertainties: &[f64]) -> f64 {
         .sqrt()
 }
 
+#[inline]
+#[must_use]
 pub fn monte_carlo_uncertainty(
     f: fn(&[f64]) -> f64,
     means: &[f64],
@@ -249,6 +283,8 @@ pub fn monte_carlo_uncertainty(
     (results.iter().map(|x| (x - mean).powi(2)).sum::<f64>() / (n - 1) as f64).sqrt()
 }
 
+#[inline]
+#[must_use]
 pub fn gibbs_sampler_2d(
     sample_x_given_y: fn(f64, &mut McRng) -> f64,
     sample_y_given_x: fn(f64, &mut McRng) -> f64,
@@ -270,6 +306,8 @@ pub fn gibbs_sampler_2d(
     samples
 }
 
+#[inline]
+#[must_use]
 pub fn slice_sampling(
     log_pdf: fn(f64) -> f64,
     x0: f64,
@@ -310,6 +348,8 @@ pub fn slice_sampling(
     samples
 }
 
+#[inline]
+#[must_use]
 pub fn permutation_test(group_a: &[f64], group_b: &[f64], n_permutations: usize, seed: u64) -> f64 {
     let mut rng = McRng::new(seed);
     let observed = group_a.iter().sum::<f64>() / group_a.len() as f64

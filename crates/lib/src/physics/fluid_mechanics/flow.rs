@@ -45,3 +45,8 @@ pub fn hydraulic_diameter(area: f64, perimeter: f64) -> f64 {
 pub fn darcy_weisbach(f: f64, l: f64, d: f64, rho: f64, v: f64) -> f64 {
     f * (l / d) * 0.5 * rho * v * v
 }
+
+/// Streamwise velocity between stationary plates at y = ±gap/2.
+pub fn plane_poiseuille_velocity(y: f64, gap: f64, pressure_gradient: f64, viscosity: f64) -> f64 {
+    -pressure_gradient * ((gap / 2.).powi(2) - y * y) / (2. * viscosity)
+}

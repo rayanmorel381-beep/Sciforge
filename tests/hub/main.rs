@@ -1,10 +1,11 @@
-use sciforge_hub::benchmark::engine::{BenchmarkMetrics, bench};
-use sciforge_hub::benchmark::export::{Entry, export};
+use sciforge_benchmark::engine::{BenchmarkMetrics, bench};
+use sciforge_benchmark::export::{Entry, export};
 use std::fs;
 use std::path::Path;
 use std::process::Command;
 
 mod cross_domain;
+mod domain_routes;
 mod pipeline;
 mod tools;
 

@@ -1,0 +1,11 @@
+{
+  "matrix_resource": "matrix.json",
+  "rhs_resource": "rhs.json",
+  "rows": 3,
+  "columns": 3,
+  "properties": [
+    "symmetric",
+    "positive_definite"
+  ],
+  "solution_resource": "solution.json"
+}

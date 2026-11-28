@@ -1,0 +1,129 @@
+[build]
+target = [
+    "aarch64-apple-darwin",
+    "aarch64-apple-ios",
+    "aarch64-apple-ios-macabi",
+    "aarch64-apple-ios-sim",
+    "aarch64-apple-tvos",
+    "aarch64-apple-tvos-sim",
+    "aarch64-apple-visionos",
+    "aarch64-apple-visionos-sim",
+    "aarch64-apple-watchos",
+    "aarch64-apple-watchos-sim",
+    "aarch64-linux-android",
+    "aarch64-pc-windows-gnullvm",
+    "aarch64-pc-windows-msvc",
+    "aarch64-unknown-freebsd",
+    "aarch64-unknown-fuchsia",
+    "aarch64-unknown-linux-gnu",
+    "aarch64-unknown-linux-musl",
+    "aarch64-unknown-linux-ohos",
+    "aarch64-unknown-uefi",
+    "aarch64_be-unknown-linux-gnu",
+    "arm-linux-androideabi",
+    "arm-unknown-linux-gnueabi",
+    "arm-unknown-linux-gnueabihf",
+    "arm-unknown-linux-musleabi",
+    "arm-unknown-linux-musleabihf",
+    "arm64ec-pc-windows-msvc",
+    "armeb-unknown-linux-gnueabi",
+    "armv5te-unknown-linux-gnueabi",
+    "armv5te-unknown-linux-musleabi",
+    "armv7-linux-androideabi",
+    "armv7-unknown-linux-gnueabi",
+    "armv7-unknown-linux-gnueabihf",
+    "armv7-unknown-linux-musleabi",
+    "armv7-unknown-linux-musleabihf",
+    "armv7-unknown-linux-ohos",
+    "armv7s-apple-ios",
+    "i386-apple-ios",
+    "i686-apple-darwin",
+    "i686-linux-android",
+    "i686-pc-windows-gnu",
+    "i686-pc-windows-msvc",
+    "i686-unknown-linux-gnu",
+    "i686-unknown-linux-musl",
+    "i686-unknown-uefi",
+    "thumbv7a-pc-windows-msvc",
+    "wasm32-unknown-unknown",
+    "x86_64-apple-darwin",
+    "x86_64-linux-android",
+    "x86_64-pc-windows-gnu",
+    "x86_64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu",
+    "x86_64-unknown-linux-musl",
+    "x86_64-unknown-uefi",
+]
+
+[alias]
+check-aarch64-apple-darwin = "check --locked --workspace --all-features --all-targets --target aarch64-apple-darwin"
+check-aarch64-apple-ios = "check --locked --workspace --all-features --all-targets --target aarch64-apple-ios"
+check-aarch64-apple-ios-macabi = "check --locked --workspace --all-features --all-targets --target aarch64-apple-ios-macabi"
+check-aarch64-apple-ios-sim = "check --locked --workspace --all-features --all-targets --target aarch64-apple-ios-sim"
+check-aarch64-apple-tvos = "check --locked --workspace --all-features --all-targets --target aarch64-apple-tvos"
+check-aarch64-apple-tvos-sim = "check --locked --workspace --all-features --all-targets --target aarch64-apple-tvos-sim"
+check-aarch64-apple-visionos = "check --locked --workspace --all-features --all-targets --target aarch64-apple-visionos"
+check-aarch64-apple-visionos-sim = "check --locked --workspace --all-features --all-targets --target aarch64-apple-visionos-sim"
+check-aarch64-apple-watchos = "check --locked --workspace --all-features --all-targets --target aarch64-apple-watchos"
+check-aarch64-apple-watchos-sim = "check --locked --workspace --all-features --all-targets --target aarch64-apple-watchos-sim"
+check-aarch64-linux-android = "check --locked --workspace --all-features --all-targets --target aarch64-linux-android"
+check-aarch64-pc-windows-gnullvm = "check --locked --workspace --all-features --all-targets --target aarch64-pc-windows-gnullvm"
+check-aarch64-pc-windows-msvc = "check --locked --workspace --all-features --all-targets --target aarch64-pc-windows-msvc"
+check-aarch64-unknown-freebsd = "check --locked --workspace --all-features --all-targets --target aarch64-unknown-freebsd"
+check-aarch64-unknown-fuchsia = "check --locked --workspace --all-features --all-targets --target aarch64-unknown-fuchsia"
+check-aarch64-unknown-linux-gnu = "check --locked --workspace --all-features --all-targets --target aarch64-unknown-linux-gnu"
+check-aarch64-unknown-linux-musl = "check --locked --workspace --all-features --all-targets --target aarch64-unknown-linux-musl"
+check-aarch64-unknown-linux-ohos = "check --locked --workspace --all-features --all-targets --target aarch64-unknown-linux-ohos"
+check-aarch64-unknown-none = "check --locked --workspace --all-features --all-targets --target aarch64-unknown-none"
+check-aarch64-unknown-none-softfloat = "check --locked --workspace --all-features --all-targets --target aarch64-unknown-none-softfloat"
+check-aarch64-unknown-uefi = "check --locked --workspace --all-features --all-targets --target aarch64-unknown-uefi"
+check-aarch64_be-unknown-linux-gnu = "check -Zbuild-std=std,panic_abort,test --locked --workspace --all-features --all-targets --target aarch64_be-unknown-linux-gnu"
+check-arm-linux-androideabi = "check --locked --workspace --all-features --all-targets --target arm-linux-androideabi"
+check-arm-unknown-linux-gnueabi = "check --locked --workspace --all-features --all-targets --target arm-unknown-linux-gnueabi"
+check-arm-unknown-linux-gnueabihf = "check --locked --workspace --all-features --all-targets --target arm-unknown-linux-gnueabihf"
+check-arm-unknown-linux-musleabi = "check --locked --workspace --all-features --all-targets --target arm-unknown-linux-musleabi"
+check-arm-unknown-linux-musleabihf = "check --locked --workspace --all-features --all-targets --target arm-unknown-linux-musleabihf"
+check-arm64ec-pc-windows-msvc = "check --locked --workspace --all-features --all-targets --target arm64ec-pc-windows-msvc"
+check-armeb-unknown-linux-gnueabi = "check -Zbuild-std=std,panic_abort,test --locked --workspace --all-features --all-targets --target armeb-unknown-linux-gnueabi"
+check-armebv7r-none-eabi = "check --locked --workspace --all-features --all-targets --target armebv7r-none-eabi"
+check-armebv7r-none-eabihf = "check --locked --workspace --all-features --all-targets --target armebv7r-none-eabihf"
+check-armv5te-unknown-linux-gnueabi = "check --locked --workspace --all-features --all-targets --target armv5te-unknown-linux-gnueabi"
+check-armv5te-unknown-linux-musleabi = "check --locked --workspace --all-features --all-targets --target armv5te-unknown-linux-musleabi"
+check-armv7-linux-androideabi = "check --locked --workspace --all-features --all-targets --target armv7-linux-androideabi"
+check-armv7-unknown-linux-gnueabi = "check --locked --workspace --all-features --all-targets --target armv7-unknown-linux-gnueabi"
+check-armv7-unknown-linux-gnueabihf = "check --locked --workspace --all-features --all-targets --target armv7-unknown-linux-gnueabihf"
+check-armv7-unknown-linux-musleabi = "check --locked --workspace --all-features --all-targets --target armv7-unknown-linux-musleabi"
+check-armv7-unknown-linux-musleabihf = "check --locked --workspace --all-features --all-targets --target armv7-unknown-linux-musleabihf"
+check-armv7-unknown-linux-ohos = "check --locked --workspace --all-features --all-targets --target armv7-unknown-linux-ohos"
+check-armv7a-none-eabi = "check --locked --workspace --all-features --all-targets --target armv7a-none-eabi"
+check-armv7a-none-eabihf = "check --locked --workspace --all-features --all-targets --target armv7a-none-eabihf"
+check-armv7r-none-eabi = "check --locked --workspace --all-features --all-targets --target armv7r-none-eabi"
+check-armv7r-none-eabihf = "check --locked --workspace --all-features --all-targets --target armv7r-none-eabihf"
+check-armv7s-apple-ios = "check -Zbuild-std=std,panic_abort,test --locked --workspace --all-features --all-targets --target armv7s-apple-ios"
+check-armv8r-none-eabihf = "check --locked --workspace --all-features --all-targets --target armv8r-none-eabihf"
+check-i386-apple-ios = "check -Zbuild-std=std,panic_abort,test --locked --workspace --all-features --all-targets --target i386-apple-ios"
+check-i686-apple-darwin = "check -Zbuild-std=std,panic_abort,test --locked --workspace --all-features --all-targets --target i686-apple-darwin"
+check-i686-linux-android = "check --locked --workspace --all-features --all-targets --target i686-linux-android"
+check-i686-pc-windows-gnu = "check --locked --workspace --all-features --all-targets --target i686-pc-windows-gnu"
+check-i686-pc-windows-msvc = "check --locked --workspace --all-features --all-targets --target i686-pc-windows-msvc"
+check-i686-unknown-linux-gnu = "check --locked --workspace --all-features --all-targets --target i686-unknown-linux-gnu"
+check-i686-unknown-linux-musl = "check --locked --workspace --all-features --all-targets --target i686-unknown-linux-musl"
+check-i686-unknown-uefi = "check --locked --workspace --all-features --all-targets --target i686-unknown-uefi"
+check-thumbv6m-none-eabi = "check --locked --workspace --all-features --all-targets --target thumbv6m-none-eabi"
+check-thumbv7a-pc-windows-msvc = "check -Zbuild-std=std,panic_abort,test --locked --workspace --all-features --all-targets --target thumbv7a-pc-windows-msvc"
+check-thumbv7em-none-eabi = "check --locked --workspace --all-features --all-targets --target thumbv7em-none-eabi"
+check-thumbv7em-none-eabihf = "check --locked --workspace --all-features --all-targets --target thumbv7em-none-eabihf"
+check-thumbv7m-none-eabi = "check --locked --workspace --all-features --all-targets --target thumbv7m-none-eabi"
+check-thumbv8m-main-none-eabihf = "check --locked --workspace --all-features --all-targets --target thumbv8m.main-none-eabihf"
+check-wasm32-unknown-unknown = "check --locked --workspace --all-features --all-targets --target wasm32-unknown-unknown"
+check-x86_64-apple-darwin = "check --locked --workspace --all-features --all-targets --target x86_64-apple-darwin"
+check-x86_64-linux-android = "check --locked --workspace --all-features --all-targets --target x86_64-linux-android"
+check-x86_64-pc-windows-gnu = "check --locked --workspace --all-features --all-targets --target x86_64-pc-windows-gnu"
+check-x86_64-pc-windows-msvc = "check --locked --workspace --all-features --all-targets --target x86_64-pc-windows-msvc"
+check-x86_64-unknown-linux-gnu = "check --locked --workspace --all-features --all-targets --target x86_64-unknown-linux-gnu"
+check-x86_64-unknown-linux-musl = "check --locked --workspace --all-features --all-targets --target x86_64-unknown-linux-musl"
+check-x86_64-unknown-none = "check --locked --workspace --all-features --all-targets --target x86_64-unknown-none"
+check-x86_64-unknown-uefi = "check --locked --workspace --all-features --all-targets --target x86_64-unknown-uefi"
+
+[unstable]
+build-std = ["std", "panic_abort", "test"]

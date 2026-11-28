@@ -1,5 +1,4 @@
 pub mod acoustics;
-pub mod biomechanics;
 pub mod electrodynamics;
 pub mod electronics;
 pub mod fluid_mechanics;

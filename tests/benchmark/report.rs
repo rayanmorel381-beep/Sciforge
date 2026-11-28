@@ -1,5 +1,5 @@
-use sciforge_hub::benchmark::engine::bench;
-use sciforge_hub::benchmark::report::generate;
+use sciforge_benchmark::engine::bench;
+use sciforge_benchmark::report::generate;
 
 #[test]
 fn report_three_outputs() {

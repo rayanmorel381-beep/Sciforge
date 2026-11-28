@@ -84,9 +84,10 @@ impl Polynomial {
         result
     }
 
+    /// Returns NaN coefficients for both results when the divisor is zero.
     pub fn div_rem(&self, divisor: &Self) -> (Self, Self) {
         if divisor.coeffs.iter().all(|c| c.abs() < 1e-30) {
-            panic!("division by zero polynomial");
+            return (Self::new(vec![f64::NAN]), Self::new(vec![f64::NAN]));
         }
         let mut remainder = self.coeffs.clone();
         let d_deg = divisor.degree();

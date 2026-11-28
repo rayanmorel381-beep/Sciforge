@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod aldosterone;
 pub mod beta_carotene;
 pub mod cholesterol;
@@ -15,6 +13,9 @@ pub mod squalene;
 pub mod testosterone;
 pub mod triolein;
 pub mod tristearin;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

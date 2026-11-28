@@ -12,3 +12,5 @@ pub use parser::{
 };
 pub use value::YamlValue;
 pub use writer::{push_yaml_value, write_yaml_document, write_yaml_map};
+
+pub mod document;

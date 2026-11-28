@@ -1,20 +1,20 @@
 //! Dispatch handler for biostatistics functions.
 
+use crate::engine::experience::experiment::ParameterValue;
 use super::super::params::*;
-use crate::domain::biology as bio;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::engine::experience::runner::RunOutput;
 
-pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub(super) fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<Option<RunOutput>, HubError> {
     match func {
-        "odds_ratio" => Ok(RunOutput::Scalar(bio::biostatistics::clinical::odds_ratio(
+        "odds_ratio" => Ok(RunOutput::Scalar(crate::domain::biology::biostatistics::clinical::odds_ratio(
             get_u(p, "a")?,
             get_u(p, "b")?,
             get_u(p, "c")?,
             get_u(p, "d")?,
         ))),
         "relative_risk" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::relative_risk(
+            crate::domain::biology::biostatistics::clinical::relative_risk(
                 get_u(p, "a")?,
                 get_u(p, "b")?,
                 get_u(p, "c")?,
@@ -22,57 +22,57 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "absolute_risk_reduction" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::absolute_risk_reduction(
+            crate::domain::biology::biostatistics::clinical::absolute_risk_reduction(
                 get_f(p, "risk_control")?,
                 get_f(p, "risk_treatment")?,
             ),
         )),
         "number_needed_to_treat" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::number_needed_to_treat(get_f(p, "arr")?),
+            crate::domain::biology::biostatistics::clinical::number_needed_to_treat(get_f(p, "arr")?),
         )),
         "sensitivity" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::sensitivity(get_u(p, "tp")?, get_u(p, "fn_count")?),
+            crate::domain::biology::biostatistics::clinical::sensitivity(get_u(p, "tp")?, get_u(p, "fn_count")?),
         )),
         "specificity" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::specificity(get_u(p, "tn")?, get_u(p, "fp")?),
+            crate::domain::biology::biostatistics::clinical::specificity(get_u(p, "tn")?, get_u(p, "fp")?),
         )),
         "positive_predictive_value" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::positive_predictive_value(
+            crate::domain::biology::biostatistics::clinical::positive_predictive_value(
                 get_u(p, "tp")?,
                 get_u(p, "fp")?,
             ),
         )),
         "negative_predictive_value" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::negative_predictive_value(
+            crate::domain::biology::biostatistics::clinical::negative_predictive_value(
                 get_u(p, "tn")?,
                 get_u(p, "fn_count")?,
             ),
         )),
-        "f1_score" => Ok(RunOutput::Scalar(bio::biostatistics::clinical::f1_score(
+        "f1_score" => Ok(RunOutput::Scalar(crate::domain::biology::biostatistics::clinical::f1_score(
             get_u(p, "tp")?,
             get_u(p, "fp")?,
             get_u(p, "fn_count")?,
         ))),
         "cohens_kappa" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::cohens_kappa(
+            crate::domain::biology::biostatistics::clinical::cohens_kappa(
                 get_f(p, "observed_agreement")?,
                 get_f(p, "expected_agreement")?,
             ),
         )),
         "likelihood_ratio_positive" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::likelihood_ratio_positive(
+            crate::domain::biology::biostatistics::clinical::likelihood_ratio_positive(
                 get_f(p, "sensitivity")?,
                 get_f(p, "specificity")?,
             ),
         )),
         "likelihood_ratio_negative" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::likelihood_ratio_negative(
+            crate::domain::biology::biostatistics::clinical::likelihood_ratio_negative(
                 get_f(p, "sensitivity")?,
                 get_f(p, "specificity")?,
             ),
         )),
         "diagnostic_odds_ratio" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::diagnostic_odds_ratio(
+            crate::domain::biology::biostatistics::clinical::diagnostic_odds_ratio(
                 get_u(p, "tp")?,
                 get_u(p, "fp")?,
                 get_u(p, "fn_count")?,
@@ -80,13 +80,13 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "youden_index" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::youden_index(
+            crate::domain::biology::biostatistics::clinical::youden_index(
                 get_f(p, "sensitivity")?,
                 get_f(p, "specificity")?,
             ),
         )),
         "matthews_correlation_coefficient" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::matthews_correlation_coefficient(
+            crate::domain::biology::biostatistics::clinical::matthews_correlation_coefficient(
                 get_u(p, "tp")?,
                 get_u(p, "tn")?,
                 get_u(p, "fp")?,
@@ -94,14 +94,14 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "prevalence_adjusted_ppv" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::prevalence_adjusted_ppv(
+            crate::domain::biology::biostatistics::clinical::prevalence_adjusted_ppv(
                 get_f(p, "sensitivity")?,
                 get_f(p, "specificity")?,
                 get_f(p, "prevalence")?,
             ),
         )),
         "sample_size_two_proportions" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::sample_size_two_proportions(
+            crate::domain::biology::biostatistics::clinical::sample_size_two_proportions(
                 get_f(p, "p1")?,
                 get_f(p, "p2")?,
                 get_f(p, "alpha_z")?,
@@ -109,7 +109,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "confidence_interval_proportion" => {
-            let (a, b) = bio::biostatistics::clinical::confidence_interval_proportion(
+            let (a, b) = crate::domain::biology::biostatistics::clinical::confidence_interval_proportion(
                 get_f(p, "p")?,
                 get_u(p, "n")?,
                 get_f(p, "z")?,
@@ -117,43 +117,43 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             Ok(RunOutput::Pair(a, b))
         }
         "attributable_risk" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::attributable_risk(
+            crate::domain::biology::biostatistics::clinical::attributable_risk(
                 get_f(p, "risk_exposed")?,
                 get_f(p, "risk_unexposed")?,
             ),
         )),
         "population_attributable_fraction" => Ok(RunOutput::Scalar(
-            bio::biostatistics::clinical::population_attributable_fraction(
+            crate::domain::biology::biostatistics::clinical::population_attributable_fraction(
                 get_f(p, "risk_exposed")?,
                 get_f(p, "risk_unexposed")?,
                 get_f(p, "prevalence_exposure")?,
             ),
         )),
         "meta_analysis_fixed_effect" => {
-            let (a, b) = bio::biostatistics::meta_analysis::meta_analysis_fixed_effect(
+            let (a, b) = crate::domain::biology::biostatistics::meta_analysis::meta_analysis_fixed_effect(
                 get_v(p, "effects")?,
                 get_v(p, "variances")?,
             );
             Ok(RunOutput::Pair(a, b))
         }
         "cochran_q" => Ok(RunOutput::Scalar(
-            bio::biostatistics::meta_analysis::cochran_q(
+            crate::domain::biology::biostatistics::meta_analysis::cochran_q(
                 get_v(p, "effects")?,
                 get_v(p, "variances")?,
             ),
         )),
         "i_squared" => Ok(RunOutput::Scalar(
-            bio::biostatistics::meta_analysis::i_squared(get_f(p, "q")?, get_u(p, "k")?),
+            crate::domain::biology::biostatistics::meta_analysis::i_squared(get_f(p, "q")?, get_u(p, "k")?),
         )),
         "tau_squared_dsl" => Ok(RunOutput::Scalar(
-            bio::biostatistics::meta_analysis::tau_squared_dsl(
+            crate::domain::biology::biostatistics::meta_analysis::tau_squared_dsl(
                 get_f(p, "q")?,
                 get_u(p, "k")?,
                 get_v(p, "variances")?,
             ),
         )),
         "meta_analysis_random_effects" => {
-            let (a, b) = bio::biostatistics::meta_analysis::meta_analysis_random_effects(
+            let (a, b) = crate::domain::biology::biostatistics::meta_analysis::meta_analysis_random_effects(
                 get_v(p, "effects")?,
                 get_v(p, "variances")?,
                 get_f(p, "tau2")?,
@@ -161,24 +161,24 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             Ok(RunOutput::Pair(a, b))
         }
         "funnel_plot_asymmetry" => Ok(RunOutput::Scalar(
-            bio::biostatistics::meta_analysis::funnel_plot_asymmetry(
+            crate::domain::biology::biostatistics::meta_analysis::funnel_plot_asymmetry(
                 get_v(p, "effects")?,
                 get_v(p, "se")?,
             ),
         )),
         "trim_and_fill" => {
-            let (a, b) = bio::biostatistics::meta_analysis::trim_and_fill(get_v(p, "effects")?);
+            let (a, b) = crate::domain::biology::biostatistics::meta_analysis::trim_and_fill(get_v(p, "effects")?);
             Ok(RunOutput::Pair(a, b as f64))
         }
         "fail_safe_n" => Ok(RunOutput::Scalar(
-            bio::biostatistics::meta_analysis::fail_safe_n(
+            crate::domain::biology::biostatistics::meta_analysis::fail_safe_n(
                 get_v(p, "effects")?,
                 get_v(p, "variances")?,
                 get_f(p, "alpha_z")?,
             ),
         )),
         "prediction_interval" => {
-            let (a, b) = bio::biostatistics::meta_analysis::prediction_interval(
+            let (a, b) = crate::domain::biology::biostatistics::meta_analysis::prediction_interval(
                 get_f(p, "pooled")?,
                 get_f(p, "tau2")?,
                 get_f(p, "se_pooled")?,
@@ -187,73 +187,73 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             Ok(RunOutput::Pair(a, b))
         }
         "egger_regression" => {
-            let (a, b) = bio::biostatistics::meta_analysis::egger_regression(
+            let (a, b) = crate::domain::biology::biostatistics::meta_analysis::egger_regression(
                 get_v(p, "effects")?,
                 get_v(p, "se")?,
             );
             Ok(RunOutput::Pair(a, b))
         }
         "cumulative_meta_analysis" => Ok(RunOutput::PairVec(
-            bio::biostatistics::meta_analysis::cumulative_meta_analysis(
+            crate::domain::biology::biostatistics::meta_analysis::cumulative_meta_analysis(
                 get_v(p, "effects")?,
                 get_v(p, "variances")?,
             ),
         )),
         "influence_analysis" => Ok(RunOutput::Vector(
-            bio::biostatistics::meta_analysis::influence_analysis(
+            crate::domain::biology::biostatistics::meta_analysis::influence_analysis(
                 get_v(p, "effects")?,
                 get_v(p, "variances")?,
             ),
         )),
         "h_squared" => Ok(RunOutput::Scalar(
-            bio::biostatistics::meta_analysis::h_squared(get_f(p, "q")?, get_u(p, "k")?),
+            crate::domain::biology::biostatistics::meta_analysis::h_squared(get_f(p, "q")?, get_u(p, "k")?),
         )),
         "meta_regression_slope" => Ok(RunOutput::Scalar(
-            bio::biostatistics::meta_analysis::meta_regression_slope(
+            crate::domain::biology::biostatistics::meta_analysis::meta_regression_slope(
                 get_v(p, "effects")?,
                 get_v(p, "variances")?,
                 get_v(p, "covariate")?,
             ),
         )),
         "simple_linear_regression" => {
-            let (a, b) = bio::biostatistics::regression::simple_linear_regression(
+            let (a, b) = crate::domain::biology::biostatistics::regression::simple_linear_regression(
                 get_v(p, "x")?,
                 get_v(p, "y")?,
             );
             Ok(RunOutput::Pair(a, b))
         }
         "r_squared" => Ok(RunOutput::Scalar(
-            bio::biostatistics::regression::r_squared(get_v(p, "y")?, get_v(p, "y_pred")?),
+            crate::domain::biology::biostatistics::regression::r_squared(get_v(p, "y")?, get_v(p, "y_pred")?),
         )),
         "logistic_regression_probability" => Ok(RunOutput::Scalar(
-            bio::biostatistics::regression::logistic_regression_probability(
+            crate::domain::biology::biostatistics::regression::logistic_regression_probability(
                 get_v(p, "beta")?,
                 get_v(p, "x")?,
             ),
         )),
-        "aic" => Ok(RunOutput::Scalar(bio::biostatistics::regression::aic(
+        "aic" => Ok(RunOutput::Scalar(crate::domain::biology::biostatistics::regression::aic(
             get_f(p, "log_likelihood")?,
             get_u(p, "k")?,
         ))),
-        "bic" => Ok(RunOutput::Scalar(bio::biostatistics::regression::bic(
+        "bic" => Ok(RunOutput::Scalar(crate::domain::biology::biostatistics::regression::bic(
             get_f(p, "log_likelihood")?,
             get_u(p, "k")?,
             get_u(p, "n")?,
         ))),
         "residual_standard_error" => Ok(RunOutput::Scalar(
-            bio::biostatistics::regression::residual_standard_error(
+            crate::domain::biology::biostatistics::regression::residual_standard_error(
                 get_v(p, "residuals")?,
                 get_u(p, "p")?,
             ),
         )),
         "chi_squared_statistic" => Ok(RunOutput::Scalar(
-            bio::biostatistics::regression::chi_squared_statistic(
+            crate::domain::biology::biostatistics::regression::chi_squared_statistic(
                 get_v(p, "observed")?,
                 get_v(p, "expected")?,
             ),
         )),
         "welch_t_statistic" => Ok(RunOutput::Scalar(
-            bio::biostatistics::regression::welch_t_statistic(
+            crate::domain::biology::biostatistics::regression::welch_t_statistic(
                 get_f(p, "m1")?,
                 get_f(p, "m2")?,
                 get_f(p, "s1")?,
@@ -263,20 +263,20 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "mann_whitney_u" => Ok(RunOutput::Scalar(
-            bio::biostatistics::regression::mann_whitney_u(
+            crate::domain::biology::biostatistics::regression::mann_whitney_u(
                 get_v(p, "ranks_group1")?,
                 get_u(p, "n1")?,
                 get_u(p, "n2")?,
             ),
         )),
         "bonferroni_correction" => Ok(RunOutput::Scalar(
-            bio::biostatistics::regression::bonferroni_correction(
+            crate::domain::biology::biostatistics::regression::bonferroni_correction(
                 get_f(p, "p_value")?,
                 get_u(p, "n_tests")?,
             ),
         )),
         "fishers_exact_test_odds" => Ok(RunOutput::Scalar(
-            bio::biostatistics::regression::fishers_exact_test_odds(
+            crate::domain::biology::biostatistics::regression::fishers_exact_test_odds(
                 get_u(p, "a")?,
                 get_u(p, "b")?,
                 get_u(p, "c")?,
@@ -284,13 +284,13 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "spearman_rank_correlation" => Ok(RunOutput::Scalar(
-            bio::biostatistics::regression::spearman_rank_correlation(
+            crate::domain::biology::biostatistics::regression::spearman_rank_correlation(
                 get_v(p, "rank_x")?,
                 get_v(p, "rank_y")?,
             ),
         )),
         "power_analysis_two_sample" => Ok(RunOutput::Scalar(
-            bio::biostatistics::regression::power_analysis_two_sample(
+            crate::domain::biology::biostatistics::regression::power_analysis_two_sample(
                 get_f(p, "effect_size")?,
                 get_f(p, "alpha_z")?,
                 get_f(p, "power_z")?,
@@ -300,7 +300,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let events_v = get_v(p, "events")?;
             let events: Vec<bool> = events_v.iter().map(|&x| x != 0.0).collect();
             Ok(RunOutput::PairVec(
-                bio::biostatistics::survival::kaplan_meier(get_v(p, "times")?, &events),
+                crate::domain::biology::biostatistics::survival::kaplan_meier(get_v(p, "times")?, &events),
             ))
         }
         "log_rank_statistic" => {
@@ -309,7 +309,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let events2_v = get_v(p, "events2")?;
             let events2: Vec<bool> = events2_v.iter().map(|&x| x != 0.0).collect();
             Ok(RunOutput::Scalar(
-                bio::biostatistics::survival::log_rank_statistic(
+                crate::domain::biology::biostatistics::survival::log_rank_statistic(
                     get_v(p, "times1")?,
                     &events1,
                     get_v(p, "times2")?,
@@ -318,7 +318,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ))
         }
         "hazard_ratio" => Ok(RunOutput::Scalar(
-            bio::biostatistics::survival::hazard_ratio(
+            crate::domain::biology::biostatistics::survival::hazard_ratio(
                 get_u(p, "events_treatment")?,
                 get_f(p, "time_treatment")?,
                 get_u(p, "events_control")?,
@@ -329,14 +329,14 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let events_v = get_v(p, "events")?;
             let events: Vec<bool> = events_v.iter().map(|&x| x != 0.0).collect();
             Ok(RunOutput::PairVec(
-                bio::biostatistics::survival::nelson_aalen(get_v(p, "times")?, &events),
+                crate::domain::biology::biostatistics::survival::nelson_aalen(get_v(p, "times")?, &events),
             ))
         }
         "exponential_survival" => Ok(RunOutput::Scalar(
-            bio::biostatistics::survival::exponential_survival(get_f(p, "lambda")?, get_f(p, "t")?),
+            crate::domain::biology::biostatistics::survival::exponential_survival(get_f(p, "lambda")?, get_f(p, "t")?),
         )),
         "biostat_weibull_survival" => Ok(RunOutput::Scalar(
-            bio::biostatistics::survival::weibull_survival(
+            crate::domain::biology::biostatistics::survival::weibull_survival(
                 get_f(p, "lambda")?,
                 get_f(p, "k")?,
                 get_f(p, "t")?,
@@ -348,7 +348,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let competing_v = get_v(p, "competing")?;
             let competing: Vec<bool> = competing_v.iter().map(|&x| x != 0.0).collect();
             Ok(RunOutput::PairVec(
-                bio::biostatistics::survival::cumulative_incidence(
+                crate::domain::biology::biostatistics::survival::cumulative_incidence(
                     get_v(p, "times")?,
                     &events,
                     &competing,
@@ -356,42 +356,42 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ))
         }
         "log_logistic_survival" => Ok(RunOutput::Scalar(
-            bio::biostatistics::survival::log_logistic_survival(
+            crate::domain::biology::biostatistics::survival::log_logistic_survival(
                 get_f(p, "alpha")?,
                 get_f(p, "beta")?,
                 get_f(p, "t")?,
             ),
         )),
         "biostat_gompertz_survival" => Ok(RunOutput::Scalar(
-            bio::biostatistics::survival::gompertz_survival(
+            crate::domain::biology::biostatistics::survival::gompertz_survival(
                 get_f(p, "alpha")?,
                 get_f(p, "beta")?,
                 get_f(p, "t")?,
             ),
         )),
         "cox_partial_likelihood_contribution" => Ok(RunOutput::Scalar(
-            bio::biostatistics::survival::cox_partial_likelihood_contribution(
+            crate::domain::biology::biostatistics::survival::cox_partial_likelihood_contribution(
                 get_f(p, "beta_x")?,
                 get_f(p, "risk_set_sum")?,
             ),
         )),
         "breslow_cumulative_hazard" => Ok(RunOutput::PairVec(
-            bio::biostatistics::survival::breslow_cumulative_hazard(
+            crate::domain::biology::biostatistics::survival::breslow_cumulative_hazard(
                 get_v(p, "event_times")?,
                 get_v(p, "risk_set_sums")?,
             ),
         )),
         "survival_from_hazard" => Ok(RunOutput::Scalar(
-            bio::biostatistics::survival::survival_from_hazard(get_f(p, "cumulative_hazard")?),
+            crate::domain::biology::biostatistics::survival::survival_from_hazard(get_f(p, "cumulative_hazard")?),
         )),
         "conditional_survival" => Ok(RunOutput::Scalar(
-            bio::biostatistics::survival::conditional_survival(
+            crate::domain::biology::biostatistics::survival::conditional_survival(
                 get_f(p, "s_t")?,
                 get_f(p, "s_t_plus_x")?,
             ),
         )),
         "cure_fraction_model" => Ok(RunOutput::Scalar(
-            bio::biostatistics::survival::cure_fraction_model(
+            crate::domain::biology::biostatistics::survival::cure_fraction_model(
                 get_f(p, "cure_rate")?,
                 get_f(p, "lambda")?,
                 get_f(p, "t")?,
@@ -400,7 +400,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         "aalen_johansen" => {
             let events = get_str(p, "events")?.as_bytes();
             Ok(RunOutput::Matrix(
-                bio::biostatistics::survival::aalen_johansen(
+                crate::domain::biology::biostatistics::survival::aalen_johansen(
                     get_v(p, "times")?,
                     events,
                     get_u(p, "n_causes")?,
@@ -415,7 +415,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let s = get_v(p, "survivals")?;
             let curve: Vec<(f64, f64)> = v.iter().zip(s.iter()).map(|(&t, &sv)| (t, sv)).collect();
             Ok(RunOutput::Scalar(
-                bio::biostatistics::survival::median_survival(&curve),
+                crate::domain::biology::biostatistics::survival::median_survival(&curve),
             ))
         }
         "restricted_mean_survival_time" => {
@@ -423,7 +423,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let s = get_v(p, "survivals")?;
             let curve: Vec<(f64, f64)> = v.iter().zip(s.iter()).map(|(&t, &sv)| (t, sv)).collect();
             Ok(RunOutput::Scalar(
-                bio::biostatistics::survival::restricted_mean_survival_time(
+                crate::domain::biology::biostatistics::survival::restricted_mean_survival_time(
                     &curve,
                     get_f(p, "t_max")?,
                 ),
@@ -438,7 +438,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let at_risk: Vec<usize> = ar.iter().map(|&x| x as usize).collect();
             let events: Vec<usize> = ev.iter().map(|&x| x as usize).collect();
             Ok(RunOutput::Vector(
-                bio::biostatistics::survival::greenwood_variance(&curve, &at_risk, &events),
+                crate::domain::biology::biostatistics::survival::greenwood_variance(&curve, &at_risk, &events),
             ))
         }
         "life_table" => {
@@ -451,7 +451,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .collect();
             let deaths = get_v(p, "deaths")?;
             let pop = get_v(p, "population")?;
-            let res = bio::biostatistics::survival::life_table(&age_groups, deaths, pop);
+            let res = crate::domain::biology::biostatistics::survival::life_table(&age_groups, deaths, pop);
             let flat: Vec<f64> = res.iter().flat_map(|(a, b, c)| vec![*a, *b, *c]).collect();
             Ok(RunOutput::Vector(flat))
         }
@@ -463,10 +463,11 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .zip(lv.iter())
                 .map(|(&s, &l)| (s, l > 0.5))
                 .collect();
-            Ok(RunOutput::Scalar(bio::biostatistics::clinical::roc_auc(
+            Ok(RunOutput::Scalar(crate::domain::biology::biostatistics::clinical::roc_auc(
                 &pairs,
             )))
         }
-        _ => Err(HubError::InvalidInput(format!("unknown function: {func}"))),
+        _ => return Ok(None),
     }
+    .map(Some)
 }

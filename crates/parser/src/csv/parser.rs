@@ -54,14 +54,27 @@ impl<'a> CsvParser<'a> {
         }
 
         loop {
-            self.parse_row()?;
+            self.parse_row(|_| {})?;
             if self.cursor.is_eof() {
                 return Ok(());
             }
         }
     }
 
-    fn parse_row(&mut self) -> Result<(), CsvError> {
+    /// Decode one record, retaining the same limits and grammar as validation.
+    pub fn next_record(&mut self) -> Result<Option<Vec<String>>, CsvError> {
+        if self.cursor.is_eof() { return Ok(None); }
+        let mut fields = Vec::new();
+        self.parse_row(|raw| {
+            let decoded = if let Some(quoted) = raw.strip_prefix('"') {
+                quoted[..quoted.len()-1].replace("\"\"", "\"")
+            } else { raw.to_owned() };
+            fields.push(decoded);
+        })?;
+        Ok(Some(fields))
+    }
+
+    fn parse_row(&mut self, mut field: impl FnMut(&str)) -> Result<(), CsvError> {
         self.rows_seen = self.rows_seen.saturating_add(1);
         if self.rows_seen > self.limits.max_rows {
             return Err(CsvError::new(
@@ -73,7 +86,10 @@ impl<'a> CsvParser<'a> {
         let mut cols = 0usize;
 
         loop {
+            let start = self.cursor.position();
             self.parse_field()?;
+            let raw = &self.cursor.bytes()[start..self.cursor.position()];
+            field(core::str::from_utf8(raw).map_err(|_| CsvError::new(CsvErrorKind::InvalidUtf8, start))?);
             cols = cols.saturating_add(1);
             if cols > self.limits.max_columns {
                 return Err(CsvError::new(
@@ -206,4 +222,17 @@ pub fn parse_csv_with_limits(bytes: &[u8], limits: CsvLimits) -> Result<CsvValue
 
 pub fn validate_csv(bytes: &[u8]) -> Result<(), CsvError> {
     CsvParser::new(bytes).validate()
+}
+
+#[cfg(test)]
+mod record_tests {
+    use super::CsvParser;
+
+    #[test]
+    fn reads_quoted_and_empty_fields_across_records() {
+        let mut csv = CsvParser::new(b"a,\"b\"\"c\r\nd\",\r\nlast");
+        assert_eq!(csv.next_record().unwrap().unwrap(), ["a", "b\"c\r\nd", ""]);
+        assert_eq!(csv.next_record().unwrap().unwrap(), ["last"]);
+        assert!(csv.next_record().unwrap().is_none());
+    }
 }

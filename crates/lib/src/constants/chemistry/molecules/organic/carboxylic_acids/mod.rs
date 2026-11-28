@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod acetic_acid;
 pub mod adipic_acid;
 pub mod benzoic_acid;
@@ -17,6 +15,9 @@ pub mod salicylic_acid;
 pub mod succinic_acid;
 pub mod tartaric_acid;
 pub mod valeric_acid;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

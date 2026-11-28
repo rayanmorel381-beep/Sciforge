@@ -234,3 +234,33 @@ pub fn solar_surface_gravity() -> f64 {
 pub fn sun_luminosity_to_mass_ratio() -> f64 {
     crate::constants::SOLAR_LUMINOSITY / SOLAR_MASS
 }
+
+/// Binary chirp mass, in the same units as the two positive component masses.
+pub fn chirp_mass(m1: f64, m2: f64) -> f64 {
+    if !(m1.is_finite() && m2.is_finite() && m1 > 0.0 && m2 > 0.0) {
+        return f64::NAN;
+    }
+    let heavier = m1.max(m2);
+    let lighter = m1.min(m2);
+    heavier.powf(0.4) * lighter.powf(0.6) / (1.0 + lighter / heavier).powf(0.2)
+}
+
+/// Eggleton volume-equivalent lobe radius for the first star in a circular binary.
+/// Separation and output share units; mass_ratio is the first mass divided by its companion's.
+pub fn roche_lobe_radius(separation: f64, mass_ratio: f64) -> f64 {
+    if !(separation.is_finite() && separation > 0.0 && mass_ratio.is_finite() && mass_ratio > 0.0) {
+        return f64::NAN;
+    }
+    let q = mass_ratio.cbrt();
+    separation * (0.49 / (0.6 + q.ln_1p() / q / q))
+}
+
+/// Linear-drag CME speed (m/s) after elapsed_s seconds, with constant wind (m/s)
+/// and nonnegative relaxation rate (1/s).
+pub fn drag_based_cme_speed(initial_m_s: f64, wind_m_s: f64, rate_per_s: f64, elapsed_s: f64) -> f64 {
+    if ![initial_m_s, wind_m_s, rate_per_s, elapsed_s].iter().all(|v| v.is_finite() && *v >= 0.0) {
+        return f64::NAN;
+    }
+    if elapsed_s == 0.0 || rate_per_s == 0.0 { return initial_m_s; }
+    wind_m_s + (initial_m_s - wind_m_s) * (-rate_per_s * elapsed_s).exp()
+}

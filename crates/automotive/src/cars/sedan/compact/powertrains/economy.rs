@@ -1,15 +1,13 @@
-use crate::components::powertrain::{
+use sciforge_components::powertrain::{
     engines::thermals::assemblies::{bloc::Bloc, engine::Engine, fuel::Fuel},
-    powerpacks::{
-        driveline::{DrivelineSpec, EngineOrientation},
-        IcePowerpack,
-    },
-    transmissions::{
-        assemblies::cvts::Cvt,
-        drivelines::hubs::WheelBoltPattern,
-        drivingwheels::{front::{Fwd, Longitudinal, Transverse}, DriveLayout},
-    },
 };
+use crate::cars::blocs::powerpacks::{
+    driveline::{DrivelineSpec, EngineOrientation},
+    IcePowerpack,
+};
+use crate::cars::blocs::gearboxes::Cvt;
+use crate::cars::blocs::drivelines::hubs::WheelBoltPattern;
+use crate::cars::blocs::drivingwheels::{front::{Fwd, Longitudinal, Transverse}, DriveLayout};
 use crate::cars::blocs::engines::{
     diesels::{
         i3::turbo as diesel_i3_turbo,

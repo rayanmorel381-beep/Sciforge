@@ -1,7 +1,7 @@
-mod bioenergetics;
-mod neuroscience;
-mod physiology;
-mod radiobiology;
+pub mod bioenergetics;
+pub mod neuroscience;
+pub mod physiology;
+pub mod radiobiology;
 
 pub use bioenergetics::*;
 pub use neuroscience::*;

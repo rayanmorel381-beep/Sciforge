@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod aniline;
 pub mod diethylamine;
 pub mod dimethylamine;
@@ -10,6 +8,9 @@ pub mod methylamine;
 pub mod propylamine;
 pub mod triethylamine;
 pub mod trimethylamine;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

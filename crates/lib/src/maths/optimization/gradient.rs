@@ -241,7 +241,7 @@ pub fn adagrad(
 }
 
 pub fn line_search_backtracking(
-    f: fn(&[f64]) -> f64,
+    f: impl Fn(&[f64]) -> f64,
     x: &[f64],
     direction: &[f64],
     alpha0: f64,
@@ -275,8 +275,8 @@ pub fn line_search_backtracking(
 }
 
 pub fn bfgs(
-    f: fn(&[f64]) -> f64,
-    grad: fn(&[f64]) -> Vec<f64>,
+    f: impl Fn(&[f64]) -> f64,
+    grad: impl Fn(&[f64]) -> Vec<f64>,
     x0: &[f64],
     max_iter: usize,
     tol: f64,
@@ -296,7 +296,7 @@ pub fn bfgs(
         let direction: Vec<f64> = (0..n)
             .map(|i| -(0..n).map(|j| h[i][j] * g[j]).sum::<f64>())
             .collect();
-        let alpha = line_search_backtracking(f, &x, &direction, 1.0, 1e-4, 0.5);
+        let alpha = line_search_backtracking(&f, &x, &direction, 1.0, 1e-4, 0.5);
         let s: Vec<f64> = (0..n).map(|i| alpha * direction[i]).collect();
         let x_new: Vec<f64> = (0..n).map(|i| x[i] + s[i]).collect();
         let g_new = grad(&x_new);

@@ -1,5 +1,7 @@
 use std::f64::consts::PI;
 
+#[inline]
+#[must_use]
 pub fn dct_ii(input: &[f64]) -> Vec<f64> {
     let n = input.len();
     (0..n)
@@ -11,6 +13,8 @@ pub fn dct_ii(input: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn idct_ii(input: &[f64]) -> Vec<f64> {
     let n = input.len();
     let scale = 2.0 / n as f64;
@@ -25,6 +29,8 @@ pub fn idct_ii(input: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn dst_i(input: &[f64]) -> Vec<f64> {
     let n = input.len();
     (0..n)
@@ -36,6 +42,8 @@ pub fn dst_i(input: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn dct_i(input: &[f64]) -> Vec<f64> {
     let n = input.len();
     let nm1 = (n - 1) as f64;
@@ -52,6 +60,8 @@ pub fn dct_i(input: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn dct_iii(input: &[f64]) -> Vec<f64> {
     let n = input.len();
     (0..n)
@@ -65,6 +75,8 @@ pub fn dct_iii(input: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn dct_iv(input: &[f64]) -> Vec<f64> {
     let n = input.len();
     (0..n)
@@ -78,6 +90,8 @@ pub fn dct_iv(input: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn dst_ii(input: &[f64]) -> Vec<f64> {
     let n = input.len();
     (0..n)
@@ -91,6 +105,8 @@ pub fn dst_ii(input: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn dst_iii(input: &[f64]) -> Vec<f64> {
     let n = input.len();
     (0..n)
@@ -108,6 +124,8 @@ pub fn dst_iii(input: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn dst_iv(input: &[f64]) -> Vec<f64> {
     let n = input.len();
     (0..n)
@@ -121,6 +139,8 @@ pub fn dst_iv(input: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn mdct(input: &[f64]) -> Vec<f64> {
     let n = input.len();
     let half = n / 2;
@@ -139,6 +159,8 @@ pub fn mdct(input: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn imdct(input: &[f64]) -> Vec<f64> {
     let half = input.len();
     let n = 2 * half;
@@ -159,6 +181,8 @@ pub fn imdct(input: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn dct_2d(input: &[Vec<f64>]) -> Vec<Vec<f64>> {
     let rows: Vec<Vec<f64>> = input.iter().map(|row| dct_ii(row)).collect();
     let m = rows.len();
@@ -174,6 +198,8 @@ pub fn dct_2d(input: &[Vec<f64>]) -> Vec<Vec<f64>> {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn idct_2d(input: &[Vec<f64>]) -> Vec<Vec<f64>> {
     let m = input.len();
     let n = if m > 0 { input[0].len() } else { 0 };
@@ -188,6 +214,8 @@ pub fn idct_2d(input: &[Vec<f64>]) -> Vec<Vec<f64>> {
     temp.iter().map(|row| idct_ii(row)).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn hartley_transform(input: &[f64]) -> Vec<f64> {
     let n = input.len();
     (0..n)

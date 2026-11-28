@@ -1,19 +1,17 @@
-use crate::components::powertrain::{
+use sciforge_components::powertrain::{
     engines::{
         electrics::{BatteryPack, CellFormat, EMotor, Inverter},
         thermals::assemblies::{bloc::Bloc, engine::Engine, fuel::Fuel},
     },
-    powerpacks::{
-        driveline::{DrivelineSpec, EngineOrientation},
-        hev::{assemble as assemble_hev, HevPosition, HevPowerpack, HevSpec},
-        IcePowerpack,
-    },
-    transmissions::{
-        assemblies::automatics::AutomaticGearbox,
-        drivelines::hubs::WheelBoltPattern,
-        drivingwheels::{alls::{Awd, FullTime}, DriveLayout},
-    },
 };
+use crate::cars::blocs::powerpacks::{
+    driveline::{DrivelineSpec, EngineOrientation},
+    hev::{assemble as assemble_hev, HevPosition, HevPowerpack, HevSpec},
+    IcePowerpack,
+};
+use crate::cars::blocs::gearboxes::AutomaticGearbox;
+use crate::cars::blocs::drivelines::hubs::WheelBoltPattern;
+use crate::cars::blocs::drivingwheels::{alls::{Awd, FullTime}, DriveLayout};
 use crate::cars::blocs::engines::{
     diesels::{
         i6::{supercharged as diesel_i6_sc, turbo as diesel_i6_turbo},

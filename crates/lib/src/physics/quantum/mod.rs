@@ -1,11 +1,12 @@
-mod angular;
-mod information;
-mod operators;
-mod perturbation;
+pub mod angular;
+pub mod information;
+pub mod lindblad;
+pub mod operators;
 pub mod particle;
-mod spin;
-mod systems;
-mod wavefunctions;
+pub mod perturbation;
+pub mod spin;
+pub mod systems;
+pub mod wavefunctions;
 
 pub use angular::*;
 pub use information::*;

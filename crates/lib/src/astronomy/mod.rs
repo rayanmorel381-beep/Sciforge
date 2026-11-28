@@ -1,5 +1,6 @@
 pub mod celestial;
 pub mod cosmology;
+pub mod ephemeris;
 pub mod galactic;
 pub mod impacts;
 pub mod orbits;
@@ -7,3 +8,6 @@ pub mod planetary;
 pub mod rotation;
 pub mod stellar;
 pub mod tides;
+pub mod timescales;
+pub mod transit;
+pub mod wcs;

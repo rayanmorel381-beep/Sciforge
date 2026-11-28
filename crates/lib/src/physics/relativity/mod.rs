@@ -1,7 +1,7 @@
-mod accretion;
-mod dynamics;
-mod kinematics;
-mod lorentz;
+pub mod accretion;
+pub mod dynamics;
+pub mod kinematics;
+pub mod lorentz;
 
 pub use accretion::*;
 pub use dynamics::*;

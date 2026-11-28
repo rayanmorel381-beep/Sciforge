@@ -1,6 +1,5 @@
-use super::super::Molecule;
-
 pub mod ammonium_chloride;
+pub mod calcium_carbonate;
 pub mod calcium_chloride;
 pub mod calcium_phosphate;
 pub mod calcium_sulfate;
@@ -24,14 +23,16 @@ pub mod silver_nitrate;
 pub mod sodium_bicarbonate;
 pub mod sodium_bromide;
 pub mod sodium_carbonate;
+pub mod sodium_chloride;
 pub mod sodium_fluoride;
 pub mod sodium_iodide;
 pub mod sodium_nitrate;
 pub mod sodium_phosphate;
 pub mod sodium_sulfate;
 pub mod zinc_sulfate;
-pub mod sodium_chloride;
-pub mod calcium_carbonate;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

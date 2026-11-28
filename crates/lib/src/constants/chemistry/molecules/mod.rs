@@ -1,3 +1,10 @@
+pub mod biomolecules;
+pub mod hydrocarbons;
+pub mod inorganic;
+pub mod minerals;
+pub mod organic;
+pub mod pharmaceuticals;
+
 use std::sync::OnceLock;
 
 #[derive(Clone, Debug)]
@@ -13,12 +20,6 @@ pub struct Molecule {
     pub density_g_cm3: Option<f64>,
 }
 
-mod biomolecules;
-mod hydrocarbons;
-mod inorganic;
-mod minerals;
-mod organic;
-mod pharmaceuticals;
 
 fn init_molecules() -> Vec<Molecule> {
     let mut all = Vec::new();

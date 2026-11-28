@@ -1,6 +1,6 @@
-mod bluestein;
-mod dct;
-mod radix2;
+pub mod bluestein;
+pub mod dct;
+pub mod radix2;
 
 pub use bluestein::*;
 pub use dct::*;

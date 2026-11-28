@@ -85,24 +85,34 @@ impl ComputeResponse {
 
     /// Serializes the response to a JSON string.
     pub fn to_json(&self) -> String {
-        let result_str = match &self.result {
-            Some(ResultData::Scalar(v)) => format!(r#""result":{v}"#),
-            Some(ResultData::Pair(a, b)) => format!(r#""result":[{a},{b}]"#),
-            Some(ResultData::Triple(a, b, c)) => format!(r#""result":[{a},{b},{c}]"#),
-            Some(ResultData::Vector(v)) => format!(r#""result":{v:?}"#),
-            Some(ResultData::Text(t)) => format!(r#""result":"{t}""#),
-            Some(ResultData::Boolean(b)) => format!(r#""result":{b}"#),
-            Some(ResultData::Matrix(_)) => r#""result":"<matrix>""#.to_string(),
-            Some(ResultData::TimeSeries { .. }) => r#""result":"<time_series>""#.to_string(),
-            None => r#""result":null"#.to_string(),
+        use crate::api::json::{fvec, number, quote};
+        let matrix = |rows: &[Vec<f64>]| {
+            format!(
+                "[{}]",
+                rows.iter()
+                    .map(|row| fvec(row))
+                    .collect::<Vec<_>>()
+                    .join(",")
+            )
         };
-        let err_str = match &self.error {
-            Some(e) => format!(r#""error":"{e}""#),
-            None => r#""error":null"#.to_string(),
+        let result = match &self.result {
+            Some(ResultData::Scalar(v)) => number(*v),
+            Some(ResultData::Pair(a, b)) => fvec(&[*a, *b]),
+            Some(ResultData::Triple(a, b, c)) => fvec(&[*a, *b, *c]),
+            Some(ResultData::Vector(v)) => fvec(v),
+            Some(ResultData::Text(t)) => quote(t),
+            Some(ResultData::Boolean(b)) => b.to_string(),
+            Some(ResultData::Matrix(m)) => matrix(m),
+            Some(ResultData::TimeSeries { times, values }) => {
+                format!(r#"{{"times":{},"values":{}}}"#, fvec(times), matrix(values))
+            }
+            None => "null".into(),
         };
+        let error = self.error.as_deref().map_or_else(|| "null".into(), quote);
         format!(
-            r#"{{"success":{},{result_str},{err_str},"elapsed_ms":{}}}"#,
-            self.success, self.elapsed_ms
+            r#"{{"success":{},"result":{result},"error":{error},"elapsed_ms":{}}}"#,
+            self.success,
+            number(self.elapsed_ms)
         )
     }
 }

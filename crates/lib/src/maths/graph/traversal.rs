@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn bfs(adj: &[Vec<usize>], start: usize) -> Vec<usize> {
     let n = adj.len();
     let mut visited = vec![false; n];
@@ -17,6 +19,8 @@ pub fn bfs(adj: &[Vec<usize>], start: usize) -> Vec<usize> {
     order
 }
 
+#[inline]
+#[must_use]
 pub fn dfs(adj: &[Vec<usize>], start: usize) -> Vec<usize> {
     let n = adj.len();
     let mut visited = vec![false; n];
@@ -37,6 +41,8 @@ pub fn dfs(adj: &[Vec<usize>], start: usize) -> Vec<usize> {
     order
 }
 
+#[inline]
+#[must_use]
 pub fn topological_sort(adj: &[Vec<usize>]) -> Option<Vec<usize>> {
     let n = adj.len();
     let mut in_degree = vec![0usize; n];
@@ -64,6 +70,8 @@ pub fn topological_sort(adj: &[Vec<usize>]) -> Option<Vec<usize>> {
     if order.len() == n { Some(order) } else { None }
 }
 
+#[inline]
+#[must_use]
 pub fn connected_components(adj: &[Vec<usize>]) -> Vec<usize> {
     let n = adj.len();
     let mut component = vec![usize::MAX; n];
@@ -89,6 +97,8 @@ pub fn connected_components(adj: &[Vec<usize>]) -> Vec<usize> {
     component
 }
 
+#[inline]
+#[must_use]
 pub fn is_bipartite(adj: &[Vec<usize>]) -> bool {
     let n = adj.len();
     let mut color = vec![-1i32; n];
@@ -113,6 +123,8 @@ pub fn is_bipartite(adj: &[Vec<usize>]) -> bool {
     true
 }
 
+#[inline]
+#[must_use]
 pub fn has_cycle_directed(adj: &[Vec<usize>]) -> bool {
     let n = adj.len();
     let mut state = vec![0u8; n];
@@ -138,6 +150,8 @@ fn dfs_cycle(adj: &[Vec<usize>], node: usize, state: &mut [u8]) -> bool {
     false
 }
 
+#[inline]
+#[must_use]
 pub fn bfs_distance(adj: &[Vec<usize>], start: usize) -> Vec<i64> {
     let n = adj.len();
     let mut dist = vec![-1i64; n];
@@ -155,6 +169,8 @@ pub fn bfs_distance(adj: &[Vec<usize>], start: usize) -> Vec<i64> {
     dist
 }
 
+#[inline]
+#[must_use]
 pub fn iterative_deepening_dfs(adj: &[Vec<usize>], start: usize, max_depth: usize) -> Vec<usize> {
     let mut result = Vec::new();
     for depth in 0..=max_depth {
@@ -185,6 +201,8 @@ fn depth_limited_dfs(
     }
 }
 
+#[inline]
+#[must_use]
 pub fn strongly_connected_components(adj: &[Vec<usize>]) -> Vec<Vec<usize>> {
     let n = adj.len();
     let mut visited = vec![false; n];
@@ -232,6 +250,8 @@ fn scc_dfs2(adj: &[Vec<usize>], node: usize, visited: &mut [bool], comp: &mut Ve
     }
 }
 
+#[inline]
+#[must_use]
 pub fn articulation_points(adj: &[Vec<usize>]) -> Vec<usize> {
     let n = adj.len();
     let mut disc = vec![0u64; n];
@@ -292,6 +312,8 @@ fn ap_dfs(
     }
 }
 
+#[inline]
+#[must_use]
 pub fn bridges(adj: &[Vec<usize>]) -> Vec<(usize, usize)> {
     let n = adj.len();
     let mut disc = vec![0u64; n];
@@ -347,6 +369,8 @@ fn bridge_dfs(
     }
 }
 
+#[inline]
+#[must_use]
 pub fn graph_diameter(adj: &[Vec<usize>]) -> i64 {
     let n = adj.len();
     let mut diam = 0i64;
@@ -361,6 +385,8 @@ pub fn graph_diameter(adj: &[Vec<usize>]) -> i64 {
     diam
 }
 
+#[inline]
+#[must_use]
 pub fn eccentricity(adj: &[Vec<usize>], node: usize) -> i64 {
     let d = bfs_distance(adj, node);
     let mut ecc = 0i64;
@@ -372,6 +398,8 @@ pub fn eccentricity(adj: &[Vec<usize>], node: usize) -> i64 {
     ecc
 }
 
+#[inline]
+#[must_use]
 pub fn graph_center(adj: &[Vec<usize>]) -> Vec<usize> {
     let n = adj.len();
     let eccs: Vec<i64> = (0..n).map(|i| eccentricity(adj, i)).collect();
@@ -383,6 +411,8 @@ pub fn graph_center(adj: &[Vec<usize>]) -> Vec<usize> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn degree_sequence(adj: &[Vec<usize>]) -> Vec<usize> {
     let mut degrees: Vec<usize> = adj.iter().map(|neighbors| neighbors.len()).collect();
     degrees.sort_unstable();
@@ -390,6 +420,8 @@ pub fn degree_sequence(adj: &[Vec<usize>]) -> Vec<usize> {
     degrees
 }
 
+#[inline]
+#[must_use]
 pub fn clustering_coefficient(adj: &[Vec<usize>], node: usize) -> f64 {
     let neighbors = &adj[node];
     let k = neighbors.len();
@@ -408,6 +440,8 @@ pub fn clustering_coefficient(adj: &[Vec<usize>], node: usize) -> f64 {
     2.0 * triangles as f64 / (k * (k - 1)) as f64
 }
 
+#[inline]
+#[must_use]
 pub fn pagerank(adj: &[Vec<usize>], damping: f64, iterations: usize) -> Vec<f64> {
     let n = adj.len();
     let mut rank = vec![1.0 / n as f64; n];
@@ -430,6 +464,8 @@ pub fn pagerank(adj: &[Vec<usize>], damping: f64, iterations: usize) -> Vec<f64>
     rank
 }
 
+#[inline]
+#[must_use]
 pub fn bidirectional_bfs(adj: &[Vec<usize>], start: usize, end: usize) -> i64 {
     if start == end {
         return 0;
@@ -472,6 +508,8 @@ pub fn bidirectional_bfs(adj: &[Vec<usize>], start: usize, end: usize) -> i64 {
     }
 }
 
+#[inline]
+#[must_use]
 pub fn has_cycle_undirected(adj: &[Vec<usize>]) -> bool {
     let n = adj.len();
     let mut visited = vec![false; n];

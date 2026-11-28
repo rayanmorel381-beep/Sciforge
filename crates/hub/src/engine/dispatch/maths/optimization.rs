@@ -1,12 +1,34 @@
 //! Dispatch handler for optimization functions.
 
+use crate::engine::experience::experiment::ParameterValue;
 use super::super::params::*;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::domain::maths;
 use crate::engine::experience::runner::RunOutput;
 
-pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub(super) fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<Option<RunOutput>, HubError> {
     match func {
+        "bfgs_rosenbrock" => {
+            let a=get_f(p,"a")?;
+            let b=get_f(p,"b")?;
+            let start=get_v(p,"start")?;
+            let iterations=get_u(p,"max_iter")?;
+            if start.len()!=2 || iterations>1_000_000 {return Err(HubError::InvalidInput("invalid Rosenbrock dimensions or iterations".into()));}
+            Ok(RunOutput::Vector(maths::optimization::gradient::bfgs(
+                |x| (a-x[0]).powi(2)+b*(x[1]-x[0]*x[0]).powi(2),
+                |x| vec![2.*(x[0]-a)-4.*b*x[0]*(x[1]-x[0]*x[0]),2.*b*(x[1]-x[0]*x[0])],
+                start,iterations,get_f(p,"tol")?,
+            )))
+        }
+        "nelder_mead_branin" => {
+            let start = get_v(p,"start")?;
+            let iterations = get_u(p,"max_iter")?;
+            if start.len()!=2 || iterations > 1_000_000 { return Err(HubError::InvalidInput("invalid Branin optimizer dimensions or iterations".into())); }
+            Ok(RunOutput::Vector(maths::optimization::metaheuristic::nelder_mead(
+                |v| maths::optimization::metaheuristic::branin(&[v[0],v[1]]),
+                start,get_f(p,"step")?,iterations,get_f(p,"tol")?,
+            )))
+        }
         "project_box" => Ok(RunOutput::Vector(maths::optimization::project_box(
             get_v(p, "x")?,
             get_v(p, "lower")?,
@@ -89,6 +111,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             )))
         }
 
-        _ => Err(HubError::InvalidInput(format!("unknown function: {func}"))),
+        _ => return Ok(None),
     }
+    .map(Some)
 }

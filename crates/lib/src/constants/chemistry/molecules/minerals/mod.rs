@@ -1,8 +1,9 @@
-use super::Molecule;
-
 pub mod oxides;
 pub mod silicates_carbonates;
 pub mod sulfides_etc;
+
+use super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     let mut v = Vec::new();

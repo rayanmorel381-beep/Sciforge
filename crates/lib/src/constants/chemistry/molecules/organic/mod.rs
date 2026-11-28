@@ -1,5 +1,3 @@
-use super::Molecule;
-
 pub mod alcohols;
 pub mod aldehydes;
 pub mod amides;
@@ -14,6 +12,9 @@ pub mod ketones;
 pub mod nitriles_nitro;
 pub mod organophosphorus;
 pub mod organosulfur;
+
+use super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     let mut v = vec![];

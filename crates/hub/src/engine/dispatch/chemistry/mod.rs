@@ -3,6 +3,8 @@
 //! Delegates to sub-modules covering acid-base, kinetics,
 //! electrochemistry, spectroscopy, thermochemistry, and more.
 
+use crate::engine::dispatch::dispatch_handlers;
+use crate::engine::experience::experiment::ParameterValue;
 mod acid_base;
 mod analytical;
 mod colloids;
@@ -30,36 +32,41 @@ mod surface;
 mod thermochemistry;
 mod transport;
 
-use super::params::Params;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::engine::experience::runner::RunOutput;
 
-pub fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
-    acid_base::dispatch(func, p)
-        .or_else(|_| analytical::dispatch(func, p))
-        .or_else(|_| colloids::dispatch(func, p))
-        .or_else(|_| computational::dispatch(func, p))
-        .or_else(|_| crystallography::dispatch(func, p))
-        .or_else(|_| electrochemistry::dispatch(func, p))
-        .or_else(|_| environmental::dispatch(func, p))
-        .or_else(|_| equilibrium::dispatch(func, p))
-        .or_else(|_| gas_laws::dispatch(func, p))
-        .or_else(|_| green_chemistry::dispatch(func, p))
-        .or_else(|_| inorganic::dispatch(func, p))
-        .or_else(|_| kinetics::dispatch(func, p))
-        .or_else(|_| molecular::dispatch(func, p))
-        .or_else(|_| nuclear::dispatch(func, p))
-        .or_else(|_| organic::dispatch(func, p))
-        .or_else(|_| photochemistry::dispatch(func, p))
-        .or_else(|_| polymers::dispatch(func, p))
-        .or_else(|_| quantum_chem::dispatch(func, p))
-        .or_else(|_| reaction_engineering::dispatch(func, p))
-        .or_else(|_| solid_state::dispatch(func, p))
-        .or_else(|_| solutions::dispatch(func, p))
-        .or_else(|_| spectroscopy::dispatch(func, p))
-        .or_else(|_| stoichiometry::dispatch(func, p))
-        .or_else(|_| surface::dispatch(func, p))
-        .or_else(|_| thermochemistry::dispatch(func, p))
-        .or_else(|_| transport::dispatch(func, p))
-        .map_err(|_| HubError::InvalidInput(format!("chemistry: unknown function: {func}")))
+pub fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<RunOutput, HubError> {
+    dispatch_handlers(
+        func,
+        p,
+        &[
+            acid_base::dispatch,
+            analytical::dispatch,
+            colloids::dispatch,
+            computational::dispatch,
+            crystallography::dispatch,
+            electrochemistry::dispatch,
+            environmental::dispatch,
+            equilibrium::dispatch,
+            gas_laws::dispatch,
+            green_chemistry::dispatch,
+            inorganic::dispatch,
+            kinetics::dispatch,
+            molecular::dispatch,
+            nuclear::dispatch,
+            organic::dispatch,
+            photochemistry::dispatch,
+            polymers::dispatch,
+            quantum_chem::dispatch,
+            reaction_engineering::dispatch,
+            solid_state::dispatch,
+            solutions::dispatch,
+            spectroscopy::dispatch,
+            stoichiometry::dispatch,
+            surface::dispatch,
+            thermochemistry::dispatch,
+            transport::dispatch,
+        ],
+    )?
+    .ok_or_else(|| HubError::InvalidInput(format!("chemistry: unknown function: {func}")))
 }

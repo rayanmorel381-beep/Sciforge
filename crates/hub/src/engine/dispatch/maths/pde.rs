@@ -1,11 +1,12 @@
 //! Dispatch handler for PDE solver functions.
 
+use crate::engine::experience::experiment::ParameterValue;
 use super::super::params::*;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::domain::maths;
 use crate::engine::experience::runner::RunOutput;
 
-pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub(super) fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<Option<RunOutput>, HubError> {
     match func {
         "heat_equation_1d_explicit" => Ok(RunOutput::Vector(
             maths::pde::diffusion::heat_equation_1d_explicit(
@@ -459,6 +460,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             get_f(p, "dt")?,
         ))),
 
-        _ => Err(HubError::InvalidInput(format!("unknown function: {func}"))),
+        _ => return Ok(None),
     }
+    .map(Some)
 }

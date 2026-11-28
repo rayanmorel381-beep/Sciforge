@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod acetylcholine;
 pub mod adrenaline;
 pub mod dopamine;
@@ -10,6 +8,9 @@ pub mod noradrenaline;
 pub mod oxytocin;
 pub mod serotonin;
 pub mod thyroxine;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

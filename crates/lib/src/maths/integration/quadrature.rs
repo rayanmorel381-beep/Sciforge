@@ -4,6 +4,8 @@ use crate::constants::{
     GAUSS_LEGENDRE_5_NODES, GAUSS_LEGENDRE_5_WEIGHTS, LOBATTO_5_NODES, LOBATTO_5_WEIGHTS,
 };
 
+#[inline]
+#[must_use]
 pub fn trapezoid(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     let h = (b - a) / n as f64;
     let mut sum = 0.5 * (f(a) + f(b));
@@ -13,6 +15,8 @@ pub fn trapezoid(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     sum * h
 }
 
+#[inline]
+#[must_use]
 pub fn simpson(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     let n = if n % 2 == 1 { n + 1 } else { n };
     let h = (b - a) / n as f64;
@@ -24,6 +28,8 @@ pub fn simpson(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     sum * h / 3.0
 }
 
+#[inline]
+#[must_use]
 pub fn simpson_38(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     let n = n - n % 3;
     let n = if n == 0 { 3 } else { n };
@@ -36,6 +42,8 @@ pub fn simpson_38(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     sum * 3.0 * h / 8.0
 }
 
+#[inline]
+#[must_use]
 pub fn boole(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     let n = n - n % 4;
     let n = if n == 0 { 4 } else { n };
@@ -52,6 +60,8 @@ pub fn boole(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     sum * 2.0 * h / 45.0
 }
 
+#[inline]
+#[must_use]
 pub fn midpoint(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     let h = (b - a) / n as f64;
     let mut sum = 0.0;
@@ -61,6 +71,8 @@ pub fn midpoint(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     sum * h
 }
 
+#[inline]
+#[must_use]
 pub fn romberg(f: impl Fn(f64) -> f64, a: f64, b: f64, max_order: usize) -> f64 {
     let mut r = vec![vec![0.0; max_order]; max_order];
     r[0][0] = 0.5 * (b - a) * (f(a) + f(b));
@@ -83,6 +95,8 @@ pub fn romberg(f: impl Fn(f64) -> f64, a: f64, b: f64, max_order: usize) -> f64 
     r[max_order - 1][max_order - 1]
 }
 
+#[inline]
+#[must_use]
 pub fn gauss_legendre_5(f: impl Fn(f64) -> f64, a: f64, b: f64) -> f64 {
     let nodes = GAUSS_LEGENDRE_5_NODES;
     let weights = GAUSS_LEGENDRE_5_WEIGHTS;
@@ -95,6 +109,8 @@ pub fn gauss_legendre_5(f: impl Fn(f64) -> f64, a: f64, b: f64) -> f64 {
     sum * half
 }
 
+#[inline]
+#[must_use]
 pub fn gauss_laguerre_5(f: impl Fn(f64) -> f64) -> f64 {
     let nodes = GAUSS_LAGUERRE_5_NODES;
     let weights = GAUSS_LAGUERRE_5_WEIGHTS;
@@ -105,6 +121,8 @@ pub fn gauss_laguerre_5(f: impl Fn(f64) -> f64) -> f64 {
     sum
 }
 
+#[inline]
+#[must_use]
 pub fn gauss_hermite_5(f: impl Fn(f64) -> f64) -> f64 {
     let nodes = GAUSS_HERMITE_5_NODES;
     let weights = GAUSS_HERMITE_5_WEIGHTS;
@@ -115,6 +133,8 @@ pub fn gauss_hermite_5(f: impl Fn(f64) -> f64) -> f64 {
     sum
 }
 
+#[inline]
+#[must_use]
 pub fn gauss_chebyshev_5(f: impl Fn(f64) -> f64) -> f64 {
     let pi = std::f64::consts::PI;
     let n = 5;
@@ -127,6 +147,8 @@ pub fn gauss_chebyshev_5(f: impl Fn(f64) -> f64) -> f64 {
     sum * w
 }
 
+#[inline]
+#[must_use]
 pub fn composite_simpson(f: impl Fn(f64) -> f64, a: f64, b: f64, panels: usize) -> f64 {
     let panels = if panels % 2 == 1 { panels + 1 } else { panels };
     let h = (b - a) / panels as f64;
@@ -138,6 +160,8 @@ pub fn composite_simpson(f: impl Fn(f64) -> f64, a: f64, b: f64, panels: usize) 
     sum * h / 3.0
 }
 
+#[inline]
+#[must_use]
 pub fn composite_trapezoid(f: impl Fn(f64) -> f64, a: f64, b: f64, panels: usize) -> f64 {
     let h = (b - a) / panels as f64;
     let mut sum = 0.5 * (f(a) + f(b));
@@ -147,6 +171,8 @@ pub fn composite_trapezoid(f: impl Fn(f64) -> f64, a: f64, b: f64, panels: usize
     sum * h
 }
 
+#[inline]
+#[must_use]
 pub fn weddle(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     let n = n - n % 6;
     let n = if n == 0 { 6 } else { n };
@@ -165,6 +191,8 @@ pub fn weddle(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     sum * 3.0 * h / 10.0
 }
 
+#[inline]
+#[must_use]
 pub fn clenshaw_curtis(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     let pi = std::f64::consts::PI;
     let mid = 0.5 * (a + b);
@@ -188,6 +216,8 @@ pub fn clenshaw_curtis(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 
     sum * half
 }
 
+#[inline]
+#[must_use]
 pub fn tanh_sinh(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     let pi_half = std::f64::consts::FRAC_PI_2;
     let mid = 0.5 * (a + b);
@@ -215,6 +245,8 @@ pub fn tanh_sinh(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     sum * half * h
 }
 
+#[inline]
+#[must_use]
 pub fn lobatto_quadrature(f: impl Fn(f64) -> f64, a: f64, b: f64) -> f64 {
     let nodes = LOBATTO_5_NODES;
     let weights = LOBATTO_5_WEIGHTS;
@@ -227,6 +259,8 @@ pub fn lobatto_quadrature(f: impl Fn(f64) -> f64, a: f64, b: f64) -> f64 {
     sum * half
 }
 
+#[inline]
+#[must_use]
 pub fn open_newton_cotes_4(f: impl Fn(f64) -> f64, a: f64, b: f64) -> f64 {
     let h = (b - a) / 6.0;
     (b - a) / 24.0
@@ -234,6 +268,8 @@ pub fn open_newton_cotes_4(f: impl Fn(f64) -> f64, a: f64, b: f64) -> f64 {
             + 11.0 * f(a + 5.0 * h))
 }
 
+#[inline]
+#[must_use]
 pub fn gauss_kronrod_15(f: impl Fn(f64) -> f64, a: f64, b: f64) -> (f64, f64) {
     let nodes_k = GAUSS_KRONROD_15_NODES;
     let weights_k = GAUSS_KRONROD_15_WEIGHTS;
@@ -253,6 +289,8 @@ pub fn gauss_kronrod_15(f: impl Fn(f64) -> f64, a: f64, b: f64) -> (f64, f64) {
     (result_k * half, (result_k - result_g).abs() * half)
 }
 
+#[inline]
+#[must_use]
 pub fn richardson_extrapolation(
     f: impl Fn(f64) -> f64,
     a: f64,
@@ -274,6 +312,8 @@ pub fn richardson_extrapolation(
     t[order - 1]
 }
 
+#[inline]
+#[must_use]
 pub fn filon_sin(f: impl Fn(f64) -> f64, a: f64, b: f64, omega: f64, n: usize) -> f64 {
     let n = if n % 2 == 1 { n + 1 } else { n };
     let h = (b - a) / n as f64;
@@ -307,6 +347,8 @@ pub fn filon_sin(f: impl Fn(f64) -> f64, a: f64, b: f64, omega: f64, n: usize) -
         + gamma * c_odd)
 }
 
+#[inline]
+#[must_use]
 pub fn filon_cos(f: impl Fn(f64) -> f64, a: f64, b: f64, omega: f64, n: usize) -> f64 {
     let n = if n % 2 == 1 { n + 1 } else { n };
     let h = (b - a) / n as f64;

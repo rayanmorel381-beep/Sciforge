@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn lagrange_interpolate(points: &[(f64, f64)], x: f64) -> f64 {
     let n = points.len();
     let mut result = 0.0;
@@ -13,6 +15,8 @@ pub fn lagrange_interpolate(points: &[(f64, f64)], x: f64) -> f64 {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn lagrange_barycentric(points: &[(f64, f64)], x: f64) -> f64 {
     let n = points.len();
     let mut weights = vec![1.0; n];
@@ -38,6 +42,8 @@ pub fn lagrange_barycentric(points: &[(f64, f64)], x: f64) -> f64 {
     numer / denom
 }
 
+#[inline]
+#[must_use]
 pub fn neville(points: &[(f64, f64)], x: f64) -> f64 {
     let n = points.len();
     let mut table: Vec<f64> = points.iter().map(|p| p.1).collect();
@@ -50,6 +56,8 @@ pub fn neville(points: &[(f64, f64)], x: f64) -> f64 {
     table[0]
 }
 
+#[inline]
+#[must_use]
 pub fn divided_differences(points: &[(f64, f64)]) -> Vec<f64> {
     let n = points.len();
     let mut dd: Vec<f64> = points.iter().map(|p| p.1).collect();
@@ -61,6 +69,8 @@ pub fn divided_differences(points: &[(f64, f64)]) -> Vec<f64> {
     dd
 }
 
+#[inline]
+#[must_use]
 pub fn newton_interpolate(points: &[(f64, f64)], x: f64) -> f64 {
     let dd = divided_differences(points);
     let mut result = dd[points.len() - 1];
@@ -70,6 +80,8 @@ pub fn newton_interpolate(points: &[(f64, f64)], x: f64) -> f64 {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn lagrange_derivative(points: &[(f64, f64)], x: f64) -> f64 {
     let n = points.len();
     let mut result = 0.0;
@@ -93,6 +105,8 @@ pub fn lagrange_derivative(points: &[(f64, f64)], x: f64) -> f64 {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn chebyshev_nodes(n: usize, a: f64, b: f64) -> Vec<f64> {
     let pi = std::f64::consts::PI;
     (0..n)
@@ -103,12 +117,16 @@ pub fn chebyshev_nodes(n: usize, a: f64, b: f64) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn chebyshev_interpolate(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize, x: f64) -> f64 {
     let nodes = chebyshev_nodes(n, a, b);
     let points: Vec<(f64, f64)> = nodes.iter().map(|&xi| (xi, f(xi))).collect();
     lagrange_barycentric(&points, x)
 }
 
+#[inline]
+#[must_use]
 pub fn rational_interpolate(points: &[(f64, f64)], x: f64) -> f64 {
     let n = points.len();
     let mut c: Vec<f64> = points.iter().map(|p| p.1).collect();
@@ -147,6 +165,8 @@ pub fn rational_interpolate(points: &[(f64, f64)], x: f64) -> f64 {
     y
 }
 
+#[inline]
+#[must_use]
 pub fn newton_forward_difference(points: &[(f64, f64)], x: f64) -> f64 {
     let n = points.len();
     let h = if n > 1 {
@@ -173,6 +193,8 @@ pub fn newton_forward_difference(points: &[(f64, f64)], x: f64) -> f64 {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn interpolation_error_bound(points: &[(f64, f64)], x: f64, max_deriv: f64) -> f64 {
     let n = points.len();
     let mut prod = 1.0;
@@ -186,6 +208,8 @@ pub fn interpolation_error_bound(points: &[(f64, f64)], x: f64, max_deriv: f64) 
     max_deriv * prod / factorial
 }
 
+#[inline]
+#[must_use]
 pub fn lebesgue_constant(nodes: &[f64], eval_points: &[f64]) -> f64 {
     let n = nodes.len();
     let mut max_lambda = 0.0_f64;

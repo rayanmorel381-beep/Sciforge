@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn least_squares_fit(points: &[(f64, f64)], degree: usize) -> Vec<f64> {
     let n = degree + 1;
     let mut ata = vec![vec![0.0; n]; n];
@@ -54,6 +56,8 @@ pub fn least_squares_fit(points: &[(f64, f64)], degree: usize) -> Vec<f64> {
     (0..n).map(|i| aug[i][n]).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn moving_average(data: &[f64], window: usize) -> Vec<f64> {
     if window == 0 || data.len() < window {
         return data.to_vec();
@@ -68,6 +72,8 @@ pub fn moving_average(data: &[f64], window: usize) -> Vec<f64> {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn savitzky_golay_5(data: &[f64]) -> Vec<f64> {
     let n = data.len();
     if n < 5 {
@@ -86,6 +92,8 @@ pub fn savitzky_golay_5(data: &[f64]) -> Vec<f64> {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn exponential_moving_average(data: &[f64], alpha: f64) -> Vec<f64> {
     if data.is_empty() {
         return vec![];
@@ -98,6 +106,8 @@ pub fn exponential_moving_average(data: &[f64], alpha: f64) -> Vec<f64> {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn weighted_moving_average(data: &[f64], weights: &[f64]) -> Vec<f64> {
     let w = weights.len();
     if data.len() < w {
@@ -112,6 +122,8 @@ pub fn weighted_moving_average(data: &[f64], weights: &[f64]) -> Vec<f64> {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn gaussian_kernel_smooth(data: &[f64], xs: &[f64], bandwidth: f64) -> Vec<f64> {
     xs.iter()
         .map(|&x| {
@@ -127,7 +139,12 @@ pub fn gaussian_kernel_smooth(data: &[f64], xs: &[f64], bandwidth: f64) -> Vec<f
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn loess_smooth(xs: &[f64], ys: &[f64], x: f64, span: f64) -> f64 {
+    if xs.is_empty() || xs.len() != ys.len() || !x.is_finite() || !span.is_finite() || xs.iter().any(|v| !v.is_finite()) {
+        return f64::NAN;
+    }
     let n = xs.len();
     let k = ((span * n as f64).ceil() as usize).max(2).min(n);
     let mut dists: Vec<(f64, usize)> = xs
@@ -135,7 +152,7 @@ pub fn loess_smooth(xs: &[f64], ys: &[f64], x: f64, span: f64) -> f64 {
         .enumerate()
         .map(|(i, &xi)| ((x - xi).abs(), i))
         .collect();
-    dists.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+    dists.sort_by(|a, b| a.0.total_cmp(&b.0));
     let max_dist = dists[k - 1].0;
     if max_dist < 1e-30 {
         return ys[dists[0].1];
@@ -166,6 +183,8 @@ pub fn loess_smooth(xs: &[f64], ys: &[f64], x: f64, span: f64) -> f64 {
     beta0 + beta1 * x
 }
 
+#[inline]
+#[must_use]
 pub fn savitzky_golay_7(data: &[f64]) -> Vec<f64> {
     let n = data.len();
     if n < 7 {
@@ -187,6 +206,8 @@ pub fn savitzky_golay_7(data: &[f64]) -> Vec<f64> {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn median_filter(data: &[f64], window: usize) -> Vec<f64> {
     let half = window / 2;
     let n = data.len();
@@ -195,17 +216,13 @@ pub fn median_filter(data: &[f64], window: usize) -> Vec<f64> {
         let lo = i.saturating_sub(half);
         let hi = (i + half + 1).min(n);
         let mut window_data: Vec<f64> = data[lo..hi].to_vec();
-        window_data.sort_by(|a, b| a.partial_cmp(b).unwrap());
-        let mid = window_data.len() / 2;
-        result.push(if window_data.len().is_multiple_of(2) {
-            0.5 * (window_data[mid - 1] + window_data[mid])
-        } else {
-            window_data[mid]
-        });
+        result.push(crate::maths::statistics::median(&mut window_data));
     }
     result
 }
 
+#[inline]
+#[must_use]
 pub fn whittaker_smooth(data: &[f64], lambda: f64, order: usize) -> Vec<f64> {
     let n = data.len();
     let mut z = data.to_vec();
@@ -239,6 +256,8 @@ fn binomial_coeff(n: usize, k: usize) -> usize {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn total_variation_denoise(data: &[f64], lambda: f64, iterations: usize) -> Vec<f64> {
     let n = data.len();
     let mut u = data.to_vec();

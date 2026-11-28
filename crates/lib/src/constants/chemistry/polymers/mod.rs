@@ -1,18 +1,3 @@
-use std::sync::OnceLock;
-
-#[derive(Clone, Debug)]
-pub struct Polymer {
-    pub name: &'static str,
-    pub abbreviation: &'static str,
-    pub monomer_formula: &'static str,
-    pub monomer_molar_mass: f64,
-    pub density_g_cm3: f64,
-    pub glass_transition_k: Option<f64>,
-    pub melting_point_k: Option<f64>,
-    pub polymer_type: &'static str,
-    pub category: &'static str,
-}
-
 pub mod abs;
 pub mod bakelite;
 pub mod epoxy;
@@ -28,6 +13,22 @@ pub mod polyurethane;
 pub mod ptfe;
 pub mod pvc;
 pub mod silicone_pdms;
+
+use std::sync::OnceLock;
+
+#[derive(Clone, Debug)]
+pub struct Polymer {
+    pub name: &'static str,
+    pub abbreviation: &'static str,
+    pub monomer_formula: &'static str,
+    pub monomer_molar_mass: f64,
+    pub density_g_cm3: f64,
+    pub glass_transition_k: Option<f64>,
+    pub melting_point_k: Option<f64>,
+    pub polymer_type: &'static str,
+    pub category: &'static str,
+}
+
 
 fn init_polymers() -> Vec<Polymer> {
     vec![

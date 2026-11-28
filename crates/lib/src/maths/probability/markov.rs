@@ -1,7 +1,11 @@
+#[inline]
+#[must_use]
 pub fn transition_probability(matrix: &[Vec<f64>], state: usize, next_state: usize) -> f64 {
     matrix[state][next_state]
 }
 
+#[inline]
+#[must_use]
 pub fn state_after_n_steps(matrix: &[Vec<f64>], initial: &[f64], steps: usize) -> Vec<f64> {
     let n = initial.len();
     let mut state = initial.to_vec();
@@ -17,6 +21,8 @@ pub fn state_after_n_steps(matrix: &[Vec<f64>], initial: &[f64], steps: usize) -
     state
 }
 
+#[inline]
+#[must_use]
 pub fn steady_state(matrix: &[Vec<f64>], max_iter: usize, tol: f64) -> Vec<f64> {
     let n = matrix.len();
     let mut state = vec![1.0 / n as f64; n];
@@ -40,6 +46,8 @@ pub fn steady_state(matrix: &[Vec<f64>], max_iter: usize, tol: f64) -> Vec<f64> 
     state
 }
 
+#[inline]
+#[must_use]
 pub fn is_ergodic(matrix: &[Vec<f64>]) -> bool {
     let n = matrix.len();
     let mut reachable = vec![vec![false; n]; n];
@@ -62,6 +70,8 @@ pub fn is_ergodic(matrix: &[Vec<f64>]) -> bool {
     reachable.iter().all(|row| row.iter().all(|&x| x))
 }
 
+#[inline]
+#[must_use]
 pub fn absorbing_states(matrix: &[Vec<f64>]) -> Vec<usize> {
     let n = matrix.len();
     (0..n)
@@ -69,6 +79,8 @@ pub fn absorbing_states(matrix: &[Vec<f64>]) -> Vec<usize> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn expected_visits(matrix: &[Vec<f64>], start: usize, steps: usize) -> Vec<f64> {
     let n = matrix.len();
     let mut visits = vec![0.0; n];
@@ -89,6 +101,8 @@ pub fn expected_visits(matrix: &[Vec<f64>], start: usize, steps: usize) -> Vec<f
     visits
 }
 
+#[inline]
+#[must_use]
 pub fn mean_first_passage_time(matrix: &[Vec<f64>], target: usize, max_iter: usize) -> Vec<f64> {
     let n = matrix.len();
     let mut mfpt = vec![0.0; n];
@@ -117,6 +131,8 @@ pub fn mean_first_passage_time(matrix: &[Vec<f64>], target: usize, max_iter: usi
     mfpt
 }
 
+#[inline]
+#[must_use]
 pub fn communicate_classes(matrix: &[Vec<f64>]) -> Vec<Vec<usize>> {
     let n = matrix.len();
     let mut reachable = vec![vec![false; n]; n];
@@ -156,6 +172,8 @@ pub fn communicate_classes(matrix: &[Vec<f64>]) -> Vec<Vec<usize>> {
     classes
 }
 
+#[inline]
+#[must_use]
 pub fn transition_matrix_power(matrix: &[Vec<f64>], power: usize) -> Vec<Vec<f64>> {
     let n = matrix.len();
     let mut result = vec![vec![0.0; n]; n];
@@ -190,6 +208,8 @@ fn mat_mul_markov(a: &[Vec<f64>], b: &[Vec<f64>]) -> Vec<Vec<f64>> {
     c
 }
 
+#[inline]
+#[must_use]
 pub fn hitting_probability(
     matrix: &[Vec<f64>],
     start: usize,
@@ -216,6 +236,8 @@ pub fn hitting_probability(
     total_prob
 }
 
+#[inline]
+#[must_use]
 pub fn birth_death_steady_state(birth_rates: &[f64], death_rates: &[f64]) -> Vec<f64> {
     let n = birth_rates.len() + 1;
     let mut pi = vec![0.0; n];
@@ -230,6 +252,8 @@ pub fn birth_death_steady_state(birth_rates: &[f64], death_rates: &[f64]) -> Vec
     pi
 }
 
+#[inline]
+#[must_use]
 pub fn markov_chain_entropy_rate(matrix: &[Vec<f64>], stationary: &[f64]) -> f64 {
     let mut h = 0.0;
     for (mi, &si) in matrix.iter().zip(stationary) {
@@ -242,6 +266,8 @@ pub fn markov_chain_entropy_rate(matrix: &[Vec<f64>], stationary: &[f64]) -> f64
     h
 }
 
+#[inline]
+#[must_use]
 pub fn is_doubly_stochastic(matrix: &[Vec<f64>]) -> bool {
     let n = matrix.len();
     for mi in matrix {
@@ -259,6 +285,8 @@ pub fn is_doubly_stochastic(matrix: &[Vec<f64>]) -> bool {
     true
 }
 
+#[inline]
+#[must_use]
 pub fn mixing_time_estimate(matrix: &[Vec<f64>], epsilon: f64, max_steps: usize) -> usize {
     let n = matrix.len();
     let uniform = vec![1.0 / n as f64; n];

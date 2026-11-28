@@ -3,7 +3,7 @@ pub fn cytokine_production_rate(stimulus: f64, cell_count: f64, max_rate: f64, e
 }
 
 pub fn cytokine_decay(concentration: f64, half_life: f64, dt: f64) -> f64 {
-    concentration * (-0.693 * dt / half_life.max(1e-30)).exp()
+    concentration * (-std::f64::consts::LN_2 * dt / half_life.max(1e-30)).exp()
 }
 
 pub fn th1_th2_balance(ifn_gamma: f64, il4: f64) -> f64 {

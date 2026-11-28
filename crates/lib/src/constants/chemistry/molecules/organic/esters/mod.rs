@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod butyl_acetate;
 pub mod ethyl_acetate;
 pub mod ethyl_butyrate;
@@ -12,6 +10,9 @@ pub mod methyl_methacrylate;
 pub mod methyl_salicylate;
 pub mod propyl_acetate;
 pub mod vinyl_acetate;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

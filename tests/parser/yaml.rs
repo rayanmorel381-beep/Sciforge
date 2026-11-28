@@ -1,4 +1,4 @@
-use sciforge_hub::parser::yaml::{
+use sciforge_parser::yaml::{
     YamlErrorKind, YamlValue, parse_yaml, parse_yaml_with_max_depth, validate_yaml,
 };
 

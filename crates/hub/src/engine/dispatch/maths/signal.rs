@@ -1,11 +1,12 @@
 //! Dispatch handler for signal processing functions.
 
+use crate::engine::experience::experiment::ParameterValue;
 use super::super::params::*;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::domain::maths;
 use crate::engine::experience::runner::RunOutput;
 
-pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub(super) fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<Option<RunOutput>, HubError> {
     match func {
         "low_pass_rc" => Ok(RunOutput::Vector(maths::signal::filters::low_pass_rc(
             get_v(p, "signal")?,
@@ -333,6 +334,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             get_f(p, "mel")?,
         ))),
 
-        _ => Err(HubError::InvalidInput(format!("unknown function: {func}"))),
+        _ => return Ok(None),
     }
+    .map(Some)
 }

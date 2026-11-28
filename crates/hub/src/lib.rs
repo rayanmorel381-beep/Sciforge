@@ -4,8 +4,6 @@
 //! [`domain`] implementations, the computation [`engine`], and the shared
 //! [`tools`] (benchmarking, profiling, validation, …).
 
-pub use sciforge_benchmark as benchmark;
-pub use sciforge_parser as parser;
 
 /// REST/CLI interface layer: routing, DTOs, HTTP and CLI adapters.
 pub mod api;

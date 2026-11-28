@@ -1,3 +1,5 @@
+#![doc = include_str!("../README.md")]
+
 #[cfg(feature = "astronomy")]
 pub mod astronomy;
 #[cfg(feature = "biology")]
@@ -14,3 +16,4 @@ pub mod meteorology;
 pub mod physics;
 
 pub mod constants;
+pub mod dataset;

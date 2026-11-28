@@ -141,3 +141,10 @@ pub fn wind_chill(t: f64, v: f64) -> f64 {
     let v_kmh = v * 3.6;
     13.12 + 0.6215 * t - 11.37 * v_kmh.powf(0.16) + 0.3965 * t * v_kmh.powf(0.16)
 }
+
+/// Eastward and northward velocity in m/s from a meteorological bearing and speed in knots.
+pub fn horizontal_wind_from_knots(direction_from_deg: f64, knots: f64) -> (f64, f64) {
+    let (s,c) = direction_from_deg.to_radians().sin_cos();
+    let speed = knots * 1852. / 3600.;
+    (-s * speed, -c * speed)
+}

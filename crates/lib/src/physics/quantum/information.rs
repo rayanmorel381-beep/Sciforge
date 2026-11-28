@@ -59,7 +59,7 @@ pub fn concurrence_2qubit(rho: &[Vec<Complex>]) -> f64 {
         .iter()
         .map(|&e| if e > 0.0 { e.sqrt() } else { 0.0 })
         .collect();
-    sq.sort_by(|a, b| b.partial_cmp(a).unwrap());
+    sq.sort_by(|a, b| b.total_cmp(a));
     let c = sq[0]
         - sq.get(1).copied().unwrap_or(0.0)
         - sq.get(2).copied().unwrap_or(0.0)

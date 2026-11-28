@@ -1,23 +1,24 @@
-use crate::cars::blocs::{
-    Bloc, Engine, Fuel,
-    DrivelineSpec, EngineOrientation,
+use sciforge_components::powertrain::{
+    engines::thermals::assemblies::{bloc::Bloc, engine::Engine, fuel::Fuel},
+};
+use crate::cars::blocs::powerpacks::{
+    driveline::{DrivelineSpec, EngineOrientation},
     IcePowerpack,
-    AutomaticGearbox, ManualGearbox, SequentialGearbox,
-    Clutch, DryCutch,
-    WheelBoltPattern,
-    Rwd, Independent,
-    DriveLayout,
-    engines::gazolines::{
-        v8::{biturbo as gaz_v8_bt, supercharged as gaz_v8_sc},
-        v10::{biturbo as gaz_v10_bt, supercharged as gaz_v10_sc},
-        v12::{biturbo as gaz_v12_bt, supercharged as gaz_v12_sc},
-        v16::{biturbo as gaz_v16_bt, supercharged as gaz_v16_sc},
-        w6::{biturbo as gaz_w6_bt, supercharged as gaz_w6_sc},
-        w8::{biturbo as gaz_w8_bt, supercharged as gaz_w8_sc},
-        w10::{biturbo as gaz_w10_bt, supercharged as gaz_w10_sc},
-        w12::{biturbo as gaz_w12_bt, supercharged as gaz_w12_sc},
-        w16::{biturbo as gaz_w16_bt, supercharged as gaz_w16_sc},
-    },
+};
+use crate::cars::blocs::gearboxes::{AutomaticGearbox, ManualGearbox, SequentialGearbox};
+use crate::cars::blocs::clutches::{Clutch, DryCutch};
+use crate::cars::blocs::drivelines::hubs::WheelBoltPattern;
+use crate::cars::blocs::drivingwheels::{Rwd, Independent, DriveLayout};
+use crate::cars::blocs::engines::gazolines::{
+    v8::{biturbo as gaz_v8_bt, supercharged as gaz_v8_sc},
+    v10::{biturbo as gaz_v10_bt, supercharged as gaz_v10_sc},
+    v12::{biturbo as gaz_v12_bt, supercharged as gaz_v12_sc},
+    v16::{biturbo as gaz_v16_bt, supercharged as gaz_v16_sc},
+    w6::{biturbo as gaz_w6_bt, supercharged as gaz_w6_sc},
+    w8::{biturbo as gaz_w8_bt, supercharged as gaz_w8_sc},
+    w10::{biturbo as gaz_w10_bt, supercharged as gaz_w10_sc},
+    w12::{biturbo as gaz_w12_bt, supercharged as gaz_w12_sc},
+    w16::{biturbo as gaz_w16_bt, supercharged as gaz_w16_sc},
 };
 
 const FRONT_TRACK_MM: f64 = 1560.0;

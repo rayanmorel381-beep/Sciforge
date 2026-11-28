@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod butane;
 pub mod decane;
 pub mod dimethylbutane_2_2;
@@ -28,6 +26,9 @@ pub mod propane;
 pub mod tetradecane;
 pub mod tridecane;
 pub mod undecane;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

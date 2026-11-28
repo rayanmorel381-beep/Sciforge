@@ -1,9 +1,5 @@
 /target/
-/demo/target/
 /app/
-/RUXEL/
-/crates/server/
-crates/server/**
 **/target/
 Cargo.lock
 **/*.rs.bk
@@ -12,3 +8,5 @@ Cargo.lock
 *~
 .DS_Store
 **/node_modules/
+# Maintained on the orphan datasets branch.
+/dataset/

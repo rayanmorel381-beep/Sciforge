@@ -100,6 +100,8 @@ impl CubicSpline {
     }
 }
 
+#[inline]
+#[must_use]
 pub fn linear_interpolate(xs: &[f64], ys: &[f64], x: f64) -> f64 {
     let n = xs.len();
     if x <= xs[0] {
@@ -119,6 +121,8 @@ pub fn linear_interpolate(xs: &[f64], ys: &[f64], x: f64) -> f64 {
     ys[i] * (1.0 - t) + ys[i + 1] * t
 }
 
+#[inline]
+#[must_use]
 pub fn bilinear_interpolate(
     x: f64,
     y: f64,
@@ -138,6 +142,8 @@ pub fn bilinear_interpolate(
     q11 * (1.0 - t) * (1.0 - u) + q21 * t * (1.0 - u) + q12 * (1.0 - t) * u + q22 * t * u
 }
 
+#[inline]
+#[must_use]
 pub fn hermite_interpolate(x0: f64, y0: f64, m0: f64, x1: f64, y1: f64, m1: f64, x: f64) -> f64 {
     let t = (x - x0) / (x1 - x0);
     let t2 = t * t;
@@ -150,6 +156,8 @@ pub fn hermite_interpolate(x0: f64, y0: f64, m0: f64, x1: f64, y1: f64, m1: f64,
     h00 * y0 + h10 * dx * m0 + h01 * y1 + h11 * dx * m1
 }
 
+#[inline]
+#[must_use]
 pub fn akima_interpolate(xs: &[f64], ys: &[f64], x: f64) -> f64 {
     let n = xs.len();
     if n < 3 {
@@ -193,6 +201,8 @@ pub fn akima_interpolate(xs: &[f64], ys: &[f64], x: f64) -> f64 {
     )
 }
 
+#[inline]
+#[must_use]
 pub fn catmull_rom(p0: f64, p1: f64, p2: f64, p3: f64, t: f64) -> f64 {
     let t2 = t * t;
     let t3 = t2 * t;
@@ -202,6 +212,8 @@ pub fn catmull_rom(p0: f64, p1: f64, p2: f64, p3: f64, t: f64) -> f64 {
         + (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * t3)
 }
 
+#[inline]
+#[must_use]
 pub fn monotone_cubic(xs: &[f64], ys: &[f64], x: f64) -> f64 {
     let n = xs.len();
     if n < 2 {
@@ -253,10 +265,67 @@ pub fn monotone_cubic(xs: &[f64], ys: &[f64], x: f64) -> f64 {
     )
 }
 
+#[inline]
+#[must_use]
 pub fn pchip_interpolate(xs: &[f64], ys: &[f64], x: f64) -> f64 {
-    monotone_cubic(xs, ys, x)
+    let n = xs.len();
+    if n < 2
+        || n != ys.len()
+        || !x.is_finite()
+        || xs.iter().chain(ys).any(|v| !v.is_finite())
+        || xs.windows(2).any(|w| w[0] >= w[1])
+    {
+        return f64::NAN;
+    }
+    let h = |i: usize| xs[i + 1] - xs[i];
+    let d = |i: usize| (ys[i + 1] - ys[i]) / h(i);
+    let end = |a: usize, b: usize| {
+        let slope = d(a) + h(a) / (h(a) + h(b)) * (d(a) - d(b));
+        if slope.signum() != d(a).signum() {
+            0.
+        } else if d(a).signum() != d(b).signum() && slope.abs() > 3. * d(a).abs() {
+            3. * d(a)
+        } else {
+            slope
+        }
+    };
+    let slope = |i: usize| {
+        if n == 2 {
+            return d(0);
+        }
+        if i == 0 {
+            return end(0, 1);
+        }
+        if i == n - 1 {
+            return end(n - 2, n - 3);
+        }
+        let (left, right) = (d(i - 1), d(i));
+        if left == 0. || right == 0. || left.signum() != right.signum() {
+            return 0.;
+        }
+        let w = (1. + h(i) / (h(i - 1) + h(i))) / 3.;
+        1. / (w / left + (1. - w) / right)
+    };
+    let i = xs.partition_point(|v| *v <= x).saturating_sub(1).min(n - 2);
+    if x == xs[i] {
+        return ys[i];
+    }
+    if x == xs[i + 1] {
+        return ys[i + 1];
+    }
+    hermite_interpolate(
+        xs[i],
+        ys[i],
+        slope(i),
+        xs[i + 1],
+        ys[i + 1],
+        slope(i + 1),
+        x,
+    )
 }
 
+#[inline]
+#[must_use]
 pub fn nearest_neighbor(xs: &[f64], ys: &[f64], x: f64) -> f64 {
     let mut best = 0;
     let mut best_dist = (x - xs[0]).abs();
@@ -270,6 +339,8 @@ pub fn nearest_neighbor(xs: &[f64], ys: &[f64], x: f64) -> f64 {
     ys[best]
 }
 
+#[inline]
+#[must_use]
 pub fn trilinear_interpolate(
     x: f64,
     y: f64,
@@ -294,11 +365,15 @@ pub fn trilinear_interpolate(
     c0 * (1.0 - zd) + c1 * zd
 }
 
+#[inline]
+#[must_use]
 pub fn bezier_cubic(p0: f64, p1: f64, p2: f64, p3: f64, t: f64) -> f64 {
     let u = 1.0 - t;
     u * u * u * p0 + 3.0 * u * u * t * p1 + 3.0 * u * t * t * p2 + t * t * t * p3
 }
 
+#[inline]
+#[must_use]
 pub fn bspline_basis(knots: &[f64], i: usize, degree: usize, t: f64) -> f64 {
     if degree == 0 {
         if t >= knots[i] && t < knots[i + 1] {

@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod acetone;
 pub mod acetophenone;
 pub mod benzophenone;
@@ -8,6 +6,9 @@ pub mod cyclohexanone;
 pub mod hexan_2_one;
 pub mod pentan_2_one;
 pub mod pentan_3_one;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

@@ -210,3 +210,9 @@ pub fn mel_scale(freq: f64) -> f64 {
 pub fn inverse_mel(mel: f64) -> f64 {
     700.0 * (10.0_f64.powf(mel / 2595.0) - 1.0)
 }
+
+/// Samples a sinusoid at the supplied coordinates. Frequency is in cycles per
+/// coordinate unit and phase is in radians.
+pub fn harmonic_samples(coordinates: &[f64], frequency: f64, amplitude: f64, phase: f64, offset: f64) -> Vec<f64> {
+    coordinates.iter().map(|x| offset + amplitude * (std::f64::consts::TAU * frequency * x + phase).sin()).collect()
+}

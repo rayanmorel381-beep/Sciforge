@@ -1,5 +1,3 @@
-use super::Molecule;
-
 pub mod acids;
 pub mod air;
 pub mod bases;
@@ -7,6 +5,9 @@ pub mod elements;
 pub mod hydrides_etc;
 pub mod oxides;
 pub mod salts;
+
+use super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     let mut v = Vec::new();

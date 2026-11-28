@@ -1,6 +1,6 @@
-use super::super::Molecule;
-
 pub mod calcium_oxide;
+pub mod carbon_dioxide;
+pub mod carbon_monoxide;
 pub mod chlorine_dioxide;
 pub mod chromium_oxide;
 pub mod copper_oxide;
@@ -14,10 +14,11 @@ pub mod nitrous_oxide;
 pub mod phosphorus_pentoxide;
 pub mod sulfur_dioxide;
 pub mod sulfur_trioxide;
-pub mod zinc_oxide;
 pub mod water;
-pub mod carbon_dioxide;
-pub mod carbon_monoxide;
+pub mod zinc_oxide;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

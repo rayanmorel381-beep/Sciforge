@@ -2,7 +2,8 @@
 name = "sciforge-components"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+readme = "README.md"
+license-file = "LICENSE"
 description = "Vehicle component definitions: body, powertrain, brakes, suspension, sounds, etc."
 documentation.workspace = true
 homepage.workspace = true

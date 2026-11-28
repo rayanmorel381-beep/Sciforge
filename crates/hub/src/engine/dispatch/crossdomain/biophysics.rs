@@ -1,12 +1,13 @@
 //! Dispatch handler for biophysics functions.
 
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::engine::experience::experiment::ParameterValue;
+use crate::domain::common::errors::HubError;
 use crate::domain::cross_domain::biophysics;
 use crate::engine::dispatch::params::*;
 use crate::engine::experience::runner::RunOutput;
 
 /// Dispatches a biophysics function call by name and returns the computed result.
-pub fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<RunOutput, HubError> {
     match func {
         "diffusion_coefficient_stokes_einstein" => Ok(RunOutput::Scalar(
             biophysics::diffusion_coefficient_stokes_einstein(

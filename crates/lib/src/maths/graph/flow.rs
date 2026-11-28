@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn ford_fulkerson(capacity: &[Vec<f64>], source: usize, sink: usize) -> f64 {
     let n = capacity.len();
     let mut residual: Vec<Vec<f64>> = capacity.to_vec();
@@ -44,6 +46,8 @@ pub fn ford_fulkerson(capacity: &[Vec<f64>], source: usize, sink: usize) -> f64 
     max_flow
 }
 
+#[inline]
+#[must_use]
 pub fn min_cut(capacity: &[Vec<f64>], source: usize, sink: usize) -> Vec<(usize, usize)> {
     let n = capacity.len();
     let mut residual: Vec<Vec<f64>> = capacity.to_vec();
@@ -95,6 +99,8 @@ pub fn min_cut(capacity: &[Vec<f64>], source: usize, sink: usize) -> Vec<(usize,
     }
 }
 
+#[inline]
+#[must_use]
 pub fn bipartite_matching(
     adj: &[Vec<usize>],
     n_left: usize,
@@ -128,6 +134,8 @@ fn augment(adj: &[Vec<usize>], u: usize, match_right: &mut [usize], visited: &mu
     false
 }
 
+#[inline]
+#[must_use]
 pub fn min_cost_flow(
     capacity: &[Vec<f64>],
     cost: &[Vec<f64>],
@@ -187,10 +195,14 @@ pub fn min_cost_flow(
     (total_flow, total_cost)
 }
 
+#[inline]
+#[must_use]
 pub fn edmonds_karp(capacity: &[Vec<f64>], source: usize, sink: usize) -> f64 {
     ford_fulkerson(capacity, source, sink)
 }
 
+#[inline]
+#[must_use]
 pub fn edge_connectivity(adj: &[Vec<usize>]) -> f64 {
     let n = adj.len();
     if n <= 1 {
@@ -212,6 +224,8 @@ pub fn edge_connectivity(adj: &[Vec<usize>]) -> f64 {
     min_flow
 }
 
+#[inline]
+#[must_use]
 pub fn vertex_connectivity(adj: &[Vec<usize>]) -> f64 {
     let n = adj.len();
     if n <= 1 {
@@ -237,6 +251,8 @@ pub fn vertex_connectivity(adj: &[Vec<usize>]) -> f64 {
     min_flow
 }
 
+#[inline]
+#[must_use]
 pub fn max_flow_scaling(capacity: &[Vec<f64>], source: usize, sink: usize) -> f64 {
     let n = capacity.len();
     let mut residual: Vec<Vec<f64>> = capacity.to_vec();
@@ -298,6 +314,8 @@ pub fn max_flow_scaling(capacity: &[Vec<f64>], source: usize, sink: usize) -> f6
     max_flow
 }
 
+#[inline]
+#[must_use]
 pub fn multi_source_multi_sink_flow(
     capacity: &[Vec<f64>],
     sources: &[usize],
@@ -322,6 +340,8 @@ pub fn multi_source_multi_sink_flow(
     ford_fulkerson(&cap, super_s, super_t)
 }
 
+#[inline]
+#[must_use]
 pub fn circulation_demand(capacity: &[Vec<f64>], demand: &[f64]) -> bool {
     let n = capacity.len();
     let nn = n + 2;
@@ -346,6 +366,8 @@ pub fn circulation_demand(capacity: &[Vec<f64>], demand: &[f64]) -> bool {
     (f - total_demand).abs() < 1e-9
 }
 
+#[inline]
+#[must_use]
 pub fn residual_graph(capacity: &[Vec<f64>], flow: &[Vec<f64>]) -> Vec<Vec<f64>> {
     let n = capacity.len();
     let mut residual = vec![vec![0.0; n]; n];
@@ -357,10 +379,14 @@ pub fn residual_graph(capacity: &[Vec<f64>], flow: &[Vec<f64>]) -> Vec<Vec<f64>>
     residual
 }
 
+#[inline]
+#[must_use]
 pub fn matching_size(adj: &[Vec<usize>], n_left: usize, n_right: usize) -> usize {
     bipartite_matching(adj, n_left, n_right).len()
 }
 
+#[inline]
+#[must_use]
 pub fn is_perfect_matching(adj: &[Vec<usize>], n_left: usize, n_right: usize) -> bool {
     let m = bipartite_matching(adj, n_left, n_right);
     m.len() == n_left.min(n_right)

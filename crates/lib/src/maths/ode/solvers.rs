@@ -73,7 +73,6 @@ pub fn rk45_adaptive(
     tol: f64,
     dt_init: f64,
 ) -> OdeResult {
-    let n = y0.len();
     let mut t = t_span.0;
     let mut y = y0.to_vec();
     let mut h = dt_init;
@@ -82,57 +81,7 @@ pub fn rk45_adaptive(
 
     while t < t_span.1 - 1e-12 {
         h = h.min(t_span.1 - t);
-        let k1 = f(t, &y);
-        let y2: Vec<f64> = (0..n).map(|i| y[i] + h * RK45_B21 * k1[i]).collect();
-        let k2 = f(t + RK45_A2 * h, &y2);
-        let y3: Vec<f64> = (0..n)
-            .map(|i| y[i] + h * (RK45_B31 * k1[i] + RK45_B32 * k2[i]))
-            .collect();
-        let k3 = f(t + RK45_A3 * h, &y3);
-        let y4: Vec<f64> = (0..n)
-            .map(|i| y[i] + h * (RK45_B41 * k1[i] + RK45_B42 * k2[i] + RK45_B43 * k3[i]))
-            .collect();
-        let k4 = f(t + RK45_A4 * h, &y4);
-        let y5: Vec<f64> = (0..n)
-            .map(|i| {
-                y[i] + h
-                    * (RK45_B51 * k1[i] + RK45_B52 * k2[i] + RK45_B53 * k3[i] + RK45_B54 * k4[i])
-            })
-            .collect();
-        let k5 = f(t + RK45_A5 * h, &y5);
-        let y6: Vec<f64> = (0..n)
-            .map(|i| {
-                y[i] + h
-                    * (RK45_B61 * k1[i]
-                        + RK45_B62 * k2[i]
-                        + RK45_B63 * k3[i]
-                        + RK45_B64 * k4[i]
-                        + RK45_B65 * k5[i])
-            })
-            .collect();
-        let k6 = f(t + RK45_A6 * h, &y6);
-
-        let y5th: Vec<f64> = (0..n)
-            .map(|i| {
-                y[i] + h
-                    * (RK45_C1 * k1[i]
-                        + RK45_C3 * k3[i]
-                        + RK45_C4 * k4[i]
-                        + RK45_C5 * k5[i]
-                        + RK45_C6 * k6[i])
-            })
-            .collect();
-        let y4th: Vec<f64> = (0..n)
-            .map(|i| {
-                y[i] + h * (RK45_D1 * k1[i] + RK45_D3 * k3[i] + RK45_D4 * k4[i] + RK45_D5 * k5[i])
-            })
-            .collect();
-
-        let err: f64 = (0..n)
-            .map(|i| (y5th[i] - y4th[i]).powi(2))
-            .sum::<f64>()
-            .sqrt();
-
+        let (y5th, err) = rk45_step(&f, t, &y, h).expect("invalid RK45 derivative or step");
         if err < tol || h < 1e-15 {
             y = y5th;
             t += h;
@@ -406,4 +355,189 @@ pub fn stiff_bdf2(
         ys.push(y_new);
     }
     OdeResult { t: ts, y: ys }
+}
+
+fn rk45_step(
+    derivative: &impl Fn(f64, &[f64]) -> Vec<f64>,
+    t: f64,
+    y: &[f64],
+    h: f64,
+) -> Result<(Vec<f64>, f64), &'static str> {
+    let n = y.len();
+    let f = |time, state: &[f64]| {
+        let values = derivative(time, state);
+        if values.len() != n || values.iter().any(|x| !x.is_finite()) {
+            Err("invalid derivative")
+        } else {
+            Ok(values)
+        }
+    };
+    let k1 = f(t, y)?;
+    let y2: Vec<f64> = (0..n).map(|i| y[i] + h * RK45_B21 * k1[i]).collect();
+    let k2 = f(t + RK45_A2 * h, &y2)?;
+    let y3: Vec<f64> = (0..n)
+        .map(|i| y[i] + h * (RK45_B31 * k1[i] + RK45_B32 * k2[i]))
+        .collect();
+    let k3 = f(t + RK45_A3 * h, &y3)?;
+    let y4: Vec<f64> = (0..n)
+        .map(|i| y[i] + h * (RK45_B41 * k1[i] + RK45_B42 * k2[i] + RK45_B43 * k3[i]))
+        .collect();
+    let k4 = f(t + RK45_A4 * h, &y4)?;
+    let y5: Vec<f64> = (0..n)
+        .map(|i| {
+            y[i] + h * (RK45_B51 * k1[i] + RK45_B52 * k2[i] + RK45_B53 * k3[i] + RK45_B54 * k4[i])
+        })
+        .collect();
+    let k5 = f(t + RK45_A5 * h, &y5)?;
+    let y6: Vec<f64> = (0..n)
+        .map(|i| {
+            y[i] + h
+                * (RK45_B61 * k1[i]
+                    + RK45_B62 * k2[i]
+                    + RK45_B63 * k3[i]
+                    + RK45_B64 * k4[i]
+                    + RK45_B65 * k5[i])
+        })
+        .collect();
+    let k6 = f(t + RK45_A6 * h, &y6)?;
+
+    let y5th: Vec<f64> = (0..n)
+        .map(|i| {
+            y[i] + h
+                * (RK45_C1 * k1[i]
+                    + RK45_C3 * k3[i]
+                    + RK45_C4 * k4[i]
+                    + RK45_C5 * k5[i]
+                    + RK45_C6 * k6[i])
+        })
+        .collect();
+    let y4th: Vec<f64> = (0..n)
+        .map(|i| y[i] + h * (RK45_D1 * k1[i] + RK45_D3 * k3[i] + RK45_D4 * k4[i] + RK45_D5 * k5[i]))
+        .collect();
+
+    let err: f64 = (0..n)
+        .map(|i| (y5th[i] - y4th[i]).powi(2))
+        .sum::<f64>()
+        .sqrt();
+
+    if !err.is_finite() || y5th.iter().any(|x| !x.is_finite()) {
+        return Err("nonfinite RK45 step");
+    }
+    Ok((y5th, err))
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Crossing {
+    Either,
+    Rising,
+    Falling,
+}
+pub struct EventSolution {
+    pub trajectory: OdeResult,
+    pub event_time: Option<f64>,
+}
+/// Forward integration to the first selected sign crossing of a continuous event.
+/// An initial zero terminates immediately for every direction. Bracketed roots
+/// are localized by bisecting and reevaluating the RK step. Tangencies and
+/// multiple crossings inside one accepted step may be missed; bound max_step.
+pub fn rk45_until_event(
+    f: impl Fn(f64, &[f64]) -> Vec<f64>,
+    span: (f64, f64),
+    initial: &[f64],
+    tol: f64,
+    max_step: f64,
+    event: impl Fn(f64, &[f64]) -> f64,
+    direction: Crossing,
+    time_tol: f64,
+) -> Result<EventSolution, &'static str> {
+    let (mut t, end) = span;
+    if !t.is_finite()
+        || !end.is_finite()
+        || end < t
+        || initial.is_empty()
+        || initial.iter().any(|x| !x.is_finite())
+        || [tol, max_step, time_tol]
+            .iter()
+            .any(|v| !v.is_finite() || *v <= 0.)
+    {
+        return Err("invalid integration parameters");
+    }
+    let mut y = initial.to_vec();
+    let mut trajectory = OdeResult {
+        t: vec![t],
+        y: vec![y.clone()],
+    };
+    let evaluate = |time, state: &[f64]| {
+        let value = event(time, state);
+        value.is_finite().then_some(value).ok_or("nonfinite event")
+    };
+    let mut left = evaluate(t, &y)?;
+    let mut h = max_step;
+    if left == 0. {
+        return Ok(EventSolution {
+            trajectory,
+            event_time: Some(t),
+        });
+    }
+    while t < end {
+        h = h.min(end - t);
+        if t + h <= t {
+            return Err("time step underflow");
+        }
+        let (next, err) = rk45_step(&f, t, &y, h)?;
+        if err > tol {
+            h *= (0.9 * (tol / err).powf(0.25)).clamp(0.1, 0.9);
+            continue;
+        }
+        let right = evaluate(t + h, &next)?;
+        let rising = left < 0. && right >= 0.;
+        let falling = left > 0. && right <= 0.;
+        if rising && direction != Crossing::Falling || falling && direction != Crossing::Rising {
+            let (mut lo, mut hi) = (0., h);
+            let mut found = next;
+            if right != 0. {
+                while hi - lo > time_tol {
+                    let mid = lo + (hi - lo) * 0.5;
+                    if mid == lo || mid == hi {
+                        break;
+                    }
+                    let (state, _) = rk45_step(&f, t, &y, mid)?;
+                    let v = evaluate(t + mid, &state)?;
+                    if v == 0. {
+                        hi = mid;
+                        found = state;
+                        break;
+                    }
+                    if v.is_sign_positive() == left.is_sign_positive() {
+                        lo = mid;
+                    } else {
+                        hi = mid;
+                        found = state;
+                    }
+                }
+            }
+            let time = t + hi;
+            trajectory.t.push(time);
+            trajectory.y.push(found);
+            return Ok(EventSolution {
+                trajectory,
+                event_time: Some(time),
+            });
+        }
+        t += h;
+        y = next;
+        left = right;
+        trajectory.t.push(t);
+        trajectory.y.push(y.clone());
+        h = (h * if err == 0. {
+            2.
+        } else {
+            (0.9 * (tol / err).powf(0.2)).clamp(0.2, 5.)
+        })
+        .min(max_step);
+    }
+    Ok(EventSolution {
+        trajectory,
+        event_time: None,
+    })
 }

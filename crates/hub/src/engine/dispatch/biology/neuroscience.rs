@@ -1,16 +1,16 @@
 //! Dispatch handler for neuroscience functions.
 
+use crate::engine::experience::experiment::ParameterValue;
 use super::super::params::*;
-use crate::domain::biology as bio;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::engine::experience::runner::RunOutput;
 
-pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub(super) fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<Option<RunOutput>, HubError> {
     match func {
         "firing_rate" => {
             let spikes_v = get_v(p, "spikes")?;
             let spikes: Vec<usize> = spikes_v.iter().map(|&x| x as usize).collect();
-            Ok(RunOutput::Scalar(bio::neuroscience::analysis::firing_rate(
+            Ok(RunOutput::Scalar(crate::domain::biology::neuroscience::analysis::firing_rate(
                 &spikes,
                 get_f(p, "dt")?,
                 get_u(p, "total_steps")?,
@@ -20,16 +20,16 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let spikes_v = get_v(p, "spikes")?;
             let spikes: Vec<usize> = spikes_v.iter().map(|&x| x as usize).collect();
             Ok(RunOutput::Vector(
-                bio::neuroscience::analysis::interspike_intervals(&spikes, get_f(p, "dt")?),
+                crate::domain::biology::neuroscience::analysis::interspike_intervals(&spikes, get_f(p, "dt")?),
             ))
         }
         "coefficient_of_variation" => Ok(RunOutput::Scalar(
-            bio::neuroscience::analysis::coefficient_of_variation(get_v(p, "intervals")?),
+            crate::domain::biology::neuroscience::analysis::coefficient_of_variation(get_v(p, "intervals")?),
         )),
         "neuro_fano_factor" => {
             let spike_counts_v = get_v(p, "spike_counts")?;
             let spike_counts: Vec<usize> = spike_counts_v.iter().map(|&x| x as usize).collect();
-            Ok(RunOutput::Scalar(bio::neuroscience::analysis::fano_factor(
+            Ok(RunOutput::Scalar(crate::domain::biology::neuroscience::analysis::fano_factor(
                 &spike_counts,
             )))
         }
@@ -39,11 +39,11 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let spikes_b_v = get_v(p, "spikes_b")?;
             let spikes_b: Vec<usize> = spikes_b_v.iter().map(|&x| x as usize).collect();
             Ok(RunOutput::Scalar(
-                bio::neuroscience::analysis::spike_count_correlation(&spikes_a, &spikes_b),
+                crate::domain::biology::neuroscience::analysis::spike_count_correlation(&spikes_a, &spikes_b),
             ))
         }
         "cross_correlogram" => Ok(RunOutput::PairVec(
-            bio::neuroscience::analysis::cross_correlogram(
+            crate::domain::biology::neuroscience::analysis::cross_correlogram(
                 get_v(p, "spikes_a")?,
                 get_v(p, "spikes_b")?,
                 get_f(p, "bin_width")?,
@@ -54,7 +54,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             .collect(),
         )),
         "local_field_potential_power" => Ok(RunOutput::Scalar(
-            bio::neuroscience::analysis::local_field_potential_power(
+            crate::domain::biology::neuroscience::analysis::local_field_potential_power(
                 get_v(p, "signal")?,
                 get_f(p, "freq")?,
                 get_f(p, "dt")?,
@@ -64,7 +64,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let spike_times_v = get_v(p, "spike_times")?;
             let spike_times: Vec<usize> = spike_times_v.iter().map(|&x| x as usize).collect();
             Ok(RunOutput::Vector(
-                bio::neuroscience::analysis::spike_triggered_average(
+                crate::domain::biology::neuroscience::analysis::spike_triggered_average(
                     get_v(p, "stimulus")?,
                     &spike_times,
                     get_u(p, "window")?,
@@ -72,7 +72,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ))
         }
         "burst_detection" => Ok(RunOutput::PairVec(
-            bio::neuroscience::analysis::burst_detection(get_v(p, "isi")?, get_f(p, "threshold")?)
+            crate::domain::biology::neuroscience::analysis::burst_detection(get_v(p, "isi")?, get_f(p, "threshold")?)
                 .into_iter()
                 .map(|(a, b)| (a as f64, b as f64))
                 .collect(),
@@ -81,14 +81,14 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let spike_counts_v = get_v(p, "spike_counts")?;
             let spike_counts: Vec<usize> = spike_counts_v.iter().map(|&x| x as usize).collect();
             Ok(RunOutput::Scalar(
-                bio::neuroscience::analysis::information_rate(
+                crate::domain::biology::neuroscience::analysis::information_rate(
                     &spike_counts,
                     get_u(p, "stimulus_repeats")?,
                 ),
             ))
         }
         "drift_diffusion_decision" => {
-            let (a, b) = bio::neuroscience::cognition::drift_diffusion_decision(
+            let (a, b) = crate::domain::biology::neuroscience::cognition::drift_diffusion_decision(
                 get_f(p, "drift_rate")?,
                 get_f(p, "noise")?,
                 get_f(p, "threshold")?,
@@ -99,20 +99,20 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             Ok(RunOutput::Pair(a, b as f64))
         }
         "softmax_choice" => Ok(RunOutput::Vector(
-            bio::neuroscience::cognition::softmax_choice(
+            crate::domain::biology::neuroscience::cognition::softmax_choice(
                 get_v(p, "values")?,
                 get_f(p, "temperature")?,
             ),
         )),
         "rescorla_wagner_update" => Ok(RunOutput::Scalar(
-            bio::neuroscience::cognition::rescorla_wagner_update(
+            crate::domain::biology::neuroscience::cognition::rescorla_wagner_update(
                 get_f(p, "value")?,
                 get_f(p, "reward")?,
                 get_f(p, "alpha")?,
             ),
         )),
         "td_learning_update" => Ok(RunOutput::Scalar(
-            bio::neuroscience::cognition::td_learning_update(
+            crate::domain::biology::neuroscience::cognition::td_learning_update(
                 get_f(p, "value_current")?,
                 get_f(p, "value_next")?,
                 get_f(p, "reward")?,
@@ -121,25 +121,25 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "reward_prediction_error" => Ok(RunOutput::Scalar(
-            bio::neuroscience::cognition::reward_prediction_error(
+            crate::domain::biology::neuroscience::cognition::reward_prediction_error(
                 get_f(p, "reward")?,
                 get_f(p, "expected")?,
             ),
         )),
         "weber_fraction" => Ok(RunOutput::Scalar(
-            bio::neuroscience::cognition::weber_fraction(
+            crate::domain::biology::neuroscience::cognition::weber_fraction(
                 get_f(p, "jnd")?,
                 get_f(p, "stimulus_intensity")?,
             ),
         )),
         "signal_to_noise_neural" => Ok(RunOutput::Scalar(
-            bio::neuroscience::cognition::signal_to_noise_neural(
+            crate::domain::biology::neuroscience::cognition::signal_to_noise_neural(
                 get_f(p, "signal_mean")?,
                 get_f(p, "noise_std")?,
             ),
         )),
         "attentional_gain" => Ok(RunOutput::Scalar(
-            bio::neuroscience::cognition::attentional_gain(
+            crate::domain::biology::neuroscience::cognition::attentional_gain(
                 get_f(p, "stimulus")?,
                 get_f(p, "attention")?,
                 get_f(p, "baseline")?,
@@ -147,7 +147,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "working_memory_decay" => Ok(RunOutput::Scalar(
-            bio::neuroscience::cognition::working_memory_decay(
+            crate::domain::biology::neuroscience::cognition::working_memory_decay(
                 get_f(p, "strength")?,
                 get_f(p, "decay_rate")?,
                 get_u(p, "interference_count")?,
@@ -155,13 +155,13 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "neural_efficiency" => Ok(RunOutput::Scalar(
-            bio::neuroscience::cognition::neural_efficiency(
+            crate::domain::biology::neuroscience::cognition::neural_efficiency(
                 get_f(p, "performance")?,
                 get_f(p, "metabolic_cost")?,
             ),
         )),
         "bayesian_integration" => {
-            let (a, b) = bio::neuroscience::cognition::bayesian_integration(
+            let (a, b) = crate::domain::biology::neuroscience::cognition::bayesian_integration(
                 get_f(p, "prior_mean")?,
                 get_f(p, "prior_var")?,
                 get_f(p, "likelihood_mean")?,
@@ -169,7 +169,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             );
             Ok(RunOutput::Pair(a, b))
         }
-        "stdp_update" => Ok(RunOutput::Scalar(bio::neuroscience::networks::stdp_update(
+        "stdp_update" => Ok(RunOutput::Scalar(crate::domain::biology::neuroscience::networks::stdp_update(
             get_f(p, "delta_t")?,
             get_f(p, "a_plus")?,
             get_f(p, "a_minus")?,
@@ -177,7 +177,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             get_f(p, "tau_minus")?,
         ))),
         "simulate_network" => Ok(RunOutput::Matrix(
-            bio::neuroscience::networks::simulate_network(
+            crate::domain::biology::neuroscience::networks::simulate_network(
                 get_u(p, "n_neurons")?,
                 get_m(p, "weights")?,
                 get_f(p, "external_current")?,
@@ -191,7 +191,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "mean_field_rate" => Ok(RunOutput::Scalar(
-            bio::neuroscience::networks::mean_field_rate(
+            crate::domain::biology::neuroscience::networks::mean_field_rate(
                 get_f(p, "mu")?,
                 get_f(p, "sigma")?,
                 get_f(p, "threshold")?,
@@ -200,7 +200,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "ltp_magnitude" => Ok(RunOutput::Scalar(
-            bio::neuroscience::synapses::ltp_magnitude(
+            crate::domain::biology::neuroscience::synapses::ltp_magnitude(
                 get_f(p, "stimulus_frequency")?,
                 get_f(p, "calcium_influx")?,
                 get_f(p, "threshold")?,
@@ -208,7 +208,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "ltd_magnitude" => Ok(RunOutput::Scalar(
-            bio::neuroscience::synapses::ltd_magnitude(
+            crate::domain::biology::neuroscience::synapses::ltd_magnitude(
                 get_f(p, "calcium_level")?,
                 get_f(p, "low_threshold")?,
                 get_f(p, "high_threshold")?,
@@ -216,7 +216,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "stdp_weight_change" => Ok(RunOutput::Scalar(
-            bio::neuroscience::synapses::stdp_weight_change(
+            crate::domain::biology::neuroscience::synapses::stdp_weight_change(
                 get_f(p, "delta_t_ms")?,
                 get_f(p, "a_plus")?,
                 get_f(p, "a_minus")?,
@@ -225,14 +225,14 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "synaptic_vesicle_release_probability" => Ok(RunOutput::Scalar(
-            bio::neuroscience::synapses::synaptic_vesicle_release_probability(
+            crate::domain::biology::neuroscience::synapses::synaptic_vesicle_release_probability(
                 get_f(p, "calcium")?,
                 get_u(p, "n_vesicles")?,
                 get_f(p, "p_single")?,
             ),
         )),
         "short_term_facilitation" => Ok(RunOutput::Scalar(
-            bio::neuroscience::synapses::short_term_facilitation(
+            crate::domain::biology::neuroscience::synapses::short_term_facilitation(
                 get_f(p, "baseline_p")?,
                 get_f(p, "facilitation")?,
                 get_f(p, "tau")?,
@@ -240,7 +240,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "short_term_depression" => Ok(RunOutput::Scalar(
-            bio::neuroscience::synapses::short_term_depression(
+            crate::domain::biology::neuroscience::synapses::short_term_depression(
                 get_f(p, "available")?,
                 get_f(p, "release_p")?,
                 get_f(p, "recovery_tau")?,
@@ -248,20 +248,20 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "miniature_epsp_amplitude" => Ok(RunOutput::Scalar(
-            bio::neuroscience::synapses::miniature_epsp_amplitude(
+            crate::domain::biology::neuroscience::synapses::miniature_epsp_amplitude(
                 get_f(p, "quantal_size")?,
                 get_f(p, "n_receptors")?,
                 get_f(p, "receptor_conductance")?,
             ),
         )),
         "nmda_voltage_dependence" => Ok(RunOutput::Scalar(
-            bio::neuroscience::synapses::nmda_voltage_dependence(
+            crate::domain::biology::neuroscience::synapses::nmda_voltage_dependence(
                 get_f(p, "voltage")?,
                 get_f(p, "mg_conc")?,
             ),
         )),
         "dendritic_spine_volume_change" => Ok(RunOutput::Scalar(
-            bio::neuroscience::synapses::dendritic_spine_volume_change(
+            crate::domain::biology::neuroscience::synapses::dendritic_spine_volume_change(
                 get_f(p, "calcium")?,
                 get_f(p, "actin_polymerization")?,
                 get_f(p, "spine_volume")?,
@@ -269,7 +269,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "homeostatic_synaptic_scaling" => Ok(RunOutput::Scalar(
-            bio::neuroscience::synapses::homeostatic_synaptic_scaling(
+            crate::domain::biology::neuroscience::synapses::homeostatic_synaptic_scaling(
                 get_f(p, "target_rate")?,
                 get_f(p, "current_rate")?,
                 get_f(p, "scaling_tau")?,
@@ -277,7 +277,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "glutamate_clearance" => Ok(RunOutput::Scalar(
-            bio::neuroscience::synapses::glutamate_clearance(
+            crate::domain::biology::neuroscience::synapses::glutamate_clearance(
                 get_f(p, "released")?,
                 get_f(p, "transporter_density")?,
                 get_f(p, "vmax")?,
@@ -287,10 +287,11 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         "fano_factor" => {
             let v = get_v(p, "spike_counts")?;
             let counts: Vec<usize> = v.iter().map(|&x| x as usize).collect();
-            Ok(RunOutput::Scalar(bio::neuroscience::analysis::fano_factor(
+            Ok(RunOutput::Scalar(crate::domain::biology::neuroscience::analysis::fano_factor(
                 &counts,
             )))
         }
-        _ => Err(HubError::InvalidInput(format!("unknown function: {func}"))),
+        _ => return Ok(None),
     }
+    .map(Some)
 }

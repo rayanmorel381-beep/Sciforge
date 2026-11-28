@@ -29,3 +29,11 @@ pub fn activity_from_mole_fraction(gamma: f64, x: f64) -> f64 {
 pub fn margules_one_suffix(a: f64, x1: f64) -> f64 {
     a * x1 * x1
 }
+
+/// Bubble pressure and equilibrium vapour mole fractions for a binary ideal liquid.
+pub fn binary_raoult_equilibrium(x_a: f64, p_a: f64, p_b: f64) -> (f64,f64,f64) {
+    let a = raoult_law(x_a,p_a);
+    let total = a + raoult_law(1. - x_a,p_b);
+    let y_a = a / total;
+    (total,y_a,1. - y_a)
+}

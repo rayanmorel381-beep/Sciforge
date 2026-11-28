@@ -2,7 +2,8 @@
 name = "sciforge-aeronaval"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+readme = "README.md"
+license-file = "LICENSE"
 description = "Air, space and water vehicles: planes, drones, rockets, boats, submarines. Shared technologies (radial engines, turbines, etc.)."
 documentation.workspace = true
 homepage.workspace = true

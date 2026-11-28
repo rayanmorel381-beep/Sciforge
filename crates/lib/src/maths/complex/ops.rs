@@ -1,5 +1,7 @@
 use super::types::Complex;
 
+#[inline]
+#[must_use]
 pub fn roots_of_unity(n: usize) -> Vec<Complex> {
     (0..n)
         .map(|k| {
@@ -9,6 +11,8 @@ pub fn roots_of_unity(n: usize) -> Vec<Complex> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn complex_polynomial_eval(coeffs: &[Complex], z: Complex) -> Complex {
     let mut result = Complex::zero();
     let mut zn = Complex::one();
@@ -19,6 +23,8 @@ pub fn complex_polynomial_eval(coeffs: &[Complex], z: Complex) -> Complex {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn mandelbrot_iterate(c: Complex, max_iter: u32) -> u32 {
     let mut z = Complex::zero();
     for i in 0..max_iter {
@@ -30,6 +36,8 @@ pub fn mandelbrot_iterate(c: Complex, max_iter: u32) -> u32 {
     max_iter
 }
 
+#[inline]
+#[must_use]
 pub fn julia_iterate(z0: Complex, c: Complex, max_iter: u32) -> u32 {
     let mut z = z0;
     for i in 0..max_iter {
@@ -41,6 +49,8 @@ pub fn julia_iterate(z0: Complex, c: Complex, max_iter: u32) -> u32 {
     max_iter
 }
 
+#[inline]
+#[must_use]
 pub fn newton_fractal_step(z: Complex, coeffs: &[Complex], deriv_coeffs: &[Complex]) -> Complex {
     let fz = complex_polynomial_eval(coeffs, z);
     let dfz = complex_polynomial_eval(deriv_coeffs, z);
@@ -50,6 +60,8 @@ pub fn newton_fractal_step(z: Complex, coeffs: &[Complex], deriv_coeffs: &[Compl
     z - fz / dfz
 }
 
+#[inline]
+#[must_use]
 pub fn complex_matrix_mul(a: &[Vec<Complex>], b: &[Vec<Complex>]) -> Vec<Vec<Complex>> {
     let m = a.len();
     let n = b[0].len();
@@ -64,6 +76,8 @@ pub fn complex_matrix_mul(a: &[Vec<Complex>], b: &[Vec<Complex>]) -> Vec<Vec<Com
     result
 }
 
+#[inline]
+#[must_use]
 pub fn complex_matrix_det(m: &[Vec<Complex>]) -> Complex {
     let n = m.len();
     if n == 1 {
@@ -87,23 +101,33 @@ pub fn complex_matrix_det(m: &[Vec<Complex>]) -> Complex {
     det
 }
 
+#[inline]
+#[must_use]
 pub fn complex_exp(z: Complex) -> Complex {
     let r = z.re.exp();
     Complex::new(r * z.im.cos(), r * z.im.sin())
 }
 
+#[inline]
+#[must_use]
 pub fn complex_log(z: Complex) -> Complex {
     Complex::new(z.norm().ln(), z.im.atan2(z.re))
 }
 
+#[inline]
+#[must_use]
 pub fn complex_sin(z: Complex) -> Complex {
     Complex::new(z.re.sin() * z.im.cosh(), z.re.cos() * z.im.sinh())
 }
 
+#[inline]
+#[must_use]
 pub fn complex_cos(z: Complex) -> Complex {
     Complex::new(z.re.cos() * z.im.cosh(), -z.re.sin() * z.im.sinh())
 }
 
+#[inline]
+#[must_use]
 pub fn complex_tan(z: Complex) -> Complex {
     let s = complex_sin(z);
     let c = complex_cos(z);
@@ -113,20 +137,28 @@ pub fn complex_tan(z: Complex) -> Complex {
     s / c
 }
 
+#[inline]
+#[must_use]
 pub fn complex_sinh(z: Complex) -> Complex {
     Complex::new(z.re.sinh() * z.im.cos(), z.re.cosh() * z.im.sin())
 }
 
+#[inline]
+#[must_use]
 pub fn complex_cosh(z: Complex) -> Complex {
     Complex::new(z.re.cosh() * z.im.cos(), z.re.sinh() * z.im.sin())
 }
 
+#[inline]
+#[must_use]
 pub fn complex_sqrt(z: Complex) -> Complex {
     let r = z.norm();
     let theta = z.im.atan2(z.re);
     Complex::from_polar(r.sqrt(), theta / 2.0)
 }
 
+#[inline]
+#[must_use]
 pub fn complex_power(z: Complex, w: Complex) -> Complex {
     if z.norm_sq() < 1e-60 {
         return Complex::zero();
@@ -134,12 +166,16 @@ pub fn complex_power(z: Complex, w: Complex) -> Complex {
     complex_exp(w * complex_log(z))
 }
 
+#[inline]
+#[must_use]
 pub fn complex_power_real(z: Complex, n: f64) -> Complex {
     let r = z.norm();
     let theta = z.im.atan2(z.re);
     Complex::from_polar(r.powf(n), n * theta)
 }
 
+#[inline]
+#[must_use]
 pub fn mobius_transform(z: Complex, a: Complex, b: Complex, c: Complex, d: Complex) -> Complex {
     let num = a * z + b;
     let den = c * z + d;
@@ -149,6 +185,8 @@ pub fn mobius_transform(z: Complex, a: Complex, b: Complex, c: Complex, d: Compl
     num / den
 }
 
+#[inline]
+#[must_use]
 pub fn bilinear_transform(s: Complex, t_sample: f64) -> Complex {
     let one = Complex::one();
     let half_t = Complex::new(t_sample * 0.5, 0.0);
@@ -160,6 +198,8 @@ pub fn bilinear_transform(s: Complex, t_sample: f64) -> Complex {
     num / den
 }
 
+#[inline]
+#[must_use]
 pub fn complex_contour_integral(f: impl Fn(Complex) -> Complex, path: &[Complex]) -> Complex {
     let mut result = Complex::zero();
     for i in 1..path.len() {
@@ -173,6 +213,8 @@ pub fn complex_contour_integral(f: impl Fn(Complex) -> Complex, path: &[Complex]
     result
 }
 
+#[inline]
+#[must_use]
 pub fn complex_conjugate_transpose(m: &[Vec<Complex>]) -> Vec<Vec<Complex>> {
     let rows = m.len();
     let cols = if rows > 0 { m[0].len() } else { 0 };
@@ -185,6 +227,8 @@ pub fn complex_conjugate_transpose(m: &[Vec<Complex>]) -> Vec<Vec<Complex>> {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn complex_matrix_trace(m: &[Vec<Complex>]) -> Complex {
     let mut trace = Complex::zero();
     for (i, mi) in m.iter().enumerate() {
@@ -193,6 +237,8 @@ pub fn complex_matrix_trace(m: &[Vec<Complex>]) -> Complex {
     trace
 }
 
+#[inline]
+#[must_use]
 pub fn complex_matrix_add(a: &[Vec<Complex>], b: &[Vec<Complex>]) -> Vec<Vec<Complex>> {
     a.iter()
         .zip(b)
@@ -200,12 +246,16 @@ pub fn complex_matrix_add(a: &[Vec<Complex>], b: &[Vec<Complex>]) -> Vec<Vec<Com
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn complex_matrix_scale(m: &[Vec<Complex>], s: Complex) -> Vec<Vec<Complex>> {
     m.iter()
         .map(|row| row.iter().map(|&x| x * s).collect())
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn complex_dft(input: &[Complex]) -> Vec<Complex> {
     let n = input.len();
     (0..n)
@@ -220,6 +270,8 @@ pub fn complex_dft(input: &[Complex]) -> Vec<Complex> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn complex_idft(input: &[Complex]) -> Vec<Complex> {
     let n = input.len();
     let scale = 1.0 / n as f64;

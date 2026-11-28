@@ -1,6 +1,6 @@
-use sciforge_hub::benchmark::decode::decode;
-use sciforge_hub::benchmark::encode::{encode, encoded_size};
-use sciforge_hub::benchmark::engine::{BenchmarkEncodeError, bench};
+use sciforge_benchmark::decode::decode;
+use sciforge_benchmark::encode::{encode, encoded_size};
+use sciforge_benchmark::engine::{BenchmarkEncodeError, bench};
 
 #[test]
 fn encode_decode_roundtrip() {

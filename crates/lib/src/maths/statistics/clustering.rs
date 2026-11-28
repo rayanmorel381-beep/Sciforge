@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn covariance_matrix(data: &[Vec<f64>]) -> Vec<Vec<f64>> {
     let n = data.len();
     if n == 0 {
@@ -24,6 +26,8 @@ pub fn covariance_matrix(data: &[Vec<f64>]) -> Vec<Vec<f64>> {
     cov
 }
 
+#[inline]
+#[must_use]
 pub fn pca(data: &[Vec<f64>], n_components: usize, max_iter: usize, tol: f64) -> Vec<Vec<f64>> {
     let n = data.len();
     if n == 0 {
@@ -92,6 +96,8 @@ fn power_iteration_local(a: &[Vec<f64>], max_iter: usize, tol: f64) -> (f64, Vec
     (eigenvalue, v)
 }
 
+#[inline]
+#[must_use]
 pub fn project_pca(data: &[Vec<f64>], components: &[Vec<f64>]) -> Vec<Vec<f64>> {
     let d = if data.is_empty() { 0 } else { data[0].len() };
     let means: Vec<f64> = (0..d)
@@ -108,6 +114,8 @@ pub fn project_pca(data: &[Vec<f64>], components: &[Vec<f64>]) -> Vec<Vec<f64>> 
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn kmeans(
     data: &[Vec<f64>],
     k: usize,
@@ -179,6 +187,8 @@ pub fn kmeans(
     (assignments, centroids)
 }
 
+#[inline]
+#[must_use]
 pub fn silhouette_score(data: &[Vec<f64>], assignments: &[usize], k: usize) -> f64 {
     let n = data.len();
     if n < 2 {
@@ -225,6 +235,8 @@ fn euclidean_dist(a: &[f64], b: &[f64]) -> f64 {
         .sqrt()
 }
 
+#[inline]
+#[must_use]
 pub fn dbscan(data: &[Vec<f64>], eps: f64, min_pts: usize) -> Vec<Option<usize>> {
     let n = data.len();
     let mut labels: Vec<Option<usize>> = vec![None; n];

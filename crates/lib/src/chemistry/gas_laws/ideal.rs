@@ -55,3 +55,16 @@ pub fn most_probable_speed(t: f64, mw: f64) -> f64 {
 pub fn mean_free_path(d: f64, n_over_v: f64) -> f64 {
     1.0 / (std::f64::consts::SQRT_2 * std::f64::consts::PI * d * d * n_over_v).max(1e-30)
 }
+
+/// Classical ideal gas molar isobaric heat capacity in J/(mol K).
+pub fn molar_isobaric_heat_capacity(degrees_of_freedom: f64) -> f64 {
+    (1. + degrees_of_freedom / 2.) * R_GAS
+}
+
+/// NASA seven-coefficient ideal-gas molar Cp (J/mol/K) and H (J/mol).
+/// The caller selects the coefficient set valid at the supplied temperature.
+pub fn nasa7_cp_enthalpy(a: &[f64;7], t: f64) -> (f64,f64) {
+    let cp_over_r = ((((a[4]*t+a[3])*t+a[2])*t+a[1])*t)+a[0];
+    let h_over_r = (((((a[4]/5.*t+a[3]/4.)*t+a[2]/3.)*t+a[1]/2.)*t+a[0])*t)+a[5];
+    (R_GAS*cp_over_r,R_GAS*h_over_r)
+}

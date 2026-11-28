@@ -1,6 +1,6 @@
-mod approximation;
-mod ode;
-mod quadrature;
+pub mod approximation;
+pub mod ode;
+pub mod quadrature;
 
 pub use approximation::*;
 pub use ode::*;

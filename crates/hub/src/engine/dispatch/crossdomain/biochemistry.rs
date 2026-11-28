@@ -1,12 +1,13 @@
 //! Dispatch handler for biochemistry functions.
 
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::engine::experience::experiment::ParameterValue;
+use crate::domain::common::errors::HubError;
 use crate::domain::cross_domain::biochemistry;
 use crate::engine::dispatch::params::*;
 use crate::engine::experience::runner::RunOutput;
 
 /// Dispatches a biochemistry function call by name and returns the computed result.
-pub fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<RunOutput, HubError> {
     match func {
         "michaelis_menten_rate" => Ok(RunOutput::Scalar(biochemistry::michaelis_menten_rate(
             get_f(p, "vmax")?,

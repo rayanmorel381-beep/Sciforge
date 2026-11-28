@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn adaptive_simpson(f: impl Fn(f64) -> f64, a: f64, b: f64, tol: f64, max_depth: usize) -> f64 {
     adaptive_simpson_rec(&f, a, b, tol, max_depth, 0)
 }
@@ -25,6 +27,8 @@ fn adaptive_simpson_rec(
         + adaptive_simpson_rec(f, mid, b, tol * 0.5, max_depth, depth + 1)
 }
 
+#[inline]
+#[must_use]
 pub fn adaptive_trapezoid(
     f: impl Fn(f64) -> f64,
     a: f64,
@@ -58,6 +62,8 @@ fn adaptive_trapezoid_rec(
         + adaptive_trapezoid_rec(f, mid, b, tol * 0.5, max_depth, depth + 1)
 }
 
+#[inline]
+#[must_use]
 pub fn improper_integral_transform(f: impl Fn(f64) -> f64, a: f64, n: usize) -> f64 {
     let g = |t: f64| {
         if t.abs() < 1e-30 {
@@ -69,6 +75,8 @@ pub fn improper_integral_transform(f: impl Fn(f64) -> f64, a: f64, n: usize) -> 
     super::quadrature::simpson(g, 1e-10, 1.0, n)
 }
 
+#[inline]
+#[must_use]
 pub fn adaptive_gauss_kronrod(
     f: impl Fn(f64) -> f64,
     a: f64,
@@ -96,6 +104,8 @@ fn adaptive_gk_rec(
         + adaptive_gk_rec(f, mid, b, tol * 0.5, max_depth, depth + 1)
 }
 
+#[inline]
+#[must_use]
 pub fn adaptive_midpoint(
     f: impl Fn(f64) -> f64,
     a: f64,
@@ -127,6 +137,8 @@ fn adaptive_midpoint_rec(
         + adaptive_midpoint_rec(f, mid, b, tol * 0.5, max_depth, depth + 1)
 }
 
+#[inline]
+#[must_use]
 pub fn adaptive_boole(f: impl Fn(f64) -> f64, a: f64, b: f64, tol: f64, max_depth: usize) -> f64 {
     adaptive_boole_rec(&f, a, b, tol, max_depth, 0)
 }
@@ -157,6 +169,8 @@ fn adaptive_boole_rec(
         + adaptive_boole_rec(f, mid, b, tol * 0.5, max_depth, depth + 1)
 }
 
+#[inline]
+#[must_use]
 pub fn double_exponential(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
     let pi_half = std::f64::consts::FRAC_PI_2;
     let mid = 0.5 * (a + b);
@@ -181,6 +195,8 @@ pub fn double_exponential(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f
     sum * half * h
 }
 
+#[inline]
+#[must_use]
 pub fn cauchy_principal_value(
     f: impl Fn(f64) -> f64,
     a: f64,
@@ -202,6 +218,8 @@ pub fn cauchy_principal_value(
     left + right
 }
 
+#[inline]
+#[must_use]
 pub fn improper_both_infinite(f: impl Fn(f64) -> f64, n: usize) -> f64 {
     let g = |t: f64| {
         let x = t / (1.0 - t * t);
@@ -211,6 +229,8 @@ pub fn improper_both_infinite(f: impl Fn(f64) -> f64, n: usize) -> f64 {
     super::quadrature::simpson(g, -1.0 + 1e-10, 1.0 - 1e-10, n)
 }
 
+#[inline]
+#[must_use]
 pub fn improper_left_infinite(f: impl Fn(f64) -> f64, b: f64, n: usize) -> f64 {
     let g = |t: f64| {
         if t.abs() < 1e-30 {
@@ -222,18 +242,26 @@ pub fn improper_left_infinite(f: impl Fn(f64) -> f64, b: f64, n: usize) -> f64 {
     super::quadrature::simpson(g, 1e-10, 1.0, n)
 }
 
+#[inline]
+#[must_use]
 pub fn numerical_derivative_central(f: impl Fn(f64) -> f64, x: f64, h: f64) -> f64 {
     (f(x + h) - f(x - h)) / (2.0 * h)
 }
 
+#[inline]
+#[must_use]
 pub fn numerical_second_derivative(f: impl Fn(f64) -> f64, x: f64, h: f64) -> f64 {
     (f(x + h) - 2.0 * f(x) + f(x - h)) / (h * h)
 }
 
+#[inline]
+#[must_use]
 pub fn numerical_derivative_5point(f: impl Fn(f64) -> f64, x: f64, h: f64) -> f64 {
     (-f(x + 2.0 * h) + 8.0 * f(x + h) - 8.0 * f(x - h) + f(x - 2.0 * h)) / (12.0 * h)
 }
 
+#[inline]
+#[must_use]
 pub fn numerical_integral_cumulative(
     f: impl Fn(f64) -> f64,
     a: f64,

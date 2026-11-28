@@ -1,8 +1,8 @@
-mod fields;
-mod integrators;
-mod ops;
-mod sim;
-mod types;
+pub mod fields;
+pub mod integrators;
+pub mod ops;
+pub mod sim;
+pub mod types;
 
 pub use fields::*;
 pub use integrators::*;

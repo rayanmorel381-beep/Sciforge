@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "id": "oun-lower-two-levels",
+  "version": "1",
+  "title": "Norman two-level sounding",
+  "description": "First two complete levels at and above 345 m. The profile applies after fixed-width decoding and SI conversion.",
+  "nature": "observations",
+  "production": "measured",
+  "sources": [
+    {
+      "title": "72357 OUN, 2011-05-22 12 UTC",
+      "revision": "5edfa0186fb0d01ef6d29319c6c2a496a888fb28",
+      "uri": "https://raw.githubusercontent.com/Unidata/MetPy/5edfa0186fb0d01ef6d29319c6c2a496a888fb28/staticdata/20110522_OUN_12Z.txt"
+    }
+  ],
+  "rights": {
+    "license": "MetPy distribution includes BSD-3-Clause; see MetPy-LICENSE.txt",
+    "redistribution": "conditional",
+    "attribution": [
+      {
+        "name": "Unidata MetPy staticdata, Norman upper-air observations",
+        "notice": "Original sounding header identifies station 72357 OUN Norman."
+      }
+    ],
+    "conditions": "Retain source attribution and the accompanying upstream notice."
+  },
+  "resources": [
+    {
+      "id": "oun",
+      "path": "oun.txt",
+      "encoding": {
+        "media_type": "text/plain",
+        "charset": "ASCII"
+      },
+      "integrity": {
+        "sha256": "9a831910c077173deede5432b147438c033a460b06a5305697a5a481f9073e21",
+        "size": 5900
+      },
+      "structures": [
+        {
+          "table": {
+            "columns": [
+              {
+                "id": "PRES",
+                "quantity_kind": "pressure",
+                "datatype": "f64",
+                "unit": {
+                  "symbol": "hPa",
+                  "quantity_kind": "pressure"
+                }
+              },
+              {
+                "id": "HGHT",
+                "quantity_kind": "height",
+                "datatype": "f64",
+                "unit": {
+                  "symbol": "m",
+                  "quantity_kind": "height"
+                }
+              },
+              {
+                "id": "TEMP",
+                "quantity_kind": "temperature",
+                "datatype": "f64",
+                "unit": {
+                  "symbol": "degC",
+                  "quantity_kind": "temperature"
+                }
+              },
+              {
+                "id": "DWPT",
+                "quantity_kind": "temperature",
+                "datatype": "f64",
+                "unit": {
+                  "symbol": "degC",
+                  "quantity_kind": "temperature"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "profiles": [
+        "meteorology/vertical_sounding"
+      ]
+    }
+  ],
+  "operation_bindings": [
+    {
+      "operation": "meteorology::sounding::sounding_energy",
+      "crate": "sciforge-lib",
+      "crate_version": "0.0.5",
+      "resource_id": "oun",
+      "arguments": {
+        "p": {
+          "variable": "PRES",
+          "select": "column",
+          "conversion": {
+            "from_unit": {
+              "symbol": "hPa",
+              "quantity_kind": "pressure"
+            },
+            "to_unit": {
+              "symbol": "Pa",
+              "quantity_kind": "pressure"
+            },
+            "scale": 100,
+            "offset": 0
+          }
+        },
+        "z": {
+          "variable": "HGHT",
+          "select": "column",
+          "conversion": {
+            "from_unit": {
+              "symbol": "m",
+              "quantity_kind": "height"
+            },
+            "to_unit": {
+              "symbol": "m",
+              "quantity_kind": "height"
+            },
+            "scale": 1,
+            "offset": 0
+          }
+        },
+        "environment_k": {
+          "variable": "TEMP",
+          "select": "column",
+          "conversion": {
+            "from_unit": {
+              "symbol": "degC",
+              "quantity_kind": "temperature"
+            },
+            "to_unit": {
+              "symbol": "K",
+              "quantity_kind": "temperature"
+            },
+            "scale": 1,
+            "offset": 273.15
+          }
+        },
+        "dewpoint_k": {
+          "variable": "DWPT",
+          "select": "first",
+          "conversion": {
+            "from_unit": {
+              "symbol": "degC",
+              "quantity_kind": "temperature"
+            },
+            "to_unit": {
+              "symbol": "K",
+              "quantity_kind": "temperature"
+            },
+            "scale": 1,
+            "offset": 273.15
+          }
+        }
+      },
+      "preconditions": [
+        {
+          "kind": "strictly_decreasing",
+          "argument": "p"
+        },
+        {
+          "kind": "strictly_increasing",
+          "argument": "z"
+        },
+        {
+          "kind": "aligned",
+          "arguments": [
+            "p",
+            "z",
+            "environment_k"
+          ]
+        }
+      ]
+    }
+  ]
+}

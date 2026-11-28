@@ -103,13 +103,13 @@ fn ensure_validation_artifacts(report: &ValidationReport) {
 fn scientific_reference_validation_passes() {
     let cases = validation_cases();
     let report = run_validation(&cases);
+    ensure_validation_artifacts(&report);
     assert!(
         report.all_passed(),
         "reference validation failures: {:?}",
         report.failures()
     );
     assert_eq!(report.total(), cases.len());
-    ensure_validation_artifacts(&report);
 }
 
 #[test]

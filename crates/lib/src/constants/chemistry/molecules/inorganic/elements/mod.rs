@@ -1,11 +1,12 @@
-use super::super::Molecule;
-
 pub mod dichlorine;
 pub mod difluorine;
 pub mod dihydrogen;
 pub mod dinitrogen;
 pub mod dioxygen;
 pub mod ozone;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

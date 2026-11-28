@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn qr_gram_schmidt(a: &[Vec<f64>]) -> (Vec<Vec<f64>>, Vec<Vec<f64>>) {
     let m = a.len();
     let n = if m > 0 { a[0].len() } else { 0 };
@@ -24,6 +26,8 @@ pub fn qr_gram_schmidt(a: &[Vec<f64>]) -> (Vec<Vec<f64>>, Vec<Vec<f64>>) {
     (q_matrix, r)
 }
 
+#[inline]
+#[must_use]
 pub fn qr_solve(a: &[Vec<f64>], b: &[f64]) -> Vec<f64> {
     let (q, r) = qr_gram_schmidt(a);
     let m = q.len();
@@ -45,6 +49,8 @@ pub fn qr_solve(a: &[Vec<f64>], b: &[f64]) -> Vec<f64> {
     x
 }
 
+#[inline]
+#[must_use]
 pub fn householder_reflection(v: &[f64]) -> Vec<Vec<f64>> {
     let n = v.len();
     let dot: f64 = v.iter().map(|x| x * x).sum();
@@ -57,6 +63,8 @@ pub fn householder_reflection(v: &[f64]) -> Vec<Vec<f64>> {
     h
 }
 
+#[inline]
+#[must_use]
 pub fn rank(a: &[Vec<f64>], tol: f64) -> usize {
     let m = a.len();
     let n = if m > 0 {
@@ -95,11 +103,15 @@ pub fn rank(a: &[Vec<f64>], tol: f64) -> usize {
     r
 }
 
+#[inline]
+#[must_use]
 pub fn null_space_dimension(a: &[Vec<f64>], tol: f64) -> usize {
     let n = if a.is_empty() { 0 } else { a[0].len() };
     n - rank(a, tol)
 }
 
+#[inline]
+#[must_use]
 pub fn matrix_norm_frobenius(a: &[Vec<f64>]) -> f64 {
     a.iter()
         .flat_map(|row| row.iter())
@@ -108,12 +120,16 @@ pub fn matrix_norm_frobenius(a: &[Vec<f64>]) -> f64 {
         .sqrt()
 }
 
+#[inline]
+#[must_use]
 pub fn matrix_norm_inf(a: &[Vec<f64>]) -> f64 {
     a.iter()
         .map(|row| row.iter().map(|x| x.abs()).sum::<f64>())
         .fold(0.0_f64, f64::max)
 }
 
+#[inline]
+#[must_use]
 pub fn is_symmetric(a: &[Vec<f64>], tol: f64) -> bool {
     for (i, ai) in a.iter().enumerate() {
         for (j, aj) in a.iter().enumerate().skip(i + 1) {
@@ -125,6 +141,8 @@ pub fn is_symmetric(a: &[Vec<f64>], tol: f64) -> bool {
     true
 }
 
+#[inline]
+#[must_use]
 pub fn is_positive_definite(a: &[Vec<f64>]) -> bool {
     let n = a.len();
     let mut l = vec![vec![0.0; n]; n];
@@ -148,6 +166,8 @@ pub fn is_positive_definite(a: &[Vec<f64>]) -> bool {
     true
 }
 
+#[inline]
+#[must_use]
 pub fn is_orthogonal(a: &[Vec<f64>], tol: f64) -> bool {
     let n = a.len();
     for i in 0..n {
@@ -165,6 +185,8 @@ pub fn is_orthogonal(a: &[Vec<f64>], tol: f64) -> bool {
     true
 }
 
+#[inline]
+#[must_use]
 pub fn is_diagonal(a: &[Vec<f64>], tol: f64) -> bool {
     for (i, ai) in a.iter().enumerate() {
         for (j, &aij) in ai.iter().enumerate() {
@@ -176,6 +198,8 @@ pub fn is_diagonal(a: &[Vec<f64>], tol: f64) -> bool {
     true
 }
 
+#[inline]
+#[must_use]
 pub fn is_upper_triangular(a: &[Vec<f64>], tol: f64) -> bool {
     for (i, ai) in a.iter().enumerate() {
         for &aij in &ai[..i] {
@@ -187,6 +211,8 @@ pub fn is_upper_triangular(a: &[Vec<f64>], tol: f64) -> bool {
     true
 }
 
+#[inline]
+#[must_use]
 pub fn is_lower_triangular(a: &[Vec<f64>], tol: f64) -> bool {
     for (i, ai) in a.iter().enumerate() {
         for &aij in &ai[(i + 1)..] {
@@ -198,6 +224,8 @@ pub fn is_lower_triangular(a: &[Vec<f64>], tol: f64) -> bool {
     true
 }
 
+#[inline]
+#[must_use]
 pub fn matrix_norm_1(a: &[Vec<f64>]) -> f64 {
     let n = a.len();
     let m = if n > 0 { a[0].len() } else { 0 };
@@ -211,6 +239,8 @@ pub fn matrix_norm_1(a: &[Vec<f64>]) -> f64 {
     max_col
 }
 
+#[inline]
+#[must_use]
 pub fn matrix_condition_frobenius(a: &[Vec<f64>]) -> f64 {
     let n = a.len();
     let mut inv = vec![vec![0.0; n]; n];
@@ -262,6 +292,8 @@ pub fn matrix_condition_frobenius(a: &[Vec<f64>]) -> f64 {
     norm_a * norm_inv
 }
 
+#[inline]
+#[must_use]
 pub fn gram_matrix(a: &[Vec<f64>]) -> Vec<Vec<f64>> {
     let m = a.len();
     let mut g = vec![vec![0.0; m]; m];
@@ -278,6 +310,8 @@ pub fn gram_matrix(a: &[Vec<f64>]) -> Vec<Vec<f64>> {
     g
 }
 
+#[inline]
+#[must_use]
 pub fn column_space_basis(a: &[Vec<f64>], tol: f64) -> Vec<Vec<f64>> {
     let m = a.len();
     let n = if m > 0 {

@@ -1,6 +1,6 @@
-mod poly;
-mod roots;
-mod special;
+pub mod poly;
+pub mod roots;
+pub mod special;
 
 pub use poly::Polynomial;
 pub use roots::*;

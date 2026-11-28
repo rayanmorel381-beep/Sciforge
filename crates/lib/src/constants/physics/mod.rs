@@ -1,15 +1,15 @@
-mod atomic;
 pub mod acoustics;
+pub mod atomic;
 pub mod electrodynamics;
 pub mod electronics;
 pub mod elements;
-mod fundamental;
+pub mod fundamental;
 pub mod nuclear;
 pub mod optics;
 pub mod solid_mechanics;
-mod time;
+pub mod time;
 pub mod transport;
-mod units;
+pub mod units;
 
 pub use acoustics::*;
 pub use atomic::*;

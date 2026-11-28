@@ -48,3 +48,24 @@ pub fn carburization_depth(d: f64, t: f64) -> f64 {
 pub fn mean_free_path(d: f64, n_density: f64) -> f64 {
     1.0 / (std::f64::consts::PI * d * d * n_density * std::f64::consts::SQRT_2)
 }
+
+pub fn stokes_einstein_diffusivity(k_b: f64, t: f64, eta: f64, r: f64) -> f64 {
+    k_b * t / (6.0 * std::f64::consts::PI * eta * r)
+}
+
+pub fn knudsen_diffusivity(dp: f64, t: f64, m: f64) -> f64 {
+    dp / 3.0 * (8.0 * 8.314_462_618 * t / (std::f64::consts::PI * m)).sqrt()
+}
+
+pub fn effective_diffusivity_porous(d_bulk: f64, porosity: f64, tortuosity: f64) -> f64 {
+    d_bulk * porosity / tortuosity
+}
+
+pub fn mass_transfer_coefficient_sherwood(sh: f64, d: f64, l: f64) -> f64 {
+    sh * d / l
+}
+
+pub fn convective_mass_flux(k_m: f64, delta_c: f64) -> f64 {
+    k_m * delta_c
+}
+

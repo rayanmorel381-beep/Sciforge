@@ -60,7 +60,7 @@ pub fn n50(lengths: &[usize]) -> usize {
     let mut sorted = lengths.to_vec();
     sorted.sort_unstable_by(|a, b| b.cmp(a));
     let total: usize = sorted.iter().sum();
-    let half = total / 2;
+    let half = total.div_ceil(2);
     let mut cumulative = 0;
     for &len in &sorted {
         cumulative += len;

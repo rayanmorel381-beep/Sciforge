@@ -2,7 +2,8 @@
 name = "sciforge-heavy"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+readme = "README.md"
+license-file = "LICENSE"
 description = "Heavy / industrial machinery: construction, mining, agriculture, port equipment."
 documentation.workspace = true
 homepage.workspace = true
@@ -11,3 +12,4 @@ repository.workspace = true
 [dependencies]
 sciforge-hub.workspace = true
 sciforge-core.workspace = true
+sciforge-components.workspace = true

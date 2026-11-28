@@ -1,3 +1,3 @@
-mod atmospheric;
+pub mod atmospheric;
 
 pub use atmospheric::*;

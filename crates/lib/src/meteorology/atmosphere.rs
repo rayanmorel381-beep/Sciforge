@@ -9,6 +9,18 @@ pub fn barometric_formula(p0: f64, m: f64, g: f64, h: f64, t: f64) -> f64 {
     p0 * (-m * g * h / (R_GAS * t)).exp()
 }
 
+pub fn barometric_pressure(h: f64, t0: f64, p0: f64, m: f64, g: f64) -> f64 {
+    const L: f64 = 0.006_5;
+    const H_TROPO: f64 = 11_000.0;
+    if h <= H_TROPO {
+        p0 * (1.0 - L * h / t0).powf(g * m / (R_GAS * L))
+    } else {
+        let t11 = t0 - L * H_TROPO;
+        let p11 = p0 * (1.0 - L * H_TROPO / t0).powf(g * m / (R_GAS * L));
+        p11 * (-(g * m * (h - H_TROPO)) / (R_GAS * t11)).exp()
+    }
+}
+
 pub fn scale_height(t: f64, m: f64, g: f64) -> f64 {
     R_GAS * t / (m * g)
 }
@@ -96,4 +108,13 @@ pub fn convective_inhibition(t_parcel: &[f64], t_env: &[f64], dz: f64) -> f64 {
             if buoyancy < 0.0 { buoyancy * dz } else { 0.0 }
         })
         .sum()
+}
+
+/// Annual and diurnal harmonics at integer elapsed hours, in kelvin.
+/// The annual component is sampled at the beginning of each model day.
+pub fn hourly_temperature_cycle(hours: usize, mean: f64, annual_amplitude: f64,
+    daily_amplitude: f64, peak_hour: f64, days_per_year: f64) -> Vec<f64> {
+    let tau = std::f64::consts::TAU;
+    (0..hours).map(|h| mean + annual_amplitude * (tau * (h / 24) as f64 / days_per_year).cos()
+        + daily_amplitude * (tau * ((h % 24) as f64 - peak_hour) / 24.).cos()).collect()
 }

@@ -2,7 +2,8 @@
 name = "sciforge-core"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+readme = "README.md"
+license-file = "LICENSE"
 description = "Shared engineering primitives: materials, fasteners, fluids, propulsion taxonomies, std components."
 documentation.workspace = true
 homepage.workspace = true

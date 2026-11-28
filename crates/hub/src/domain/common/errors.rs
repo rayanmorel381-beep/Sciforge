@@ -1,7 +1,7 @@
 //! Error types for the Hub computation pipeline.
 //!
 //! [`HubError`] covers invalid inputs, out-of-range values, and
-//! computation failures. [`HubResult`] is the corresponding alias.
+//! computation failures.
 
 /// Error types produced by hub computations.
 #[derive(Debug, Clone)]
@@ -52,5 +52,3 @@ impl core::fmt::Display for HubError {
 
 impl std::error::Error for HubError {}
 
-/// Convenience alias for hub computation results.
-pub type HubResult<T> = Result<T, HubError>;

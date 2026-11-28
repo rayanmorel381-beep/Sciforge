@@ -1,19 +1,20 @@
-use super::super::Molecule;
-
 pub mod boric_acid;
 pub mod carbonic_acid;
+pub mod chloric_acid;
 pub mod hydrobromic_acid;
 pub mod hydrofluoric_acid;
+pub mod hydrogen_chloride;
 pub mod hydroiodic_acid;
 pub mod hypochlorous_acid;
+pub mod nitric_acid;
 pub mod nitrous_acid;
 pub mod perchloric_acid;
 pub mod phosphoric_acid;
-pub mod sulfurous_acid;
-pub mod chloric_acid;
-pub mod hydrogen_chloride;
-pub mod nitric_acid;
 pub mod sulfuric_acid;
+pub mod sulfurous_acid;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

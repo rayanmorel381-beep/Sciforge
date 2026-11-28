@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod adp;
 pub mod amp;
 pub mod atp;
@@ -12,6 +10,9 @@ pub mod gtp;
 pub mod nad;
 pub mod nadp;
 pub mod ump;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

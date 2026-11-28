@@ -3,14 +3,34 @@
 //! [`run_timed`] measures the execution time of an [`Experiment`]
 //! and returns the result alongside a CSV metrics line.
 
-use sciforge_benchmark::engine::{BenchmarkMetrics, CSV_HEADER};
-use crate::domain::common::errors::HubResult;
+use crate::domain::common::errors::HubError;
 use crate::engine::experience::experiment::Experiment;
 use crate::engine::experience::runner::{ExperimentRunner, RunOutput};
+use sciforge_benchmark::engine::{BenchmarkMetrics, CSV_HEADER};
 use std::time::Instant;
 
 /// Runs `experiment` with timing and returns `(result, csv)`.
-pub fn run_timed(experiment: &Experiment) -> HubResult<(RunOutput, String)> {
+pub fn run_timed(experiment: &Experiment) -> Result<(RunOutput, String), HubError> {
+    timed(experiment, |metrics, _| {
+        format!("{}\n{}", CSV_HEADER, metrics.to_csv_row())
+    })
+}
+
+/// Execute once, returning the typed result and the benchmark crate's JSON report.
+pub fn run_reported(experiment: &Experiment) -> Result<(RunOutput, String), HubError> {
+    timed(experiment, |metrics, result| {
+        sciforge_benchmark::report::generate_json_line_tagged(
+            metrics,
+            &result.to_json(),
+            &[("result_format", result.format_name())],
+        )
+    })
+}
+
+fn timed(
+    experiment: &Experiment,
+    serialize: impl FnOnce(&BenchmarkMetrics<'_>, &RunOutput) -> String,
+) -> Result<(RunOutput, String), HubError> {
     let runner = ExperimentRunner::new();
     let start = Instant::now();
     let result = runner.run(experiment)?;
@@ -54,6 +74,6 @@ pub fn run_timed(experiment: &Experiment) -> HubResult<(RunOutput, String)> {
         max_workers: 0,
         target_cpu_utilization: 0.0,
     };
-    let csv = format!("{}\n{}", CSV_HEADER, metrics.to_csv_row());
-    Ok((result, csv))
+    let report = serialize(&metrics, &result);
+    Ok((result, report))
 }

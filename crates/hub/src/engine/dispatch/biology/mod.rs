@@ -3,6 +3,8 @@
 //! Delegates to sub-modules covering all biology sub-disciplines from
 //! aging to virology.
 
+use crate::engine::dispatch::dispatch_handlers;
+use crate::engine::experience::experiment::ParameterValue;
 mod aging;
 mod bioelectricity;
 mod bioenergetics;
@@ -48,54 +50,59 @@ mod tissue_engineering;
 mod toxicology;
 mod virology;
 
-use super::params::Params;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::engine::experience::runner::RunOutput;
 
-pub fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
-    aging::dispatch(func, p)
-        .or_else(|_| bioelectricity::dispatch(func, p))
-        .or_else(|_| bioenergetics::dispatch(func, p))
-        .or_else(|_| biogeography::dispatch(func, p))
-        .or_else(|_| bioinformatics::dispatch(func, p))
-        .or_else(|_| biomechanics::dispatch(func, p))
-        .or_else(|_| biophysics::dispatch(func, p))
-        .or_else(|_| biostatistics::dispatch(func, p))
-        .or_else(|_| cancer_biology::dispatch(func, p))
-        .or_else(|_| cell::dispatch(func, p))
-        .or_else(|_| chronobiology::dispatch(func, p))
-        .or_else(|_| cryobiology::dispatch(func, p))
-        .or_else(|_| developmental::dispatch(func, p))
-        .or_else(|_| ecology::dispatch(func, p))
-        .or_else(|_| endocrinology::dispatch(func, p))
-        .or_else(|_| enzyme::dispatch(func, p))
-        .or_else(|_| epigenetics::dispatch(func, p))
-        .or_else(|_| ethology::dispatch(func, p))
-        .or_else(|_| evolution::dispatch(func, p))
-        .or_else(|_| genetics::dispatch(func, p))
-        .or_else(|_| genomics::dispatch(func, p))
-        .or_else(|_| immunology::dispatch(func, p))
-        .or_else(|_| marine_biology::dispatch(func, p))
-        .or_else(|_| microbiology::dispatch(func, p))
-        .or_else(|_| mycology::dispatch(func, p))
-        .or_else(|_| neuroscience::dispatch(func, p))
-        .or_else(|_| nutrition::dispatch(func, p))
-        .or_else(|_| paleobiology::dispatch(func, p))
-        .or_else(|_| parasitology::dispatch(func, p))
-        .or_else(|_| pharmacology::dispatch(func, p))
-        .or_else(|_| phylogenetics::dispatch(func, p))
-        .or_else(|_| physiology::dispatch(func, p))
-        .or_else(|_| plant_biology::dispatch(func, p))
-        .or_else(|_| population::dispatch(func, p))
-        .or_else(|_| proteomics::dispatch(func, p))
-        .or_else(|_| radiobiology::dispatch(func, p))
-        .or_else(|_| reproduction::dispatch(func, p))
-        .or_else(|_| stem_cell::dispatch(func, p))
-        .or_else(|_| structural::dispatch(func, p))
-        .or_else(|_| synthetic_biology::dispatch(func, p))
-        .or_else(|_| systems_biology::dispatch(func, p))
-        .or_else(|_| tissue_engineering::dispatch(func, p))
-        .or_else(|_| toxicology::dispatch(func, p))
-        .or_else(|_| virology::dispatch(func, p))
-        .map_err(|_| HubError::InvalidInput(format!("biology: unknown function: {func}")))
+pub fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<RunOutput, HubError> {
+    dispatch_handlers(
+        func,
+        p,
+        &[
+            aging::dispatch,
+            bioelectricity::dispatch,
+            bioenergetics::dispatch,
+            biogeography::dispatch,
+            bioinformatics::dispatch,
+            biomechanics::dispatch,
+            biophysics::dispatch,
+            biostatistics::dispatch,
+            cancer_biology::dispatch,
+            cell::dispatch,
+            chronobiology::dispatch,
+            cryobiology::dispatch,
+            developmental::dispatch,
+            ecology::dispatch,
+            endocrinology::dispatch,
+            enzyme::dispatch,
+            epigenetics::dispatch,
+            ethology::dispatch,
+            evolution::dispatch,
+            genetics::dispatch,
+            genomics::dispatch,
+            immunology::dispatch,
+            marine_biology::dispatch,
+            microbiology::dispatch,
+            mycology::dispatch,
+            neuroscience::dispatch,
+            nutrition::dispatch,
+            paleobiology::dispatch,
+            parasitology::dispatch,
+            pharmacology::dispatch,
+            phylogenetics::dispatch,
+            physiology::dispatch,
+            plant_biology::dispatch,
+            population::dispatch,
+            proteomics::dispatch,
+            radiobiology::dispatch,
+            reproduction::dispatch,
+            stem_cell::dispatch,
+            structural::dispatch,
+            synthetic_biology::dispatch,
+            systems_biology::dispatch,
+            tissue_engineering::dispatch,
+            toxicology::dispatch,
+            virology::dispatch,
+        ],
+    )?
+    .ok_or_else(|| HubError::InvalidInput(format!("biology: unknown function: {func}")))
 }

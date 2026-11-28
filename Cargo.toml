@@ -1,6 +1,8 @@
 [workspace]
 resolver = "3"
+exclude = ["app"]
 members = [
+    "crates/benchmark",
     "crates/core",
     "crates/components",
     "crates/automotive",
@@ -10,13 +12,12 @@ members = [
     "crates/heavy",
     "crates/hub",
     "crates/parser",
-    "crates/benchmark",
 ]
 
 [workspace.package]
-version = "0.0.4"
+version = "0.0.5"
 edition = "2024"
-license = "MIT OR Apache-2.0"
+license-file = "LICENSE"
 keywords = ["science", "mathematics", "physics", "chemistry", "computing"]
 categories = ["science", "mathematics"]
 documentation = "https://docs.rs/crate/sciforge/latest"
@@ -24,22 +25,22 @@ homepage = "https://rayanmorel381-beep.github.io/Sciforge/"
 repository = "https://github.com/rayanmorel381-beep/Sciforge"
 
 [workspace.dependencies]
-sciforge-lib = { path = "crates/lib", version = "0.0.4", default-features = false }
-sciforge-core = { path = "crates/core", version = "0.0.4" }
-sciforge-components = { path = "crates/components", version = "0.0.4" }
-sciforge-automotive = { path = "crates/automotive", version = "0.0.4" }
-sciforge-aeronaval = { path = "crates/aeronaval", version = "0.0.4" }
-sciforge-rail = { path = "crates/rail", version = "0.0.4" }
-sciforge-heavy = { path = "crates/heavy", version = "0.0.4" }
-sciforge-hub = { path = "crates/hub", version = "0.0.4" }
-sciforge-parser = { path = "crates/parser", version = "0.0.4" }
-sciforge-benchmark = { path = "crates/benchmark", version = "0.0.4" }
+sciforge-lib = { path = "crates/lib", version = "0.0.5", default-features = false }
+sciforge-core = { path = "crates/core", version = "0.0.5" }
+sciforge-components = { path = "crates/components", version = "0.0.5" }
+sciforge-automotive = { path = "crates/automotive", version = "0.0.5" }
+sciforge-aeronaval = { path = "crates/aeronaval", version = "0.0.5" }
+sciforge-rail = { path = "crates/rail", version = "0.0.5" }
+sciforge-heavy = { path = "crates/heavy", version = "0.0.5" }
+sciforge-hub = { path = "crates/hub", version = "0.0.5", default-features = false }
+sciforge-parser = { path = "crates/parser", version = "0.0.5" }
+sciforge-benchmark = { path = "crates/benchmark", version = "0.0.5" }
 
 [package]
 name = "sciforge"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+license-file.workspace = true
 description = "Scientific computing toolkit — mathematics, physics, chemistry, biology, astronomy, geology, meteorology."
 keywords.workspace = true
 categories.workspace = true
@@ -48,30 +49,52 @@ documentation.workspace = true
 homepage.workspace = true
 repository.workspace = true
 include = [
-    "src/**/*",
-    "tests/**/*",
-    "docs/**/*",
-    "examples/**/*",
-    "Cargo.toml",
-    "README.md",
-    "LICENSE",
-    "ChangeLog.md",
-    "ComingSoon.md",
-    "Contributing.md",
+    "/src/**/*",
+    "/tests/**/*",
+    "/docs/**/*",
+    "/examples/**/*",
+    "/Cargo.toml",
+    "/README.md",
+    "/LICENSE",
+    "/ChangeLog.md",
+    "/ComingSoon.md",
+    "/Contributing.md",
 ]
 
 [features]
-default = ["lib", "hub"]
+default = ["lib", "hub", "astronomy", "biology", "chemistry", "geology", "maths", "meteorology", "physics"]
+astronomy = ["lib", "sciforge-lib/astronomy", "sciforge-hub?/astronomy"]
+biology = ["lib", "sciforge-lib/biology", "sciforge-hub?/biology"]
+chemistry = ["lib", "sciforge-lib/chemistry", "sciforge-hub?/chemistry"]
+geology = ["lib", "sciforge-lib/geology", "sciforge-hub?/geology"]
+maths = ["lib", "sciforge-lib/maths", "sciforge-hub?/maths"]
+meteorology = ["lib", "sciforge-lib/meteorology", "sciforge-hub?/meteorology"]
+physics = ["lib", "sciforge-lib/physics", "sciforge-hub?/physics"]
+astrobiology = ["cross_domain", "astronomy", "biology", "sciforge-hub/astrobiology"]
+astrochemistry = ["cross_domain", "astronomy", "chemistry", "sciforge-hub/astrochemistry"]
+astrophysics = ["cross_domain", "astronomy", "physics", "sciforge-hub/astrophysics"]
+atmospheric_chemistry = ["cross_domain", "meteorology", "chemistry", "sciforge-hub/atmospheric_chemistry"]
+atmospheric_physics = ["cross_domain", "meteorology", "physics", "sciforge-hub/atmospheric_physics"]
+biochemistry = ["cross_domain", "biology", "chemistry", "sciforge-hub/biochemistry"]
+biomathematics = ["cross_domain", "biology", "maths", "sciforge-hub/biomathematics"]
+biophysics = ["cross_domain", "biology", "physics", "sciforge-hub/biophysics"]
+geochemistry = ["cross_domain", "geology", "chemistry", "sciforge-hub/geochemistry"]
+geophysics = ["cross_domain", "geology", "physics", "sciforge-hub/geophysics"]
+mathematical_physics = ["cross_domain", "maths", "physics", "sciforge-hub/mathematical_physics"]
+planetary_geology = ["cross_domain", "astronomy", "geology", "sciforge-hub/planetary_geology"]
+cross_domain = ["hub", "sciforge-hub/cross_domain"]
 lib = ["dep:sciforge-lib"]
 hub = ["dep:sciforge-hub"]
 aeronaval = ["dep:sciforge-aeronaval"]
 automotive = ["dep:sciforge-automotive"]
 core = ["dep:sciforge-core"]
 components = ["dep:sciforge-components"]
+rail = ["dep:sciforge-rail"]
 heavy = ["dep:sciforge-heavy"]
-full = ["lib", "hub", "aeronaval", "automotive", "core", "components", "heavy"]
+full = ["sciforge-lib/full", "sciforge-hub/full", "rail", "lib", "hub", "aeronaval", "automotive", "core", "components", "heavy"]
 
 [dependencies]
+sciforge-rail = { workspace = true, optional = true }
 sciforge-lib = { workspace = true, optional = true }
 sciforge-hub = { workspace = true, optional = true }
 sciforge-aeronaval = { workspace = true, optional = true }

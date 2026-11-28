@@ -1,6 +1,6 @@
-mod impact;
-mod radioactive;
-mod seawater;
+pub mod impact;
+pub mod radioactive;
+pub mod seawater;
 
 pub use impact::*;
 pub use radioactive::*;

@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod furan;
 pub mod imidazole;
 pub mod oxazole;
@@ -8,6 +6,9 @@ pub mod pyridine;
 pub mod pyrimidine;
 pub mod pyrrole;
 pub mod thiazole;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

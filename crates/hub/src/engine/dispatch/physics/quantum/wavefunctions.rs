@@ -1,19 +1,19 @@
 //! Dispatch handler for wavefunction functions.
 
-use crate::domain::common::errors::{HubError, HubResult};
-use crate::domain::physics as phys;
+use crate::engine::experience::experiment::ParameterValue;
+use crate::domain::common::errors::HubError;
 use crate::engine::dispatch::params::*;
 use crate::engine::experience::runner::RunOutput;
 
-pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub(crate) fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<Option<RunOutput>, HubError> {
     match func {
-        "associated_legendre" => Ok(RunOutput::Scalar(phys::quantum::associated_legendre(
+        "associated_legendre" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::associated_legendre(
             get_i(p, "l")? as u32,
             get_i(p, "m")? as i32,
             get_f(p, "x")?,
         ))),
-        "bohr_radius" => Ok(RunOutput::Scalar(phys::quantum::bohr_radius())),
-        "clebsch_gordan" => Ok(RunOutput::Scalar(phys::quantum::clebsch_gordan(
+        "bohr_radius" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::bohr_radius())),
+        "clebsch_gordan" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::clebsch_gordan(
             get_f(p, "j1")?,
             get_f(p, "m1")?,
             get_f(p, "j2")?,
@@ -22,55 +22,55 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             get_f(p, "m")?,
         ))),
         "harmonic_oscillator_energy" => Ok(RunOutput::Scalar(
-            phys::quantum::harmonic_oscillator_energy(get_i(p, "n")? as u32, get_f(p, "omega")?),
+            crate::domain::physics::quantum::harmonic_oscillator_energy(get_i(p, "n")? as u32, get_f(p, "omega")?),
         )),
-        "harmonic_oscillator_wf" => Ok(RunOutput::Scalar(phys::quantum::harmonic_oscillator_wf(
+        "harmonic_oscillator_wf" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::harmonic_oscillator_wf(
             get_i(p, "n")? as u32,
             get_f(p, "x")?,
             get_f(p, "mass")?,
             get_f(p, "omega")?,
         ))),
-        "hydrogen_energy" => Ok(RunOutput::Scalar(phys::quantum::hydrogen_energy(
+        "hydrogen_energy" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::hydrogen_energy(
             get_i(p, "n")? as u32,
         ))),
-        "hydrogen_radial_r10" => Ok(RunOutput::Scalar(phys::quantum::hydrogen_radial_r10(
+        "hydrogen_radial_r10" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::hydrogen_radial_r10(
             get_f(p, "r")?,
         ))),
-        "hydrogen_radial_r20" => Ok(RunOutput::Scalar(phys::quantum::hydrogen_radial_r20(
+        "hydrogen_radial_r20" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::hydrogen_radial_r20(
             get_f(p, "r")?,
         ))),
-        "hydrogen_radial_r21" => Ok(RunOutput::Scalar(phys::quantum::hydrogen_radial_r21(
+        "hydrogen_radial_r21" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::hydrogen_radial_r21(
             get_f(p, "r")?,
         ))),
-        "infinite_well_energy" => Ok(RunOutput::Scalar(phys::quantum::infinite_well_energy(
+        "infinite_well_energy" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::infinite_well_energy(
             get_i(p, "n")? as u32,
             get_f(p, "length")?,
             get_f(p, "mass")?,
         ))),
-        "infinite_well_wf" => Ok(RunOutput::Scalar(phys::quantum::infinite_well_wf(
+        "infinite_well_wf" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::infinite_well_wf(
             get_i(p, "n")? as u32,
             get_f(p, "x")?,
             get_f(p, "length")?,
         ))),
-        "landau_levels" => Ok(RunOutput::Scalar(phys::quantum::landau_levels(
+        "landau_levels" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::landau_levels(
             get_i(p, "n")? as u32,
             get_f(p, "b_field")?,
             get_f(p, "mass")?,
             get_f(p, "charge")?,
         ))),
-        "spherical_harmonic_real" => Ok(RunOutput::Scalar(phys::quantum::spherical_harmonic_real(
+        "spherical_harmonic_real" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::spherical_harmonic_real(
             get_i(p, "l")? as u32,
             get_i(p, "m")? as i32,
             get_f(p, "theta")?,
             get_f(p, "phi")?,
         ))),
-        "tunneling_coefficient" => Ok(RunOutput::Scalar(phys::quantum::tunneling_coefficient(
+        "tunneling_coefficient" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::tunneling_coefficient(
             get_f(p, "energy")?,
             get_f(p, "v0")?,
             get_f(p, "width")?,
             get_f(p, "mass")?,
         ))),
-        "wigner_3j" => Ok(RunOutput::Scalar(phys::quantum::wigner_3j(
+        "wigner_3j" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::wigner_3j(
             get_f(p, "j1")?,
             get_f(p, "j2")?,
             get_f(p, "j3")?,
@@ -78,33 +78,33 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             get_f(p, "m2")?,
             get_f(p, "m3")?,
         ))),
-        "zeeman_splitting" => Ok(RunOutput::Scalar(phys::quantum::zeeman_splitting(
+        "zeeman_splitting" => Ok(RunOutput::Scalar(crate::domain::physics::quantum::zeeman_splitting(
             get_i(p, "m_l")? as i32,
             get_f(p, "b_field")?,
         ))),
         "angular_momentum_coupling" => {
-            let r = phys::quantum::angular_momentum_coupling(get_f(p, "j1")?, get_f(p, "j2")?);
+            let r = crate::domain::physics::quantum::angular_momentum_coupling(get_f(p, "j1")?, get_f(p, "j2")?);
             Ok(RunOutput::Matrix(
                 r.iter().map(|&(a, b, c)| vec![a, b, c]).collect(),
             ))
         }
         "expectation_momentum" => {
             let psi = get_cv(p, "psi")?;
-            Ok(RunOutput::Scalar(phys::quantum::expectation_momentum(
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::expectation_momentum(
                 &psi,
                 get_f(p, "dx")?,
             )))
         }
         "expectation_position" => {
             let psi = get_cv(p, "psi")?;
-            Ok(RunOutput::Scalar(phys::quantum::expectation_position(
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::expectation_position(
                 &psi,
                 get_v(p, "x")?,
                 get_f(p, "dx")?,
             )))
         }
         "gaussian_packet" => {
-            let r = phys::quantum::gaussian_packet(
+            let r = crate::domain::physics::quantum::gaussian_packet(
                 get_f(p, "x")?,
                 get_f(p, "x0")?,
                 get_f(p, "sigma")?,
@@ -115,18 +115,18 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         "inner_product" => {
             let psi = get_cv(p, "psi")?;
             let phi = get_cv(p, "phi")?;
-            let r = phys::quantum::inner_product(&psi, &phi, get_f(p, "dx")?);
+            let r = crate::domain::physics::quantum::inner_product(&psi, &phi, get_f(p, "dx")?);
             Ok(RunOutput::Complex(r.re, r.im))
         }
         "normalize_wavefunction" => {
             let mut psi = get_cv(p, "psi")?;
-            phys::quantum::normalize(&mut psi, get_f(p, "dx")?);
+            crate::domain::physics::quantum::normalize(&mut psi, get_f(p, "dx")?);
             Ok(RunOutput::ComplexVector(
                 psi.iter().map(|c| (c.re, c.im)).collect(),
             ))
         }
         "plane_wave" => {
-            let r = phys::quantum::plane_wave(
+            let r = crate::domain::physics::quantum::plane_wave(
                 get_f(p, "x")?,
                 get_f(p, "k")?,
                 get_f(p, "omega")?,
@@ -136,10 +136,10 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         }
         "probability_density" => {
             let psi = get_cv(p, "psi")?;
-            Ok(RunOutput::Vector(phys::quantum::probability_density(&psi)))
+            Ok(RunOutput::Vector(crate::domain::physics::quantum::probability_density(&psi)))
         }
         "spherical_harmonic" => {
-            let r = phys::quantum::spherical_harmonic(
+            let r = crate::domain::physics::quantum::spherical_harmonic(
                 get_i(p, "l")? as u32,
                 get_i(p, "m")? as i32,
                 get_f(p, "theta")?,
@@ -149,7 +149,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         }
         "time_evolve_split_step" => {
             let mut psi = get_cv(p, "psi")?;
-            phys::quantum::time_evolve_split_step(
+            crate::domain::physics::quantum::time_evolve_split_step(
                 &mut psi,
                 get_v(p, "v")?,
                 get_f(p, "dx")?,
@@ -164,12 +164,13 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         "transition_probability" => {
             let psi_i = get_cv(p, "psi_initial")?;
             let psi_f = get_cv(p, "psi_final")?;
-            Ok(RunOutput::Scalar(phys::quantum::transition_probability(
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::transition_probability(
                 &psi_i,
                 &psi_f,
                 get_f(p, "dx")?,
             )))
         }
-        _ => Err(HubError::InvalidInput(format!("unknown function: {func}"))),
+        _ => return Ok(None),
     }
+    .map(Some)
 }

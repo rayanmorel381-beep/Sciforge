@@ -1,16 +1,14 @@
-use crate::components::powertrain::{
+use sciforge_components::powertrain::{
     engines::thermals::assemblies::{bloc::Bloc, engine::Engine, fuel::Fuel},
-    powerpacks::{
-        driveline::{DrivelineSpec, EngineOrientation},
-        IcePowerpack,
-    },
-    transmissions::{
-        assemblies::{automatics::AutomaticGearbox, manuals::ManualGearbox, sequentials::SequentialGearbox},
-        clutches::{Clutch, DryCutch},
-        drivelines::hubs::WheelBoltPattern,
-        drivingwheels::rear::{Rwd, Independent},
-    },
 };
+use crate::cars::blocs::powerpacks::{
+    driveline::{DrivelineSpec, EngineOrientation},
+    IcePowerpack,
+};
+use crate::cars::blocs::gearboxes::{AutomaticGearbox, ManualGearbox, SequentialGearbox};
+use crate::cars::blocs::clutches::{Clutch, DryCutch};
+use crate::cars::blocs::drivelines::hubs::WheelBoltPattern;
+use crate::cars::blocs::drivingwheels::{DriveLayout, rear::{Rwd, Independent}};
 use crate::cars::blocs::engines::gazolines::{
     v8::{turbo as gaz_v8_bt, supercharged as gaz_v8_bsc},
     v10::{turbo as gaz_v10_bt, supercharged as gaz_v10_bsc},
@@ -41,7 +39,7 @@ fn rwd_independent_lsd_spec(input_torque_nm: f64, max_input_speed_rpm: f64) -> D
     DrivelineSpec {
         engine_orientation: EngineOrientation::Longitudinal,
         motorpropulsor_position: 1.15,
-        layout: crate::components::powertrain::transmissions::drivingwheels::DriveLayout::Rwd(
+        layout: DriveLayout::Rwd(
             Rwd::Independent(Independent::with_lsd(input_torque_nm))
         ),
         input_torque_nm,

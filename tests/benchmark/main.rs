@@ -1,8 +1,8 @@
-use sciforge_hub::benchmark::decode::decode;
-use sciforge_hub::benchmark::encode::{encode, encoded_size};
-use sciforge_hub::benchmark::engine::bench;
-use sciforge_hub::benchmark::export::{Entry, export};
-use sciforge_hub::benchmark::report::{
+use sciforge_benchmark::decode::decode;
+use sciforge_benchmark::encode::{encode, encoded_size};
+use sciforge_benchmark::engine::bench;
+use sciforge_benchmark::export::{Entry, export};
+use sciforge_benchmark::report::{
     generate, generate_csv, generate_json, generate_toml, generate_yaml,
 };
 use std::fs;

@@ -1,11 +1,9 @@
-use sciforge_hub::benchmark::engine::BenchmarkMetrics;
-use sciforge_hub::benchmark::engine::bench;
-use sciforge_hub::benchmark::export::{Entry, export};
+use sciforge_benchmark::engine::BenchmarkMetrics;
+use sciforge_benchmark::engine::bench;
+use sciforge_benchmark::export::{Entry, export};
 use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicU64, Ordering};
 use std::thread;
 use std::time::Instant;
 
@@ -25,8 +23,8 @@ fn stress_output_dir() -> PathBuf {
     dir
 }
 
-fn reset_stress_output_dir() -> PathBuf {
-    let dir = stress_output_dir();
+fn reset_stress_output_dir(suite: &str) -> PathBuf {
+    let dir = stress_output_dir().join(suite);
     if dir.exists() {
         fs::remove_dir_all(&dir).expect("failed to reset output/stress directory");
     }
@@ -260,12 +258,11 @@ fn stress_noise() {
     let worker_count = logical_cores.saturating_mul(2).max(2);
     let rounds_per_worker: u64 = 1_000_000;
 
-    let checksum = Arc::new(AtomicU64::new(0));
+    let mut checksum = 0u64;
     let start = Instant::now();
 
     let mut handles = Vec::with_capacity(worker_count);
     for worker_id in 0..worker_count {
-        let checksum = Arc::clone(&checksum);
         handles.push(thread::spawn(move || {
             let mut seed = 0x9E3779B97F4A7C15_u64
                 ^ ((worker_id as u64 + 1).wrapping_mul(0xA24BAED4963EE407_u64));
@@ -284,14 +281,14 @@ fn stress_noise() {
                 local_hash ^= seed.wrapping_mul((acc.to_bits() >> 1) ^ i.rotate_left(17));
             }
 
-            checksum.fetch_xor(local_hash, Ordering::Relaxed);
-            acc
+            (acc, local_hash)
         }));
     }
 
     let mut finite_count = 0usize;
     for h in handles {
-        let result = h.join().expect("worker thread panicked");
+        let (result, local_hash) = h.join().expect("worker thread panicked");
+        checksum ^= local_hash;
         if result.is_finite() {
             finite_count += 1;
         }
@@ -321,7 +318,7 @@ fn stress_noise() {
         total_rounds,
         elapsed.as_millis(),
         rounds_per_sec,
-        checksum.load(Ordering::Relaxed),
+        checksum,
         bench_metrics.avg_time_ns,
         bench_metrics.iterations_per_sec,
     );
@@ -351,7 +348,7 @@ fn stress_noise() {
         worker_count,
         rounds_per_worker,
         total_rounds,
-        checksum.load(Ordering::Relaxed),
+        checksum,
         rounds_per_sec,
     );
     let bench_result = String::from("bench(stress_noise_pipeline)");
@@ -386,11 +383,11 @@ fn stress_noise() {
             grid_col: Some(2),
         },
     ];
-    export("Stress Noise", &noise_entries, &reset_stress_output_dir())
+    export("Stress Noise", &noise_entries, &reset_stress_output_dir("noise"))
         .expect("failed to export stress report");
 
     assert_eq!(finite_count, worker_count);
-    assert!(checksum.load(Ordering::Relaxed) != 0);
+    assert!(checksum != 0);
     assert!(elapsed_secs > 0.0);
     assert!(rounds_per_sec > 10_000.0);
     assert!(bench_metrics.avg_time_ns > 0.0);
@@ -516,7 +513,7 @@ fn stress_global() {
         saturation_factor
     ));
     elapsed_ms_vals.push(total_elapsed_ms as u64);
-    avg_ns_vals.push(avg_job_elapsed_ms as f64 * 1_000_000.0);
+    avg_ns_vals.push(avg_job_elapsed_ms * 1_000_000.0);
     ips_vals.push(if total_elapsed_ms > 0 {
         1000.0 / total_elapsed_ms as f64
     } else {
@@ -663,7 +660,7 @@ fn stress_global() {
         })
         .collect();
 
-    export("Stress Global", &entries, &reset_stress_output_dir())
+    export("Stress Global", &entries, &reset_stress_output_dir("global"))
         .expect("failed to export stress report");
 
     assert_eq!(successful_jobs, total_jobs);

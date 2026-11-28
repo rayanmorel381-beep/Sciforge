@@ -3,16 +3,8 @@
 //! Parses a `(domain, function, params)` triplet, builds an
 //! [`Experiment`], runs it through the engine, and formats the output.
 
-#[cfg(any(
-    feature = "maths",
-    feature = "physics",
-    feature = "chemistry",
-    feature = "biology",
-    feature = "astronomy",
-    feature = "geology",
-    feature = "meteorology",
-))]
-mod formatter;
+pub(crate) mod formatter;
+use super::json::quote;
 #[cfg(any(
     feature = "maths",
     feature = "physics",
@@ -52,7 +44,12 @@ pub fn route(domain: &str, function: &str, raw_params: &[&str]) -> String {
         "geology" | "geo" => DomainType::Geology,
         #[cfg(feature = "meteorology")]
         "meteorology" | "meteo" => DomainType::Meteorology,
-        _ => return format!(r#"{{"error":"unknown or disabled domain: {domain}"}}"#),
+        _ => {
+            return format!(
+                r#"{{"error":{}}}"#,
+                quote(&format!("unknown or disabled domain: {domain}"))
+            );
+        }
     };
     let experiment = Experiment {
         domain: domain_type,
@@ -79,5 +76,10 @@ pub fn route(domain: &str, function: &str, raw_params: &[&str]) -> String {
     feature = "meteorology",
 )))]
 pub fn route(domain: &str, _function: &str, _raw_params: &[&str]) -> String {
-    format!(r#"{{"error":"no domain features enabled, cannot route domain: {domain}"}}"#)
+    format!(
+        r#"{{"error":{}}}"#,
+        quote(&format!(
+            "no domain features enabled, cannot route domain: {domain}"
+        ))
+    )
 }

@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod benzyl_alcohol;
 pub mod butan_1_ol;
 pub mod butan_2_ol;
@@ -15,6 +13,9 @@ pub mod propan_1_ol;
 pub mod propan_2_ol;
 pub mod propylene_glycol;
 pub mod tert_butanol;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

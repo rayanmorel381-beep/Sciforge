@@ -291,13 +291,57 @@ pub fn preconditioned_cg(
 }
 
 pub fn gmres(a: &SparseMatrix, b: &[f64], tol: f64, max_iter: usize, restart: usize) -> Vec<f64> {
+    gmres_operator(b, tol, max_iter, restart, |x| a.mul_vec(x), |x| x.to_vec())
+        .map(|r| r.solution)
+        .unwrap_or_else(|_| vec![f64::NAN; b.len()])
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum StopReason {
+    Converged,
+    IterationLimit,
+    Breakdown,
+}
+pub struct GmresReport {
+    pub solution: Vec<f64>,
+    pub iterations: usize,
+    pub residual_norm: f64,
+    pub status: StopReason,
+}
+/// Restarted left-preconditioned GMRES. Convergence uses the true absolute residual.
+pub fn gmres_operator(
+    b: &[f64],
+    tol: f64,
+    max_iter: usize,
+    restart: usize,
+    apply: impl Fn(&[f64]) -> Vec<f64>,
+    precondition: impl Fn(&[f64]) -> Vec<f64>,
+) -> Result<GmresReport, &'static str> {
     let n = b.len();
     let mut x = vec![0.0; n];
-    for _ in 0..max_iter / restart.max(1) {
-        let ax = a.mul_vec(&x);
-        let r: Vec<f64> = (0..n).map(|i| b[i] - ax[i]).collect();
-        let beta = r.iter().map(|v| v * v).sum::<f64>().sqrt();
-        if beta < tol {
+    let mut iterations = 0;
+    let norm = |v: &[f64]| v.iter().fold(0.0_f64, |n, x| n.hypot(*x));
+    let residual = |x: &[f64]| {
+        let ax = apply(x);
+        (ax.len() == n).then(|| b.iter().zip(ax).map(|(y, z)| y - z).collect::<Vec<f64>>())
+    };
+    let mut status = StopReason::IterationLimit;
+    if restart == 0 || !tol.is_finite() || tol < 0.0 || b.iter().any(|v| !v.is_finite()) {
+        return Err("invalid GMRES parameters");
+    }
+    while iterations < max_iter {
+        let restart = restart.min(max_iter - iterations).min(n.max(1));
+        let raw = residual(&x).ok_or("operator shape")?;
+        if norm(&raw) <= tol {
+            break;
+        }
+        let r = precondition(&raw);
+        if r.len() != n {
+            return Err("preconditioner shape");
+        }
+        let beta = norm(&r);
+        if !beta.is_finite() || beta == 0.0 {
+            status = StopReason::Breakdown;
             break;
         }
         let mut v = vec![vec![0.0; n]; restart + 1];
@@ -312,7 +356,15 @@ pub fn gmres(a: &SparseMatrix, b: &[f64], tol: f64, max_iter: usize, restart: us
         let mut k = 0;
         for j in 0..restart {
             k = j + 1;
-            let w = a.mul_vec(&v[j]);
+            let av = apply(&v[j]);
+            if av.len() != n {
+                return Err("operator shape");
+            }
+            let w = precondition(&av);
+            if w.len() != n {
+                return Err("preconditioner shape");
+            }
+            iterations += 1;
             let mut wk = w;
             for i in 0..=j {
                 h[i][j] = (0..n).map(|l| wk[l] * v[i][l]).sum();
@@ -321,23 +373,28 @@ pub fn gmres(a: &SparseMatrix, b: &[f64], tol: f64, max_iter: usize, restart: us
                 }
             }
             h[j + 1][j] = wk.iter().map(|v| v * v).sum::<f64>().sqrt();
-            if h[j + 1][j].abs() < 1e-30 {
-                break;
+            let exhausted = h[j + 1][j] == 0.0;
+            if !exhausted {
+                v[j + 1] = wk.iter().map(|v| v / h[j + 1][j]).collect();
             }
-            v[j + 1] = wk.iter().map(|v| v / h[j + 1][j]).collect();
             for i in 0..j {
                 let temp = cs[i] * h[i][j] + sn[i] * h[i + 1][j];
                 h[i + 1][j] = -sn[i] * h[i][j] + cs[i] * h[i + 1][j];
                 h[i][j] = temp;
             }
-            let rr = (h[j][j] * h[j][j] + h[j + 1][j] * h[j + 1][j]).sqrt();
+            let rr = h[j][j].hypot(h[j + 1][j]);
+            if rr == 0.0 || !rr.is_finite() {
+                k = j;
+                status = StopReason::Breakdown;
+                break;
+            }
             cs[j] = h[j][j] / rr;
             sn[j] = h[j + 1][j] / rr;
             h[j][j] = rr;
             h[j + 1][j] = 0.0;
             g[j + 1] = -sn[j] * g[j];
             g[j] *= cs[j];
-            if g[j + 1].abs() < tol {
+            if exhausted || g[j + 1].abs() <= tol {
                 k = j + 1;
                 break;
             }
@@ -355,11 +412,18 @@ pub fn gmres(a: &SparseMatrix, b: &[f64], tol: f64, max_iter: usize, restart: us
                 *xi += y[j] * v[j][i];
             }
         }
-        let ax2 = a.mul_vec(&x);
-        let res: f64 = (0..n).map(|i| (b[i] - ax2[i]).powi(2)).sum::<f64>().sqrt();
-        if res < tol {
+        if status == StopReason::Breakdown {
             break;
         }
     }
-    x
+    let residual_norm = norm(&residual(&x).ok_or("operator shape")?);
+    if residual_norm <= tol {
+        status = StopReason::Converged;
+    }
+    Ok(GmresReport {
+        solution: x,
+        iterations,
+        residual_norm,
+        status,
+    })
 }

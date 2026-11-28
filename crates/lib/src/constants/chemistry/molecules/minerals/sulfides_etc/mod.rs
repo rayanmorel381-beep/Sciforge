@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod apatite;
 pub mod barite;
 pub mod chalcocite;
@@ -14,6 +12,9 @@ pub mod pyrite;
 pub mod realgar;
 pub mod sphalerite;
 pub mod vivianite;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

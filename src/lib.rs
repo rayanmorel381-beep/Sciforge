@@ -18,3 +18,6 @@ pub use sciforge_components;
 
 #[cfg(feature = "heavy")]
 pub use sciforge_heavy;
+
+#[cfg(feature = "rail")]
+pub use sciforge_rail;

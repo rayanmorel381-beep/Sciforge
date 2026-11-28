@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn bayes_update(prior: &[f64], likelihood: &[f64]) -> Vec<f64> {
     let unnorm: Vec<f64> = prior
         .iter()
@@ -8,10 +10,14 @@ pub fn bayes_update(prior: &[f64], likelihood: &[f64]) -> Vec<f64> {
     unnorm.iter().map(|x| x / total).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn log_posterior(log_prior: f64, log_likelihood: f64) -> f64 {
     log_prior + log_likelihood
 }
 
+#[inline]
+#[must_use]
 pub fn maximum_a_posteriori(log_priors: &[f64], log_likelihoods: &[f64]) -> usize {
     log_priors
         .iter()
@@ -24,6 +30,8 @@ pub fn maximum_a_posteriori(log_priors: &[f64], log_likelihoods: &[f64]) -> usiz
         .0
 }
 
+#[inline]
+#[must_use]
 pub fn credible_interval(samples: &[f64], alpha: f64) -> (f64, f64) {
     let mut sorted = samples.to_vec();
     sorted.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
@@ -33,6 +41,8 @@ pub fn credible_interval(samples: &[f64], alpha: f64) -> (f64, f64) {
     (sorted[lo.min(n - 1)], sorted[hi.min(n - 1)])
 }
 
+#[inline]
+#[must_use]
 pub fn metropolis_hastings(
     log_target: fn(f64) -> f64,
     init: f64,
@@ -64,6 +74,8 @@ pub fn metropolis_hastings(
     samples
 }
 
+#[inline]
+#[must_use]
 pub fn normal_log_likelihood(data: &[f64], mu: f64, sigma: f64) -> f64 {
     let n = data.len() as f64;
     let s2 = sigma * sigma;
@@ -71,10 +83,14 @@ pub fn normal_log_likelihood(data: &[f64], mu: f64, sigma: f64) -> f64 {
         - data.iter().map(|x| (x - mu).powi(2)).sum::<f64>() / (2.0 * s2)
 }
 
+#[inline]
+#[must_use]
 pub fn posterior_mean(samples: &[f64]) -> f64 {
     samples.iter().sum::<f64>() / samples.len() as f64
 }
 
+#[inline]
+#[must_use]
 pub fn posterior_variance(samples: &[f64]) -> f64 {
     let mean = posterior_mean(samples);
     samples.iter().map(|x| (x - mean).powi(2)).sum::<f64>() / (samples.len() - 1) as f64

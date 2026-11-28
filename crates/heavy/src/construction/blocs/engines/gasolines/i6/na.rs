@@ -1,0 +1,27 @@
+use crate::components::powertrain::engines::thermals::assemblies::{aspiration::Aspiration, bloc::Bloc, layout::Layout};
+use crate::components::powertrain::engines::thermals::parts::culasses::Culasse;
+
+const L: Layout = Layout::Inline;
+const N: u8 = 6;
+
+fn make(cc_val: u32, bore: f64, stroke: f64, variant: &'static str, cr: f64) -> Bloc {
+    Bloc {
+        layout: L, cylinders: N,
+        displacement_cc: cc_val, bore_mm: bore, stroke_mm: stroke,
+        aspiration: Aspiration::Na, variant,
+        compression_ratio: cr, max_boost_bar: 0.0,
+        conrod_ratio_lambda: 0.3,
+        design_safety_factor: 2.5,
+        head_variants: vec![Culasse::sohc_2v_1p_pre_chamber(N), Culasse::dohc_4v_1p_bowl(N)],
+    }
+}
+
+pub fn i6_3_2_std_g(bore: f64, stroke: f64) -> Bloc { make(3200, bore, stroke, "STD_g", 10.0) }
+pub fn i6_3_5_std_g(bore: f64, stroke: f64) -> Bloc { make(3500, bore, stroke, "STD_g", 10.0) }
+
+pub fn all() -> Vec<Bloc> {
+    vec![
+        i6_3_2_std_g(93.0, 90.0),
+        i6_3_5_std_g(98.0, 95.5),
+    ]
+}

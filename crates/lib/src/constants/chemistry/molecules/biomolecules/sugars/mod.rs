@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod amylose;
 pub mod arabinose;
 pub mod cellobiose;
@@ -20,6 +18,9 @@ pub mod starch;
 pub mod sucrose;
 pub mod trehalose;
 pub mod xylose;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

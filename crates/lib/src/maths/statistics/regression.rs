@@ -1,5 +1,7 @@
 use super::descriptive::{mean, sample_variance};
 
+#[inline]
+#[must_use]
 pub fn linear_regression(x: &[f64], y: &[f64]) -> (f64, f64) {
     let n = x.len() as f64;
     let sx: f64 = x.iter().sum();
@@ -11,6 +13,8 @@ pub fn linear_regression(x: &[f64], y: &[f64]) -> (f64, f64) {
     (slope, intercept)
 }
 
+#[inline]
+#[must_use]
 pub fn standard_error_slope(x: &[f64], y: &[f64]) -> f64 {
     let (slope, intercept) = linear_regression(x, y);
     let n = x.len() as f64;
@@ -24,6 +28,8 @@ pub fn standard_error_slope(x: &[f64], y: &[f64]) -> f64 {
     (residual_var / ((n - 1.0) * x_var)).sqrt()
 }
 
+#[inline]
+#[must_use]
 pub fn r_squared(x: &[f64], y: &[f64]) -> f64 {
     let (slope, intercept) = linear_regression(x, y);
     let my = mean(y);
@@ -36,6 +42,8 @@ pub fn r_squared(x: &[f64], y: &[f64]) -> f64 {
     1.0 - ss_res / ss_tot
 }
 
+#[inline]
+#[must_use]
 pub fn polynomial_regression(x: &[f64], y: &[f64], degree: usize) -> Vec<f64> {
     let n = degree + 1;
     let m = x.len();
@@ -94,12 +102,16 @@ pub fn polynomial_regression(x: &[f64], y: &[f64], degree: usize) -> Vec<f64> {
     (0..n).map(|i| aug[i][n]).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn exponential_regression(x: &[f64], y: &[f64]) -> (f64, f64) {
     let ln_y: Vec<f64> = y.iter().map(|yi| yi.ln()).collect();
     let (slope, intercept) = linear_regression(x, &ln_y);
     (intercept.exp(), slope)
 }
 
+#[inline]
+#[must_use]
 pub fn multiple_linear_regression(x_matrix: &[Vec<f64>], y: &[f64]) -> Vec<f64> {
     let m = y.len();
     let n = x_matrix[0].len() + 1;
@@ -152,11 +164,15 @@ pub fn multiple_linear_regression(x_matrix: &[Vec<f64>], y: &[f64]) -> Vec<f64> 
     (0..n).map(|i| aug[i][n]).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn logarithmic_regression(x: &[f64], y: &[f64]) -> (f64, f64) {
     let ln_x: Vec<f64> = x.iter().map(|xi| xi.ln()).collect();
     linear_regression(&ln_x, y)
 }
 
+#[inline]
+#[must_use]
 pub fn power_regression(x: &[f64], y: &[f64]) -> (f64, f64) {
     let ln_x: Vec<f64> = x.iter().map(|xi| xi.ln()).collect();
     let ln_y: Vec<f64> = y.iter().map(|yi| yi.ln()).collect();
@@ -164,12 +180,16 @@ pub fn power_regression(x: &[f64], y: &[f64]) -> (f64, f64) {
     (intercept.exp(), slope)
 }
 
+#[inline]
+#[must_use]
 pub fn adjusted_r_squared(x: &[f64], y: &[f64], p: usize) -> f64 {
     let r2 = r_squared(x, y);
     let n = x.len() as f64;
     1.0 - (1.0 - r2) * (n - 1.0) / (n - p as f64 - 1.0)
 }
 
+#[inline]
+#[must_use]
 pub fn residuals(x: &[f64], y: &[f64]) -> Vec<f64> {
     let (slope, intercept) = linear_regression(x, y);
     x.iter()
@@ -178,18 +198,26 @@ pub fn residuals(x: &[f64], y: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn sum_of_squared_residuals(x: &[f64], y: &[f64]) -> f64 {
     residuals(x, y).iter().map(|r| r * r).sum()
 }
 
+#[inline]
+#[must_use]
 pub fn mean_squared_error(x: &[f64], y: &[f64]) -> f64 {
     sum_of_squared_residuals(x, y) / x.len() as f64
 }
 
+#[inline]
+#[must_use]
 pub fn root_mean_squared_error(x: &[f64], y: &[f64]) -> f64 {
     mean_squared_error(x, y).sqrt()
 }
 
+#[inline]
+#[must_use]
 pub fn durbin_watson(x: &[f64], y: &[f64]) -> f64 {
     let res = residuals(x, y);
     let n = res.len();
@@ -204,6 +232,8 @@ pub fn durbin_watson(x: &[f64], y: &[f64]) -> f64 {
     num / den
 }
 
+#[inline]
+#[must_use]
 pub fn leverage_hat(x: &[f64]) -> Vec<f64> {
     let n = x.len();
     let mx = mean(x);
@@ -213,6 +243,8 @@ pub fn leverage_hat(x: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn cook_distance(x: &[f64], y: &[f64]) -> Vec<f64> {
     let res = residuals(x, y);
     let h = leverage_hat(x);
@@ -224,16 +256,22 @@ pub fn cook_distance(x: &[f64], y: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn aic(n: usize, k: usize, ssr: f64) -> f64 {
     let nf = n as f64;
     nf * (ssr / nf).ln() + 2.0 * k as f64
 }
 
+#[inline]
+#[must_use]
 pub fn bic(n: usize, k: usize, ssr: f64) -> f64 {
     let nf = n as f64;
     nf * (ssr / nf).ln() + k as f64 * nf.ln()
 }
 
+#[inline]
+#[must_use]
 pub fn ridge_regression(x_matrix: &[Vec<f64>], y: &[f64], lambda: f64) -> Vec<f64> {
     let m = y.len();
     let n = x_matrix[0].len() + 1;

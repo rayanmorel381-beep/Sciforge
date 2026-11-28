@@ -1,10 +1,11 @@
-use super::super::Molecule;
-
 pub mod aluminum_oxide;
 pub mod iron_oxide;
 pub mod magnesium_oxide;
 pub mod silicon_dioxide;
 pub mod titanium_dioxide;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

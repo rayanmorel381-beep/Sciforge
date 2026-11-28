@@ -1,8 +1,9 @@
-use super::Fuel;
-
 pub mod biodiesel_b100;
 pub mod biogas;
 pub mod ethanol_e85;
+
+use super::Fuel;
+
 
 pub fn all() -> Vec<Fuel> {
     vec![

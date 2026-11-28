@@ -1,23 +1,24 @@
-use crate::cars::blocs::{
-    Bloc, Engine, Fuel,
-    DrivelineSpec, EngineOrientation,
+use sciforge_components::powertrain::{
+    engines::thermals::assemblies::{bloc::Bloc, engine::Engine, fuel::Fuel},
+};
+use crate::cars::blocs::powerpacks::{
+    driveline::{DrivelineSpec, EngineOrientation},
     IcePowerpack,
-    Cvt,
-    WheelBoltPattern,
-    Fwd, Longitudinal, Transverse,
-    DriveLayout,
-    engines::{
-        gazolines::{
-            i3::{na as gaz_i3_na, turbo as gaz_i3_turbo},
-            i4::{na as gaz_i4_na, turbo as gaz_i4_turbo},
-            i5::{na as gaz_i5_na, turbo as gaz_i5_turbo},
-            v6::{na as gaz_v6_na, turbo as gaz_v6_turbo},
-            v8::{na as gaz_v8_na, turbo as gaz_v8_turbo},
-        },
-        diesels::{
-            v6::turbo as diesel_v6_turbo,
-            v8::turbo as diesel_v8_turbo,
-        },
+};
+use crate::cars::blocs::gearboxes::Cvt;
+use crate::cars::blocs::drivelines::hubs::WheelBoltPattern;
+use crate::cars::blocs::drivingwheels::{Fwd, Longitudinal, Transverse, DriveLayout};
+use crate::cars::blocs::engines::{
+    gazolines::{
+        i3::{na as gaz_i3_na, turbo as gaz_i3_turbo},
+        i4::{na as gaz_i4_na, turbo as gaz_i4_turbo},
+        i5::{na as gaz_i5_na, turbo as gaz_i5_turbo},
+        v6::{na as gaz_v6_na, turbo as gaz_v6_turbo},
+        v8::{na as gaz_v8_na, turbo as gaz_v8_turbo},
+    },
+    diesels::{
+        v6::turbo as diesel_v6_turbo,
+        v8::turbo as diesel_v8_turbo,
     },
 };
 

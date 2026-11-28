@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod alpha_tocopherol;
 pub mod ascorbic_acid;
 pub mod biotin;
@@ -13,6 +11,9 @@ pub mod pyridoxine;
 pub mod retinol;
 pub mod riboflavin;
 pub mod thiamine;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

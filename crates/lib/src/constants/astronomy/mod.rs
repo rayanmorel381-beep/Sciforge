@@ -1,8 +1,8 @@
-mod astro;
-mod astrophysics;
-mod darkmatter;
-mod galactic;
-mod stellar;
+pub mod astro;
+pub mod astrophysics;
+pub mod darkmatter;
+pub mod galactic;
+pub mod stellar;
 
 pub use astro::*;
 pub use astrophysics::*;

@@ -21,3 +21,6 @@ pub mod utils;
 pub mod validation;
 /// Chart generation: line, scatter, bar, histogram, heatmap (SVG output).
 pub mod visualization;
+
+#[cfg(feature = "dataset")]
+pub mod repository;

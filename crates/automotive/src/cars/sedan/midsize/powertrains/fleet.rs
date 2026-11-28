@@ -1,23 +1,27 @@
-use crate::cars::blocs::{
-    BatteryPack, CellFormat, EMotor, Inverter,
-    Bloc, Engine, Fuel,
-    DrivelineSpec, EngineOrientation,
-    assemble_hev, HevPosition, HevPowerpack, HevSpec,
-    IcePowerpack,
-    AutomaticGearbox, ManualGearbox, RobotizedManual, with_latency,
-    Clutch, DryCutch,
-    WheelBoltPattern,
-    Fwd, Longitudinal, Transverse,
-    DriveLayout,
+use sciforge_components::powertrain::{
     engines::{
-        gazolines::{
-            i4::turbo as gaz_i4_turbo,
-            i5::turbo as gaz_i5_turbo,
-            i6::{turbo as gaz_i6_turbo, supercharged as gaz_i6_sc},
-            v6::turbo as gaz_v6_turbo,
-        },
-        diesels::v6::turbo as diesel_v6_turbo,
+        electrics::{BatteryPack, CellFormat, EMotor, Inverter},
+        thermals::assemblies::{bloc::Bloc, engine::Engine, fuel::Fuel},
     },
+};
+use crate::cars::blocs::powerpacks::{
+    driveline::{DrivelineSpec, EngineOrientation},
+    hev::{assemble as assemble_hev, HevPosition, HevPowerpack, HevSpec},
+    IcePowerpack,
+};
+use crate::cars::blocs::gearboxes::{AutomaticGearbox, ManualGearbox, RobotizedManual};
+use sciforge_components::powertrain::transmissions::assemblies::robotized::with_latency;
+use crate::cars::blocs::clutches::{Clutch, DryCutch};
+use crate::cars::blocs::drivelines::hubs::WheelBoltPattern;
+use crate::cars::blocs::drivingwheels::{Fwd, Longitudinal, Transverse, DriveLayout};
+use crate::cars::blocs::engines::{
+    gazolines::{
+        i4::turbo as gaz_i4_turbo,
+        i5::turbo as gaz_i5_turbo,
+        i6::{turbo as gaz_i6_turbo, supercharged as gaz_i6_sc},
+        v6::turbo as gaz_v6_turbo,
+    },
+    diesels::v6::turbo as diesel_v6_turbo,
 };
 
 const FRONT_TRACK_MM: f64 = 1555.0;

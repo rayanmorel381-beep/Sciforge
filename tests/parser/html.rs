@@ -1,4 +1,4 @@
-use sciforge_hub::parser::html::{
+use sciforge_parser::html::{
     HtmlErrorKind, HtmlValue, parse_html, parse_html_with_max_depth, validate_html,
 };
 

@@ -1,10 +1,11 @@
-use super::super::Molecule;
-
 pub mod dimethyl_methylphosphonate;
 pub mod glyphosate;
 pub mod malathion;
-pub mod trimethyl_phosphate;
 pub mod triethyl_phosphate;
+pub mod trimethyl_phosphate;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

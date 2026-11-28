@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn normal_equations(a: &[Vec<f64>], b: &[f64]) -> Vec<f64> {
     let m = a.len();
     let n = if m > 0 { a[0].len() } else { 0 };
@@ -56,6 +58,8 @@ fn gauss_solve(a: &[Vec<f64>], b: &[f64]) -> Vec<f64> {
     x
 }
 
+#[inline]
+#[must_use]
 pub fn residual(a: &[Vec<f64>], x: &[f64], b: &[f64]) -> Vec<f64> {
     let m = a.len();
     let mut r = vec![0.0; m];
@@ -69,11 +73,15 @@ pub fn residual(a: &[Vec<f64>], x: &[f64], b: &[f64]) -> Vec<f64> {
     r
 }
 
+#[inline]
+#[must_use]
 pub fn residual_norm(a: &[Vec<f64>], x: &[f64], b: &[f64]) -> f64 {
     let r = residual(a, x, b);
     r.iter().map(|v| v * v).sum::<f64>().sqrt()
 }
 
+#[inline]
+#[must_use]
 pub fn r_squared(y_actual: &[f64], y_predicted: &[f64]) -> f64 {
     let mean = y_actual.iter().sum::<f64>() / y_actual.len() as f64;
     let ss_tot: f64 = y_actual.iter().map(|&y| (y - mean).powi(2)).sum();
@@ -85,6 +93,8 @@ pub fn r_squared(y_actual: &[f64], y_predicted: &[f64]) -> f64 {
     1.0 - ss_res / ss_tot.max(1e-30)
 }
 
+#[inline]
+#[must_use]
 pub fn polynomial_fit(x: &[f64], y: &[f64], degree: usize) -> Vec<f64> {
     let m = x.len();
     let n = degree + 1;
@@ -94,6 +104,8 @@ pub fn polynomial_fit(x: &[f64], y: &[f64], degree: usize) -> Vec<f64> {
     normal_equations(&a, y)
 }
 
+#[inline]
+#[must_use]
 pub fn weighted_least_squares(a: &[Vec<f64>], b: &[f64], w: &[f64]) -> Vec<f64> {
     let m = a.len();
     let n = if m > 0 { a[0].len() } else { 0 };
@@ -112,6 +124,8 @@ pub fn weighted_least_squares(a: &[Vec<f64>], b: &[f64], w: &[f64]) -> Vec<f64> 
     gauss_solve(&ata, &atb)
 }
 
+#[inline]
+#[must_use]
 pub fn tikhonov_regularization(a: &[Vec<f64>], b: &[f64], lambda: f64) -> Vec<f64> {
     let m = a.len();
     let n = if m > 0 { a[0].len() } else { 0 };
@@ -131,6 +145,8 @@ pub fn tikhonov_regularization(a: &[Vec<f64>], b: &[f64], lambda: f64) -> Vec<f6
     gauss_solve(&ata, &atb)
 }
 
+#[inline]
+#[must_use]
 pub fn total_least_squares(a: &[Vec<f64>], b: &[f64]) -> Vec<f64> {
     let m = a.len();
     let n = if m > 0 { a[0].len() } else { 0 };
@@ -221,6 +237,8 @@ fn gauss_solve_aug(a: &[Vec<f64>], b: &[f64]) -> Vec<f64> {
     x
 }
 
+#[inline]
+#[must_use]
 pub fn iteratively_reweighted_least_squares(
     a: &[Vec<f64>],
     b: &[f64],
@@ -262,6 +280,8 @@ fn residual_vec(a: &[Vec<f64>], x: &[f64], b: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn lasso_coordinate_descent(
     a: &[Vec<f64>],
     b: &[f64],
@@ -315,6 +335,8 @@ fn soft_threshold(val: f64, lambda: f64) -> f64 {
     }
 }
 
+#[inline]
+#[must_use]
 pub fn elastic_net(
     a: &[Vec<f64>],
     b: &[f64],
@@ -360,6 +382,8 @@ pub fn elastic_net(
     x
 }
 
+#[inline]
+#[must_use]
 pub fn cross_validation_score(x: &[f64], y: &[f64], degree: usize, folds: usize) -> f64 {
     let m = x.len();
     let fold_size = m / folds.max(1);

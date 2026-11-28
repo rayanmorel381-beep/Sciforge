@@ -2,7 +2,8 @@
 name = "sciforge-hub"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+readme = "README.md"
+license-file = "LICENSE"
 description = "Central hub orchestrating Sciforge subsystems (api, engine, tools)."
 documentation.workspace = true
 homepage.workspace = true
@@ -13,7 +14,8 @@ path = "src/lib.rs"
 
 [features]
 default = []
-full = ["astronomy", "biology", "chemistry", "geology", "maths", "meteorology", "physics", "cross_domain"]
+dataset = ["sciforge-lib/dataset"]
+full = ["astronomy", "biology", "chemistry", "geology", "maths", "meteorology", "physics", "astrobiology", "astrochemistry", "astrophysics", "atmospheric_chemistry", "atmospheric_physics", "biochemistry", "biomathematics", "biophysics", "geochemistry", "geophysics", "mathematical_physics", "planetary_geology"]
 
 astronomy = ["sciforge-lib/astronomy"]
 biology = ["sciforge-lib/biology"]
@@ -22,9 +24,25 @@ geology = ["sciforge-lib/geology"]
 maths = ["sciforge-lib/maths"]
 meteorology = ["sciforge-lib/meteorology"]
 physics = ["sciforge-lib/physics", "maths"]
+astrobiology = ["cross_domain", "astronomy", "biology"]
+astrochemistry = ["cross_domain", "astronomy", "chemistry"]
+astrophysics = ["cross_domain", "astronomy", "physics"]
+atmospheric_chemistry = ["cross_domain", "meteorology", "chemistry"]
+atmospheric_physics = ["cross_domain", "meteorology", "physics"]
+biochemistry = ["cross_domain", "biology", "chemistry"]
+biomathematics = ["cross_domain", "biology", "maths"]
+biophysics = ["cross_domain", "biology", "physics"]
+geochemistry = ["cross_domain", "geology", "chemistry"]
+geophysics = ["cross_domain", "geology", "physics"]
+mathematical_physics = ["cross_domain", "maths", "physics"]
+planetary_geology = ["cross_domain", "astronomy", "geology"]
 cross_domain = []
 
 [dependencies]
 sciforge-lib = { workspace = true }
 sciforge-parser.workspace = true
 sciforge-benchmark.workspace = true
+
+[[example]]
+name = "replay_miniseed"
+required-features = ["geology"]

@@ -3,14 +3,16 @@
 //! [`Pipeline`] chains [`Stage`]s that each transform a `Vec<f64>`.
 //! Built-in stages include filtering, normalisation, and scaling.
 
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
+
+type StageTransform = Box<dyn Fn(Vec<f64>) -> Result<Vec<f64>, HubError>>;
 
 /// Named transformation stage.
 pub struct Stage {
     /// Stage identifier.
     pub name: String,
     /// Transformation closure.
-    pub transform: Box<dyn Fn(Vec<f64>) -> HubResult<Vec<f64>>>,
+    pub transform: StageTransform,
 }
 
 /// Sequential data transformation pipeline.
@@ -28,7 +30,7 @@ impl Pipeline {
     pub fn add_stage(
         mut self,
         name: &str,
-        transform: Box<dyn Fn(Vec<f64>) -> HubResult<Vec<f64>>>,
+        transform: StageTransform,
     ) -> Self {
         self.stages.push(Stage {
             name: name.to_string(),
@@ -38,7 +40,7 @@ impl Pipeline {
     }
 
     /// Runs all stages in order on the input vector.
-    pub fn execute(&self, input: Vec<f64>) -> HubResult<Vec<f64>> {
+    pub fn execute(&self, input: Vec<f64>) -> Result<Vec<f64>, HubError> {
         let mut data = input;
         for stage in &self.stages {
             data = (stage.transform)(data)
@@ -65,7 +67,7 @@ impl Default for Pipeline {
 }
 
 /// Stage that normalizes values to [0, 1].
-pub fn normalize_stage() -> Box<dyn Fn(Vec<f64>) -> HubResult<Vec<f64>>> {
+pub fn normalize_stage() -> StageTransform {
     Box::new(|data| {
         if data.is_empty() {
             return Err(HubError::EmptyData);
@@ -81,12 +83,12 @@ pub fn normalize_stage() -> Box<dyn Fn(Vec<f64>) -> HubResult<Vec<f64>>> {
 }
 
 /// Stage that scales all values by a constant factor.
-pub fn scale_stage(factor: f64) -> Box<dyn Fn(Vec<f64>) -> HubResult<Vec<f64>>> {
+pub fn scale_stage(factor: f64) -> StageTransform {
     Box::new(move |data| Ok(data.iter().map(|&v| v * factor).collect()))
 }
 
 /// Stage that keeps only positive values.
-pub fn filter_positive_stage() -> Box<dyn Fn(Vec<f64>) -> HubResult<Vec<f64>>> {
+pub fn filter_positive_stage() -> StageTransform {
     Box::new(|data| {
         let filtered: Vec<f64> = data.into_iter().filter(|&v| v > 0.0).collect();
         if filtered.is_empty() {

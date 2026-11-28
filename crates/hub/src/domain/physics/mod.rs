@@ -5,7 +5,6 @@
 //! particle physics, quantum mechanics, relativity, and thermodynamics.
 
 pub use sciforge_lib::physics::acoustics;
-pub use sciforge_lib::physics::biomechanics;
 pub use sciforge_lib::physics::electrodynamics;
 pub use sciforge_lib::physics::electronics;
 pub use sciforge_lib::physics::fluid_mechanics;

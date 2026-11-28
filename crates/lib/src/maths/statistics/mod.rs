@@ -1,8 +1,8 @@
-mod clustering;
-mod descriptive;
-mod distributions;
-mod hypothesis;
-mod regression;
+pub mod clustering;
+pub mod descriptive;
+pub mod distributions;
+pub mod hypothesis;
+pub mod regression;
 
 pub use clustering::*;
 pub use descriptive::*;

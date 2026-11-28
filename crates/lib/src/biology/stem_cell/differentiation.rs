@@ -30,7 +30,7 @@ pub fn lineage_progression(
 }
 
 pub fn multipotency_index(expressed_lineage_genes: &[f64]) -> f64 {
-    if expressed_lineage_genes.is_empty() {
+    if expressed_lineage_genes.len() <= 1 {
         return 0.0;
     }
     let total: f64 = expressed_lineage_genes.iter().sum();

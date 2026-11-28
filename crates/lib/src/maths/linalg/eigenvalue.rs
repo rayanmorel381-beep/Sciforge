@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn power_iteration(a: &[Vec<f64>], max_iter: usize, tol: f64) -> (f64, Vec<f64>) {
     let n = a.len();
     let mut v = vec![1.0 / (n as f64).sqrt(); n];
@@ -22,6 +24,8 @@ pub fn power_iteration(a: &[Vec<f64>], max_iter: usize, tol: f64) -> (f64, Vec<f
     (eigenvalue, v)
 }
 
+#[inline]
+#[must_use]
 pub fn rayleigh_quotient(a: &[Vec<f64>], v: &[f64]) -> f64 {
     let n = a.len();
     let mut av = vec![0.0; n];
@@ -35,6 +39,8 @@ pub fn rayleigh_quotient(a: &[Vec<f64>], v: &[f64]) -> f64 {
     num / den
 }
 
+#[inline]
+#[must_use]
 pub fn gershgorin_disks(a: &[Vec<f64>]) -> Vec<(f64, f64)> {
     let mut disks = Vec::with_capacity(a.len());
     for (i, ai) in a.iter().enumerate() {
@@ -50,14 +56,20 @@ pub fn gershgorin_disks(a: &[Vec<f64>]) -> Vec<(f64, f64)> {
     disks
 }
 
+#[inline]
+#[must_use]
 pub fn trace(a: &[Vec<f64>]) -> f64 {
     a.iter().enumerate().map(|(i, row)| row[i]).sum()
 }
 
+#[inline]
+#[must_use]
 pub fn spectral_radius(eigenvalues: &[f64]) -> f64 {
     eigenvalues.iter().map(|e| e.abs()).fold(0.0_f64, f64::max)
 }
 
+#[inline]
+#[must_use]
 pub fn condition_number(eigenvalues: &[f64]) -> f64 {
     let max = eigenvalues.iter().map(|e| e.abs()).fold(0.0_f64, f64::max);
     let min = eigenvalues
@@ -67,6 +79,8 @@ pub fn condition_number(eigenvalues: &[f64]) -> f64 {
     max / min.max(1e-30)
 }
 
+#[inline]
+#[must_use]
 pub fn inverse_iteration(a: &[Vec<f64>], sigma: f64, max_iter: usize, tol: f64) -> (f64, Vec<f64>) {
     let n = a.len();
     let mut shifted = vec![vec![0.0; n]; n];
@@ -132,6 +146,8 @@ fn solve_simple(a: &[Vec<f64>], b: &[f64]) -> Vec<f64> {
     x
 }
 
+#[inline]
+#[must_use]
 pub fn qr_algorithm(a: &[Vec<f64>], max_iter: usize, tol: f64) -> Vec<f64> {
     let n = a.len();
     let mut work = a.to_vec();
@@ -193,6 +209,8 @@ fn qr_decompose_internal(a: &[Vec<f64>]) -> (Vec<Vec<f64>>, Vec<Vec<f64>>) {
     (q, r)
 }
 
+#[inline]
+#[must_use]
 pub fn eigenvalues_symmetric_tridiag(
     diag: &[f64],
     off_diag: &[f64],
@@ -255,6 +273,8 @@ pub fn eigenvalues_symmetric_tridiag(
     d
 }
 
+#[inline]
+#[must_use]
 pub fn deflated_power_iteration(
     a: &[Vec<f64>],
     num_eigenvalues: usize,
@@ -276,6 +296,8 @@ pub fn deflated_power_iteration(
     results
 }
 
+#[inline]
+#[must_use]
 pub fn is_eigenvalue(a: &[Vec<f64>], lambda: f64, tol: f64) -> bool {
     let mut shifted = a.to_vec();
     for (i, si) in shifted.iter_mut().enumerate() {
@@ -317,6 +339,8 @@ fn det_abs(a: &[Vec<f64>]) -> f64 {
     d.abs()
 }
 
+#[inline]
+#[must_use]
 pub fn characteristic_polynomial_coeffs(a: &[Vec<f64>]) -> Vec<f64> {
     let n = a.len();
     let eigenvalues = qr_algorithm(a, 200, 1e-10);
@@ -334,6 +358,8 @@ pub fn characteristic_polynomial_coeffs(a: &[Vec<f64>]) -> Vec<f64> {
     coeffs
 }
 
+#[inline]
+#[must_use]
 pub fn matrix_exponential_diag(eigenvalues: &[f64], eigenvectors: &[Vec<f64>]) -> Vec<Vec<f64>> {
     let n = eigenvalues.len();
     let mut result = vec![vec![0.0; n]; n];

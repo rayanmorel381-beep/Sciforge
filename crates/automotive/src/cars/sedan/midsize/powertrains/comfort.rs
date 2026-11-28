@@ -1,29 +1,32 @@
-use crate::cars::blocs::{
-    BatteryPack, CellFormat, EMotor, Inverter,
-    Bloc, Engine, Fuel,
-    DrivelineSpec, EngineOrientation,
-    assemble_hev, HevPosition, HevPowerpack, HevSpec,
-    IcePowerpack,
-    AutomaticGearbox,
-    WheelBoltPattern,
-    Awd, FullTime,
-    DriveLayout,
+use sciforge_components::powertrain::{
     engines::{
-        gazolines::{
-            i6::{turbo as gaz_i6_turbo, supercharged as gaz_i6_sc},
-            v6::{turbo as gaz_v6_turbo, supercharged as gaz_v6_sc},
-            v8::{turbo as gaz_v8_turbo, supercharged as gaz_v8_sc},
-            vr6::{turbo as gaz_vr6_turbo, supercharged as gaz_vr6_sc},
-            vr8::{turbo as gaz_vr8_turbo, supercharged as gaz_vr8_sc},
-            w6::{turbo as gaz_w6_turbo, supercharged as gaz_w6_sc},
-            w8::{turbo as gaz_w8_turbo, supercharged as gaz_w8_sc},
-            w10::{turbo as gaz_w10_turbo, supercharged as gaz_w10_sc},
-            w12::{turbo as gaz_w12_turbo, supercharged as gaz_w12_sc},
-        },
-        diesels::{
-            v6::{turbo as diesel_v6_turbo, supercharged as diesel_v6_sc},
-            v8::{turbo as diesel_v8_turbo, supercharged as diesel_v8_sc},
-        },
+        electrics::{BatteryPack, CellFormat, EMotor, Inverter},
+        thermals::assemblies::{bloc::Bloc, engine::Engine, fuel::Fuel},
+    },
+};
+use crate::cars::blocs::powerpacks::{
+    driveline::{DrivelineSpec, EngineOrientation},
+    hev::{assemble as assemble_hev, HevPosition, HevPowerpack, HevSpec},
+    IcePowerpack,
+};
+use crate::cars::blocs::gearboxes::AutomaticGearbox;
+use crate::cars::blocs::drivelines::hubs::WheelBoltPattern;
+use crate::cars::blocs::drivingwheels::{Awd, FullTime, DriveLayout};
+use crate::cars::blocs::engines::{
+    gazolines::{
+        i6::{turbo as gaz_i6_turbo, supercharged as gaz_i6_sc},
+        v6::{turbo as gaz_v6_turbo, supercharged as gaz_v6_sc},
+        v8::{turbo as gaz_v8_turbo, supercharged as gaz_v8_sc},
+        vr6::{turbo as gaz_vr6_turbo, supercharged as gaz_vr6_sc},
+        vr8::{turbo as gaz_vr8_turbo, supercharged as gaz_vr8_sc},
+        w6::{turbo as gaz_w6_turbo, supercharged as gaz_w6_sc},
+        w8::{turbo as gaz_w8_turbo, supercharged as gaz_w8_sc},
+        w10::{turbo as gaz_w10_turbo, supercharged as gaz_w10_sc},
+        w12::{turbo as gaz_w12_turbo, supercharged as gaz_w12_sc},
+    },
+    diesels::{
+        v6::{turbo as diesel_v6_turbo, supercharged as diesel_v6_sc},
+        v8::{turbo as diesel_v8_turbo, supercharged as diesel_v8_sc},
     },
 };
 

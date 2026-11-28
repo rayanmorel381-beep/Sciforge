@@ -23,7 +23,7 @@ pub use crate::domain::meteorology;
 pub use crate::domain::physics;
 
 pub use crate::domain::common::constants;
-pub use crate::domain::common::errors::{HubError, HubResult};
+pub use crate::domain::common::errors::HubError;
 pub use crate::domain::common::units::{
     AngleUnit, EnergyUnit, LengthUnit, MassUnit, PressureUnit, TemperatureUnit, TimeUnit,
     angle_to_radian, convert_length, convert_mass, convert_time, energy_from_si, energy_to_si,

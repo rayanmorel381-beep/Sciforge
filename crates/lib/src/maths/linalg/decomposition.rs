@@ -1,3 +1,7 @@
+pub use crate::maths::linalg::pivoted::{back_substitution, forward_substitution, lu_decompose_partial_pivot};
+
+#[inline]
+#[must_use]
 pub fn lu_decompose(a: &[Vec<f64>]) -> (Vec<Vec<f64>>, Vec<Vec<f64>>) {
     let n = a.len();
     let mut l = vec![vec![0.0; n]; n];
@@ -25,38 +29,18 @@ pub fn lu_decompose(a: &[Vec<f64>]) -> (Vec<Vec<f64>>, Vec<Vec<f64>>) {
     (l, u)
 }
 
-pub fn forward_substitution(l: &[Vec<f64>], b: &[f64]) -> Vec<f64> {
-    let n = b.len();
-    let mut y = vec![0.0; n];
-    for i in 0..n {
-        let mut sum = 0.0;
-        for (&lij, &yj) in l[i][..i].iter().zip(&y[..i]) {
-            sum += lij * yj;
-        }
-        y[i] = (b[i] - sum) / l[i][i];
-    }
-    y
-}
 
-pub fn back_substitution(u: &[Vec<f64>], y: &[f64]) -> Vec<f64> {
-    let n = y.len();
-    let mut x = vec![0.0; n];
-    for i in (0..n).rev() {
-        let mut sum = 0.0;
-        for (&uij, &xj) in u[i][(i + 1)..].iter().zip(&x[(i + 1)..]) {
-            sum += uij * xj;
-        }
-        x[i] = (y[i] - sum) / u[i][i];
-    }
-    x
-}
 
+#[inline]
+#[must_use]
 pub fn lu_solve(a: &[Vec<f64>], b: &[f64]) -> Vec<f64> {
     let (l, u) = lu_decompose(a);
     let y = forward_substitution(&l, b);
     back_substitution(&u, &y)
 }
 
+#[inline]
+#[must_use]
 pub fn cholesky(a: &[Vec<f64>]) -> Vec<Vec<f64>> {
     let n = a.len();
     let mut l = vec![vec![0.0; n]; n];
@@ -76,6 +60,8 @@ pub fn cholesky(a: &[Vec<f64>]) -> Vec<Vec<f64>> {
     l
 }
 
+#[inline]
+#[must_use]
 pub fn determinant_lu(a: &[Vec<f64>]) -> f64 {
     let (_, u) = lu_decompose(a);
     let mut det = 1.0;
@@ -85,6 +71,8 @@ pub fn determinant_lu(a: &[Vec<f64>]) -> f64 {
     det
 }
 
+#[inline]
+#[must_use]
 pub fn matrix_inverse_lu(a: &[Vec<f64>]) -> Vec<Vec<f64>> {
     let n = a.len();
     let (l, u) = lu_decompose(a);
@@ -101,37 +89,9 @@ pub fn matrix_inverse_lu(a: &[Vec<f64>]) -> Vec<Vec<f64>> {
     inv
 }
 
-pub fn lu_decompose_partial_pivot(a: &[Vec<f64>]) -> (Vec<Vec<f64>>, Vec<Vec<f64>>, Vec<usize>) {
-    let n = a.len();
-    let mut work = a.to_vec();
-    let mut l = vec![vec![0.0; n]; n];
-    let mut perm: Vec<usize> = (0..n).collect();
-    for k in 0..n {
-        let mut max_row = k;
-        for i in (k + 1)..n {
-            if work[i][k].abs() > work[max_row][k].abs() {
-                max_row = i;
-            }
-        }
-        work.swap(k, max_row);
-        l.swap(k, max_row);
-        perm.swap(k, max_row);
-        l[k][k] = 1.0;
-        for i in (k + 1)..n {
-            if work[k][k].abs() < 1e-30 {
-                continue;
-            }
-            l[i][k] = work[i][k] / work[k][k];
-            let lik = l[i][k];
-            let (top, bot) = work.split_at_mut(i);
-            for (d, &s) in bot[0][k..n].iter_mut().zip(&top[k][k..n]) {
-                *d -= lik * s;
-            }
-        }
-    }
-    (l, work, perm)
-}
 
+#[inline]
+#[must_use]
 pub fn ldl_decompose(a: &[Vec<f64>]) -> (Vec<Vec<f64>>, Vec<f64>) {
     let n = a.len();
     let mut l = vec![vec![0.0; n]; n];
@@ -158,6 +118,8 @@ pub fn ldl_decompose(a: &[Vec<f64>]) -> (Vec<Vec<f64>>, Vec<f64>) {
     (l, d)
 }
 
+#[inline]
+#[must_use]
 pub fn cholesky_solve(a: &[Vec<f64>], b: &[f64]) -> Vec<f64> {
     let l = cholesky(a);
     let n = b.len();
@@ -180,6 +142,8 @@ pub fn cholesky_solve(a: &[Vec<f64>], b: &[f64]) -> Vec<f64> {
     x
 }
 
+#[inline]
+#[must_use]
 pub fn crout_decompose(a: &[Vec<f64>]) -> (Vec<Vec<f64>>, Vec<Vec<f64>>) {
     let n = a.len();
     let mut l = vec![vec![0.0; n]; n];
@@ -210,6 +174,8 @@ pub fn crout_decompose(a: &[Vec<f64>]) -> (Vec<Vec<f64>>, Vec<Vec<f64>>) {
     (l, u)
 }
 
+#[inline]
+#[must_use]
 pub fn determinant_cholesky(a: &[Vec<f64>]) -> f64 {
     let l = cholesky(a);
     let mut det = 1.0;
@@ -219,6 +185,8 @@ pub fn determinant_cholesky(a: &[Vec<f64>]) -> f64 {
     det
 }
 
+#[inline]
+#[must_use]
 pub fn schur_complement(m: &[Vec<f64>], k: usize) -> Vec<Vec<f64>> {
     let n = m.len();
     let p = n - k;
@@ -267,10 +235,14 @@ pub fn schur_complement(m: &[Vec<f64>], k: usize) -> Vec<Vec<f64>> {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn solve_triangular_lower(l: &[Vec<f64>], b: &[f64]) -> Vec<f64> {
     forward_substitution(l, b)
 }
 
+#[inline]
+#[must_use]
 pub fn solve_triangular_upper(u: &[Vec<f64>], b: &[f64]) -> Vec<f64> {
     back_substitution(u, b)
 }

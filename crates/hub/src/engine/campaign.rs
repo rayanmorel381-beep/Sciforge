@@ -3,9 +3,9 @@
 //! A [`Campaign`] groups ordered [`Step`]s, each wrapping an
 //! [`Experiment`], and collects their results in a [`CampaignResult`].
 
+use crate::domain::common::errors::HubError;
 use super::experience::experiment::Experiment;
 use super::experience::runner::{ExperimentRunner, RunOutput};
-use crate::domain::common::errors::HubResult;
 
 /// Single step in a campaign.
 pub struct Step {
@@ -86,7 +86,7 @@ impl Campaign {
     }
 
     /// Runs all steps sequentially and collects results.
-    pub fn run(&self, runner: &ExperimentRunner) -> HubResult<CampaignResult> {
+    pub fn run(&self, runner: &ExperimentRunner) -> Result<CampaignResult, HubError> {
         let mut results = Vec::with_capacity(self.steps.len());
         for step in &self.steps {
             let output = runner.run(&step.experiment)?;

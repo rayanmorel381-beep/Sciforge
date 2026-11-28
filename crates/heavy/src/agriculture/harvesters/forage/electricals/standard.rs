@@ -1,0 +1,25 @@
+use crate::components::electrical::{Alternator, Ecu, EcuRole, FuseBox, Starter, VehicleBattery};
+
+#[derive(Debug, Clone)]
+pub struct ElectricalKit {
+    pub battery: VehicleBattery,
+    pub alternator: Alternator,
+    pub starter: Starter,
+    pub fuse_box: FuseBox,
+    pub ecus: Vec<Ecu>,
+}
+
+pub fn entry() -> ElectricalKit {
+    ElectricalKit {
+        battery: VehicleBattery::heavy_duty_24v(150.0, 1000),
+        alternator: Alternator::heavy_duty(150),
+        starter: Starter::conventional(5.5),
+        fuse_box: FuseBox::standard(60),
+        ecus: vec![
+            Ecu::for_role(EcuRole::Ecm),
+            Ecu::for_role(EcuRole::Bcm),
+            Ecu::for_role(EcuRole::AbsEsc),
+            Ecu::for_role(EcuRole::InstrumentCluster),
+        ],
+    }
+}

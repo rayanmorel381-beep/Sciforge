@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod aluminum_hydroxide;
 pub mod ammonium_hydroxide;
 pub mod barium_hydroxide;
@@ -10,6 +8,9 @@ pub mod lithium_hydroxide;
 pub mod magnesium_hydroxide;
 pub mod potassium_hydroxide;
 pub mod sodium_hydroxide;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

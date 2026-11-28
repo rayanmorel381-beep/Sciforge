@@ -1,4 +1,4 @@
-use sciforge_hub::parser::json::{
+use sciforge_parser::json::{
     JsonErrorKind, JsonValue, parse_json, parse_json_with_max_depth, validate_json,
 };
 

@@ -21,3 +21,6 @@ pub mod maths;
 pub mod meteorology;
 #[cfg(feature = "physics")]
 pub mod physics;
+
+#[cfg(any(feature = "geology", feature = "meteorology"))]
+pub use sciforge_lib::maths::interpolation::spatial;

@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod alanine;
 pub mod arginine;
 pub mod asparagine;
@@ -28,6 +26,9 @@ pub mod threonine;
 pub mod tryptophan;
 pub mod tyrosine;
 pub mod valine;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

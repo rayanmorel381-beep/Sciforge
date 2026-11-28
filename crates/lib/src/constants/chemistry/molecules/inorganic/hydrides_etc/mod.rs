@@ -1,10 +1,10 @@
-use super::super::Molecule;
-
 pub mod aluminum_hydride;
+pub mod ammonia;
 pub mod borane;
 pub mod calcium_hydride;
 pub mod diborane;
 pub mod hydrogen_peroxide;
+pub mod hydrogen_sulfide;
 pub mod lithium_hydride;
 pub mod magnesium_hydride;
 pub mod potassium_ferricyanide;
@@ -12,9 +12,10 @@ pub mod potassium_hydride;
 pub mod potassium_superoxide;
 pub mod sodium_hydride;
 pub mod sodium_peroxide;
-pub mod ammonia;
-pub mod hydrogen_sulfide;
 pub mod sulfur_hexafluoride;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

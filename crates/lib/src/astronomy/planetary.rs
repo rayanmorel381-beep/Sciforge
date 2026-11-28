@@ -197,6 +197,7 @@ pub fn hill_sphere_atmospheric(planet_mass: f64, stellar_mass: f64, semi_major_a
     semi_major_axis * (planet_mass / (3.0 * stellar_mass)).powf(1.0 / 3.0)
 }
 
+#[derive(Clone, Copy)]
 pub struct PlanetData {
     pub mass: f64,
     pub radius: f64,
@@ -214,9 +215,11 @@ pub struct PlanetData {
     pub orbital_velocity: f64,
 }
 
-pub fn planet_data(name: &str) -> Option<PlanetData> {
-    match name.to_ascii_lowercase().as_str() {
-        "mercury" => Some(PlanetData {
+/// Named planets with physical properties.
+pub const PLANETS: &[(&str, PlanetData)] = &[
+    (
+        "Mercury",
+        PlanetData {
             mass: MERCURY_MASS,
             radius: MERCURY_RADIUS,
             flattening: MERCURY_FLATTENING,
@@ -231,8 +234,11 @@ pub fn planet_data(name: &str) -> Option<PlanetData> {
             mean_density: MERCURY_MEAN_DENSITY,
             bond_albedo: MERCURY_BOND_ALBEDO,
             orbital_velocity: MERCURY_ORBITAL_VELOCITY,
-        }),
-        "venus" => Some(PlanetData {
+        },
+    ),
+    (
+        "Venus",
+        PlanetData {
             mass: VENUS_MASS,
             radius: VENUS_RADIUS,
             flattening: VENUS_FLATTENING,
@@ -247,8 +253,11 @@ pub fn planet_data(name: &str) -> Option<PlanetData> {
             mean_density: VENUS_MEAN_DENSITY,
             bond_albedo: VENUS_BOND_ALBEDO,
             orbital_velocity: VENUS_ORBITAL_VELOCITY,
-        }),
-        "earth" => Some(PlanetData {
+        },
+    ),
+    (
+        "Earth",
+        PlanetData {
             mass: EARTH_MASS,
             radius: EARTH_RADIUS,
             flattening: 0.003_353_36,
@@ -263,8 +272,11 @@ pub fn planet_data(name: &str) -> Option<PlanetData> {
             mean_density: 5514.0,
             bond_albedo: 0.306,
             orbital_velocity: EARTH_ORBITAL_VELOCITY,
-        }),
-        "mars" => Some(PlanetData {
+        },
+    ),
+    (
+        "Mars",
+        PlanetData {
             mass: MARS_MASS,
             radius: MARS_RADIUS,
             flattening: MARS_FLATTENING,
@@ -279,8 +291,11 @@ pub fn planet_data(name: &str) -> Option<PlanetData> {
             mean_density: MARS_MEAN_DENSITY,
             bond_albedo: MARS_BOND_ALBEDO,
             orbital_velocity: MARS_ORBITAL_VELOCITY,
-        }),
-        "jupiter" => Some(PlanetData {
+        },
+    ),
+    (
+        "Jupiter",
+        PlanetData {
             mass: JUPITER_MASS,
             radius: JUPITER_RADIUS,
             flattening: JUPITER_FLATTENING,
@@ -295,8 +310,11 @@ pub fn planet_data(name: &str) -> Option<PlanetData> {
             mean_density: JUPITER_MEAN_DENSITY,
             bond_albedo: JUPITER_BOND_ALBEDO,
             orbital_velocity: JUPITER_ORBITAL_VELOCITY,
-        }),
-        "saturn" => Some(PlanetData {
+        },
+    ),
+    (
+        "Saturn",
+        PlanetData {
             mass: SATURN_MASS,
             radius: SATURN_RADIUS,
             flattening: SATURN_FLATTENING,
@@ -311,8 +329,11 @@ pub fn planet_data(name: &str) -> Option<PlanetData> {
             mean_density: SATURN_MEAN_DENSITY,
             bond_albedo: SATURN_BOND_ALBEDO,
             orbital_velocity: SATURN_ORBITAL_VELOCITY,
-        }),
-        "uranus" => Some(PlanetData {
+        },
+    ),
+    (
+        "Uranus",
+        PlanetData {
             mass: URANUS_MASS,
             radius: URANUS_RADIUS,
             flattening: URANUS_FLATTENING,
@@ -327,8 +348,11 @@ pub fn planet_data(name: &str) -> Option<PlanetData> {
             mean_density: URANUS_MEAN_DENSITY,
             bond_albedo: URANUS_BOND_ALBEDO,
             orbital_velocity: URANUS_ORBITAL_VELOCITY,
-        }),
-        "neptune" => Some(PlanetData {
+        },
+    ),
+    (
+        "Neptune",
+        PlanetData {
             mass: NEPTUNE_MASS,
             radius: NEPTUNE_RADIUS,
             flattening: NEPTUNE_FLATTENING,
@@ -343,9 +367,15 @@ pub fn planet_data(name: &str) -> Option<PlanetData> {
             mean_density: NEPTUNE_MEAN_DENSITY,
             bond_albedo: NEPTUNE_BOND_ALBEDO,
             orbital_velocity: NEPTUNE_ORBITAL_VELOCITY,
-        }),
-        _ => None,
-    }
+        },
+    ),
+];
+
+pub fn planet_data(name: &str) -> Option<PlanetData> {
+    PLANETS
+        .iter()
+        .find(|entry| entry.0.eq_ignore_ascii_case(name))
+        .map(|entry| entry.1)
 }
 
 pub fn planet_mass(name: &str) -> Option<f64> {

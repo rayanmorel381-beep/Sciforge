@@ -1,4 +1,4 @@
-use sciforge_hub::parser::markdown::{MdValue, parse_md, validate_md};
+use sciforge_parser::markdown::{MdValue, parse_md, validate_md};
 
 #[test]
 fn md_heading() {

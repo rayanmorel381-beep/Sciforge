@@ -1,28 +1,28 @@
 //! Dispatch handler for crystallography functions.
 
+use crate::engine::experience::experiment::ParameterValue;
 use super::super::params::*;
-use crate::domain::chemistry as chem;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::engine::experience::runner::RunOutput;
 
-pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub(super) fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<Option<RunOutput>, HubError> {
     match func {
         "bragg_law" => Ok(RunOutput::Scalar(
-            chem::crystallography::diffraction::bragg_law(
+            crate::domain::chemistry::crystallography::diffraction::bragg_law(
                 get_f(p, "d")?,
                 get_f(p, "theta")?,
                 get_i(p, "n")? as u32,
             ),
         )),
         "bragg_angle" => Ok(RunOutput::Scalar(
-            chem::crystallography::diffraction::bragg_angle(
+            crate::domain::chemistry::crystallography::diffraction::bragg_angle(
                 get_f(p, "wavelength")?,
                 get_f(p, "d")?,
                 get_i(p, "n")? as u32,
             ),
         )),
         "interplanar_spacing_cubic" => Ok(RunOutput::Scalar(
-            chem::crystallography::diffraction::interplanar_spacing_cubic(
+            crate::domain::chemistry::crystallography::diffraction::interplanar_spacing_cubic(
                 get_f(p, "a")?,
                 get_i(p, "h")? as i32,
                 get_i(p, "k")? as i32,
@@ -30,7 +30,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "structure_factor_bcc" => Ok(RunOutput::Scalar(
-            chem::crystallography::diffraction::structure_factor_bcc(
+            crate::domain::chemistry::crystallography::diffraction::structure_factor_bcc(
                 get_i(p, "h")? as i32,
                 get_i(p, "k")? as i32,
                 get_i(p, "l")? as i32,
@@ -38,7 +38,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "structure_factor_fcc" => Ok(RunOutput::Scalar(
-            chem::crystallography::diffraction::structure_factor_fcc(
+            crate::domain::chemistry::crystallography::diffraction::structure_factor_fcc(
                 get_i(p, "h")? as i32,
                 get_i(p, "k")? as i32,
                 get_i(p, "l")? as i32,
@@ -46,7 +46,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "scherrer_crystal_size" => Ok(RunOutput::Scalar(
-            chem::crystallography::diffraction::scherrer_crystal_size(
+            crate::domain::chemistry::crystallography::diffraction::scherrer_crystal_size(
                 get_f(p, "k")?,
                 get_f(p, "wavelength")?,
                 get_f(p, "fwhm")?,
@@ -55,32 +55,32 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         )),
 
         "cubic_volume" => Ok(RunOutput::Scalar(
-            chem::crystallography::lattice::cubic_volume(get_f(p, "a")?),
+            crate::domain::chemistry::crystallography::lattice::cubic_volume(get_f(p, "a")?),
         )),
         "tetragonal_volume" => Ok(RunOutput::Scalar(
-            chem::crystallography::lattice::tetragonal_volume(get_f(p, "a")?, get_f(p, "c")?),
+            crate::domain::chemistry::crystallography::lattice::tetragonal_volume(get_f(p, "a")?, get_f(p, "c")?),
         )),
         "orthorhombic_volume" => Ok(RunOutput::Scalar(
-            chem::crystallography::lattice::orthorhombic_volume(
+            crate::domain::chemistry::crystallography::lattice::orthorhombic_volume(
                 get_f(p, "a")?,
                 get_f(p, "b")?,
                 get_f(p, "c")?,
             ),
         )),
         "hexagonal_volume" => Ok(RunOutput::Scalar(
-            chem::crystallography::lattice::hexagonal_volume(get_f(p, "a")?, get_f(p, "c")?),
+            crate::domain::chemistry::crystallography::lattice::hexagonal_volume(get_f(p, "a")?, get_f(p, "c")?),
         )),
         "packing_fraction_simple_cubic" => Ok(RunOutput::Scalar(
-            chem::crystallography::lattice::packing_fraction_simple_cubic(),
+            crate::domain::chemistry::crystallography::lattice::packing_fraction_simple_cubic(),
         )),
         "packing_fraction_bcc" => Ok(RunOutput::Scalar(
-            chem::crystallography::lattice::packing_fraction_bcc(),
+            crate::domain::chemistry::crystallography::lattice::packing_fraction_bcc(),
         )),
         "packing_fraction_fcc" => Ok(RunOutput::Scalar(
-            chem::crystallography::lattice::packing_fraction_fcc(),
+            crate::domain::chemistry::crystallography::lattice::packing_fraction_fcc(),
         )),
         "density_from_unit_cell" => Ok(RunOutput::Scalar(
-            chem::crystallography::lattice::density_from_unit_cell(
+            crate::domain::chemistry::crystallography::lattice::density_from_unit_cell(
                 get_i(p, "z")? as u32,
                 get_f(p, "molar_mass")?,
                 get_f(p, "volume")?,
@@ -88,7 +88,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "miller_to_direction_cosines" => {
-            let (a, b, c) = chem::crystallography::lattice::miller_to_direction_cosines(
+            let (a, b, c) = crate::domain::chemistry::crystallography::lattice::miller_to_direction_cosines(
                 get_i(p, "h")? as i32,
                 get_i(p, "k")? as i32,
                 get_i(p, "l")? as i32,
@@ -96,9 +96,10 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             Ok(RunOutput::Triple(a, b, c))
         }
         "reciprocal_lattice_vector" => Ok(RunOutput::Scalar(
-            chem::crystallography::lattice::reciprocal_lattice_vector(get_f(p, "a")?),
+            crate::domain::chemistry::crystallography::lattice::reciprocal_lattice_vector(get_f(p, "a")?),
         )),
 
-        _ => Err(HubError::InvalidInput(format!("unknown function: {func}"))),
+        _ => return Ok(None),
     }
+    .map(Some)
 }

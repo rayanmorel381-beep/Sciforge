@@ -1,12 +1,13 @@
 //! Dispatch handler for atmospheric chemistry functions.
 
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::engine::experience::experiment::ParameterValue;
+use crate::domain::common::errors::HubError;
 use crate::domain::cross_domain::atmospheric_chemistry;
 use crate::engine::dispatch::params::*;
 use crate::engine::experience::runner::RunOutput;
 
 /// Dispatches an atmospheric chemistry function call by name and returns the computed result.
-pub fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<RunOutput, HubError> {
     match func {
         "photolysis_rate" => Ok(RunOutput::Scalar(atmospheric_chemistry::photolysis_rate(
             get_f(p, "cross_section")?,

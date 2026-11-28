@@ -1,0 +1,19 @@
+# Explicit bare-metal matrix; the SciForge no_std port is pending.
+[alias]
+check-no-std = ["check", "--workspace", "--all-features",
+    "--target", "aarch64-unknown-none",
+    "--target", "aarch64-unknown-none-softfloat",
+    "--target", "armebv7r-none-eabi",
+    "--target", "armebv7r-none-eabihf",
+    "--target", "armv7a-none-eabi",
+    "--target", "armv7a-none-eabihf",
+    "--target", "armv7r-none-eabi",
+    "--target", "armv7r-none-eabihf",
+    "--target", "armv8r-none-eabihf",
+    "--target", "thumbv6m-none-eabi",
+    "--target", "thumbv7em-none-eabi",
+    "--target", "thumbv7em-none-eabihf",
+    "--target", "thumbv7m-none-eabi",
+    "--target", "thumbv8m.main-none-eabihf",
+    "--target", "x86_64-unknown-none",
+]

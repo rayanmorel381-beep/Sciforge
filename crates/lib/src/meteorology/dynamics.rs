@@ -45,3 +45,11 @@ pub fn cyclone_gradient_wind(r: f64, f: f64, dp_dr: f64, rho: f64) -> f64 {
     }
     -f * r / 2.0 + discriminant.sqrt()
 }
+
+/// Passive temperature wave in a doubly periodic plane with uniform zonal flow.
+/// Position and wavelength are in metres, time in seconds, temperatures in kelvin.
+pub fn advected_temperature_wave(position: [f64; 2], time: f64, wind: f64, wavelength: f64, mean: f64, amplitude: f64) -> f64 {
+    let [x, y] = position;
+    let phase = std::f64::consts::TAU;
+    mean + amplitude * (phase * (x - time * wind) / wavelength).cos() * (phase * y / wavelength).cos()
+}

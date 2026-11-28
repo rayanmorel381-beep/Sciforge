@@ -1,7 +1,7 @@
 //! Experiment profiling: individual and batch timing,
 //! statistics (min, max, median, stddev), and CSV / Markdown export.
 
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::engine::experience::experiment::{DomainType, Experiment, ParameterValue};
 use crate::engine::experience::runner::{ExperimentRunner, RunOutput};
 use std::time::Instant;
@@ -60,7 +60,7 @@ pub const PROFILE_CSV_HEADER: &str =
     "domain,function,iterations,total_ns,min_ns,max_ns,mean_ns,stddev_ns,median_ns";
 
 /// Profiles an experiment over `iterations` runs and returns statistics.
-pub fn profile_experiment(experiment: &Experiment, iterations: u64) -> HubResult<ProfileEntry> {
+pub fn profile_experiment(experiment: &Experiment, iterations: u64) -> Result<ProfileEntry, HubError> {
     if iterations == 0 {
         return Err(HubError::InvalidInput("iterations must be > 0".into()));
     }
@@ -193,7 +193,7 @@ pub fn quick_profile(
     func: &str,
     params: Vec<(&str, f64)>,
     iterations: u64,
-) -> HubResult<ProfileEntry> {
+) -> Result<ProfileEntry, HubError> {
     let mut exp = Experiment::new(domain, func);
     for (name, val) in params {
         exp = exp.param(name, ParameterValue::Scalar(val));

@@ -1,12 +1,13 @@
 //! Dispatch handler for complex number functions.
 
+use crate::engine::experience::experiment::ParameterValue;
 use super::super::params::*;
 use super::helpers::*;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::domain::maths;
 use crate::engine::experience::runner::RunOutput;
 
-pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub(super) fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<Option<RunOutput>, HubError> {
     match func {
         "roots_of_unity" => Ok(out_cv(maths::complex::roots_of_unity(get_u(p, "n")?))),
         "complex_polynomial_eval" => Ok(out_c(maths::complex::complex_polynomial_eval(
@@ -110,6 +111,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         "complex_dft" => Ok(out_cv(maths::complex::complex_dft(&get_cv(p, "input")?))),
         "complex_idft" => Ok(out_cv(maths::complex::complex_idft(&get_cv(p, "input")?))),
 
-        _ => Err(HubError::InvalidInput(format!("unknown function: {func}"))),
+        _ => return Ok(None),
     }
+    .map(Some)
 }

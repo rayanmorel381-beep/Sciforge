@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn kruskal(n: usize, edges: &mut [(usize, usize, f64)]) -> (f64, Vec<(usize, usize, f64)>) {
     edges.sort_by(|a, b| a.2.partial_cmp(&b.2).unwrap_or(std::cmp::Ordering::Equal));
     let mut uf = UnionFind::new(n);
@@ -13,6 +15,8 @@ pub fn kruskal(n: usize, edges: &mut [(usize, usize, f64)]) -> (f64, Vec<(usize,
     (total, mst)
 }
 
+#[inline]
+#[must_use]
 pub fn prim(adj: &[Vec<(usize, f64)>]) -> (f64, Vec<(usize, usize)>) {
     let n = adj.len();
     let mut in_mst = vec![false; n];
@@ -48,6 +52,8 @@ pub fn prim(adj: &[Vec<(usize, f64)>]) -> (f64, Vec<(usize, usize)>) {
     (total, edges)
 }
 
+#[inline]
+#[must_use]
 pub fn boruvka(n: usize, edges: &[(usize, usize, f64)]) -> (f64, Vec<(usize, usize, f64)>) {
     let mut uf = UnionFind::new(n);
     let mut mst = Vec::new();
@@ -89,6 +95,8 @@ pub fn boruvka(n: usize, edges: &[(usize, usize, f64)]) -> (f64, Vec<(usize, usi
     (total, mst)
 }
 
+#[inline]
+#[must_use]
 pub fn is_tree(adj: &[Vec<usize>]) -> bool {
     let n = adj.len();
     if n == 0 {
@@ -156,11 +164,15 @@ impl UnionFind {
     }
 }
 
+#[inline]
+#[must_use]
 pub fn mst_weight(n: usize, edges: &mut [(usize, usize, f64)]) -> f64 {
     let (w, _) = kruskal(n, edges);
     w
 }
 
+#[inline]
+#[must_use]
 pub fn is_connected_weighted(n: usize, edges: &[(usize, usize, f64)]) -> bool {
     let mut uf = UnionFind::new(n);
     for &(u, v, _) in edges {
@@ -170,6 +182,8 @@ pub fn is_connected_weighted(n: usize, edges: &[(usize, usize, f64)]) -> bool {
     (1..n).all(|i| uf.find(i) == root)
 }
 
+#[inline]
+#[must_use]
 pub fn bottleneck_mst_edge(n: usize, edges: &mut [(usize, usize, f64)]) -> f64 {
     edges.sort_by(|a, b| a.2.partial_cmp(&b.2).unwrap_or(std::cmp::Ordering::Equal));
     let mut uf = UnionFind::new(n);
@@ -185,6 +199,8 @@ pub fn bottleneck_mst_edge(n: usize, edges: &mut [(usize, usize, f64)]) -> f64 {
     max_edge
 }
 
+#[inline]
+#[must_use]
 pub fn second_best_mst(n: usize, edges: &mut [(usize, usize, f64)]) -> f64 {
     edges.sort_by(|a, b| a.2.partial_cmp(&b.2).unwrap_or(std::cmp::Ordering::Equal));
     let mut uf = UnionFind::new(n);
@@ -221,11 +237,15 @@ pub fn second_best_mst(n: usize, edges: &mut [(usize, usize, f64)]) -> f64 {
     best
 }
 
+#[inline]
+#[must_use]
 pub fn mst_edges_count(n: usize, edges: &mut [(usize, usize, f64)]) -> usize {
     let (_, mst) = kruskal(n, edges);
     mst.len()
 }
 
+#[inline]
+#[must_use]
 pub fn steiner_tree_approx(adj: &[Vec<(usize, f64)>], terminals: &[usize]) -> f64 {
     if terminals.len() <= 1 {
         return 0.0;
@@ -283,6 +303,8 @@ fn dijkstra_for_steiner(adj: &[Vec<(usize, f64)>], start: usize) -> Vec<f64> {
     dist
 }
 
+#[inline]
+#[must_use]
 pub fn kirchhoff_spanning_tree_count(adj: &[Vec<usize>]) -> f64 {
     let n = adj.len();
     if n <= 1 {
@@ -337,6 +359,8 @@ fn det_gauss(mat: &mut [Vec<f64>]) -> f64 {
     d.abs()
 }
 
+#[inline]
+#[must_use]
 pub fn tree_diameter_weighted(adj: &[Vec<(usize, f64)>]) -> f64 {
     let n = adj.len();
     if n == 0 {

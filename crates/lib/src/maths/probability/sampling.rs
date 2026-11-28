@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn latin_hypercube(n_samples: usize, n_dims: usize, seed: u64) -> Vec<Vec<f64>> {
     let mut rng = SampRng::new(seed);
     let mut result = vec![vec![0.0; n_dims]; n_samples];
@@ -14,6 +16,8 @@ pub fn latin_hypercube(n_samples: usize, n_dims: usize, seed: u64) -> Vec<Vec<f6
     result
 }
 
+#[inline]
+#[must_use]
 pub fn stratified_sampling(n_strata: usize, seed: u64) -> Vec<f64> {
     let mut rng = SampRng::new(seed);
     (0..n_strata)
@@ -21,6 +25,8 @@ pub fn stratified_sampling(n_strata: usize, seed: u64) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn sobol_sequence_1d(n: usize) -> Vec<f64> {
     let mut result = vec![0.0; n];
     for i in 1..n {
@@ -37,6 +43,8 @@ pub fn sobol_sequence_1d(n: usize) -> Vec<f64> {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn halton_sequence(n: usize, base: u64) -> Vec<f64> {
     (0..n).map(|i| halton_element(i as u64, base)).collect()
 }
@@ -53,16 +61,22 @@ fn halton_element(mut index: u64, base: u64) -> f64 {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn inverse_transform_exponential(u: f64, lambda: f64) -> f64 {
     -(1.0 - u).ln() / lambda
 }
 
+#[inline]
+#[must_use]
 pub fn box_muller(u1: f64, u2: f64) -> (f64, f64) {
     let r = (-2.0 * u1.ln()).sqrt();
     let theta = 2.0 * std::f64::consts::PI * u2;
     (r * theta.cos(), r * theta.sin())
 }
 
+#[inline]
+#[must_use]
 pub fn reservoir_sampling(stream: &[f64], k: usize, seed: u64) -> Vec<f64> {
     let mut rng = SampRng::new(seed);
     let mut reservoir = stream[..k.min(stream.len())].to_vec();
@@ -97,6 +111,8 @@ impl SampRng {
     }
 }
 
+#[inline]
+#[must_use]
 pub fn alias_table_build(probs: &[f64]) -> (Vec<f64>, Vec<usize>) {
     let n = probs.len();
     let avg = 1.0 / n as f64;
@@ -132,6 +148,8 @@ pub fn alias_table_build(probs: &[f64]) -> (Vec<f64>, Vec<usize>) {
     (prob, alias)
 }
 
+#[inline]
+#[must_use]
 pub fn alias_sample(prob: &[f64], alias: &[usize], seed: u64) -> usize {
     let mut rng = SampRng::new(seed);
     let n = prob.len();
@@ -143,6 +161,8 @@ pub fn alias_sample(prob: &[f64], alias: &[usize], seed: u64) -> usize {
     }
 }
 
+#[inline]
+#[must_use]
 pub fn systematic_sampling(n_samples: usize, seed: u64) -> Vec<f64> {
     let mut rng = SampRng::new(seed);
     let u0 = rng.next_f64() / n_samples as f64;
@@ -151,6 +171,8 @@ pub fn systematic_sampling(n_samples: usize, seed: u64) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn importance_resampling(weights: &[f64], n_samples: usize, seed: u64) -> Vec<usize> {
     let mut rng = SampRng::new(seed);
     let total: f64 = weights.iter().sum();
@@ -169,6 +191,8 @@ pub fn importance_resampling(weights: &[f64], n_samples: usize, seed: u64) -> Ve
     indices
 }
 
+#[inline]
+#[must_use]
 pub fn van_der_corput(n: usize, base: u64) -> Vec<f64> {
     (0..n)
         .map(|i| {
@@ -185,11 +209,15 @@ pub fn van_der_corput(n: usize, base: u64) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn hammersley_sequence(n: usize, base: u64) -> Vec<(f64, f64)> {
     let vdc = van_der_corput(n, base);
     (0..n).map(|i| (i as f64 / n as f64, vdc[i])).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn weighted_sampling(items: &[f64], weights: &[f64], n_samples: usize, seed: u64) -> Vec<f64> {
     let mut rng = SampRng::new(seed);
     let total: f64 = weights.iter().sum();
@@ -208,6 +236,8 @@ pub fn weighted_sampling(items: &[f64], weights: &[f64], n_samples: usize, seed:
     samples
 }
 
+#[inline]
+#[must_use]
 pub fn poisson_disk_sampling_1d(
     domain_min: f64,
     domain_max: f64,

@@ -1,18 +1,15 @@
 //! Typed parameter extraction helpers for dispatch handlers.
 //!
 //! Provides [`get_f`], [`get_i`], [`get_s`], and related accessors
-//! that pull values from a `Params` map with proper error reporting.
+//! that pull values from a `Vec<(String, ParameterValue)>` map with proper error reporting.
 
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::engine::experience::experiment::ParameterValue;
 #[cfg(feature = "maths")]
 use sciforge_lib::maths::complex::Complex;
 
-/// Alias for a named parameter list.
-pub type Params = Vec<(String, ParameterValue)>;
-
 /// Extracts a scalar (`f64`) parameter by name.
-pub fn get_f(p: &Params, name: &str) -> HubResult<f64> {
+pub fn get_f(p: &[(String, ParameterValue)], name: &str) -> Result<f64, HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -26,7 +23,7 @@ pub fn get_f(p: &Params, name: &str) -> HubResult<f64> {
 }
 
 /// Extracts an integer (`i64`) parameter by name.
-pub fn get_i(p: &Params, name: &str) -> HubResult<i64> {
+pub fn get_i(p: &[(String, ParameterValue)], name: &str) -> Result<i64, HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -40,12 +37,12 @@ pub fn get_i(p: &Params, name: &str) -> HubResult<i64> {
 }
 
 /// Extracts a `usize` parameter by name.
-pub fn get_u(p: &Params, name: &str) -> HubResult<usize> {
+pub fn get_u(p: &[(String, ParameterValue)], name: &str) -> Result<usize, HubError> {
     get_i(p, name).map(|i| i as usize)
 }
 
 /// Extracts a vector (`&[f64]`) parameter by name.
-pub fn get_v<'a>(p: &'a Params, name: &str) -> HubResult<&'a [f64]> {
+pub fn get_v<'a>(p: &'a [(String, ParameterValue)], name: &str) -> Result<&'a [f64], HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -58,7 +55,7 @@ pub fn get_v<'a>(p: &'a Params, name: &str) -> HubResult<&'a [f64]> {
 }
 
 /// Extracts a matrix (`&[Vec<f64>]`) parameter by name.
-pub fn get_m<'a>(p: &'a Params, name: &str) -> HubResult<&'a [Vec<f64>]> {
+pub fn get_m<'a>(p: &'a [(String, ParameterValue)], name: &str) -> Result<&'a [Vec<f64>], HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -71,7 +68,7 @@ pub fn get_m<'a>(p: &'a Params, name: &str) -> HubResult<&'a [Vec<f64>]> {
 }
 
 /// Extracts a boolean parameter by name.
-pub fn get_b(p: &Params, name: &str) -> HubResult<bool> {
+pub fn get_b(p: &[(String, ParameterValue)], name: &str) -> Result<bool, HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -84,7 +81,7 @@ pub fn get_b(p: &Params, name: &str) -> HubResult<bool> {
 }
 
 /// Extracts a text (`&str`) parameter by name.
-pub fn get_str<'a>(p: &'a Params, name: &str) -> HubResult<&'a str> {
+pub fn get_str<'a>(p: &'a [(String, ParameterValue)], name: &str) -> Result<&'a str, HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -98,7 +95,7 @@ pub fn get_str<'a>(p: &'a Params, name: &str) -> HubResult<&'a str> {
 
 /// Extracts a complex number parameter by name.
 #[cfg(feature = "maths")]
-pub fn get_c(p: &Params, name: &str) -> HubResult<Complex> {
+pub fn get_c(p: &[(String, ParameterValue)], name: &str) -> Result<Complex, HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -113,7 +110,7 @@ pub fn get_c(p: &Params, name: &str) -> HubResult<Complex> {
 
 /// Extracts a complex vector parameter by name.
 #[cfg(feature = "maths")]
-pub fn get_cv(p: &Params, name: &str) -> HubResult<Vec<Complex>> {
+pub fn get_cv(p: &[(String, ParameterValue)], name: &str) -> Result<Vec<Complex>, HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -130,7 +127,7 @@ pub fn get_cv(p: &Params, name: &str) -> HubResult<Vec<Complex>> {
 }
 
 /// Extracts a polynomial coefficient slice by name.
-pub fn get_poly<'a>(p: &'a Params, name: &str) -> HubResult<&'a [f64]> {
+pub fn get_poly<'a>(p: &'a [(String, ParameterValue)], name: &str) -> Result<&'a [f64], HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -146,7 +143,7 @@ pub fn get_poly<'a>(p: &'a Params, name: &str) -> HubResult<&'a [f64]> {
 }
 
 /// Extracts a `usize` vector parameter by name.
-pub fn get_uv<'a>(p: &'a Params, name: &str) -> HubResult<&'a [usize]> {
+pub fn get_uv<'a>(p: &'a [(String, ParameterValue)], name: &str) -> Result<&'a [usize], HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -161,7 +158,7 @@ pub fn get_uv<'a>(p: &'a Params, name: &str) -> HubResult<&'a [usize]> {
 }
 
 /// Extracts a `usize` matrix parameter by name.
-pub fn get_um<'a>(p: &'a Params, name: &str) -> HubResult<&'a [Vec<usize>]> {
+pub fn get_um<'a>(p: &'a [(String, ParameterValue)], name: &str) -> Result<&'a [Vec<usize>], HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -176,7 +173,7 @@ pub fn get_um<'a>(p: &'a Params, name: &str) -> HubResult<&'a [Vec<usize>]> {
 }
 
 /// Extracts a weighted edge list parameter by name.
-pub fn get_edges<'a>(p: &'a Params, name: &str) -> HubResult<&'a [(usize, usize, f64)]> {
+pub fn get_edges<'a>(p: &'a [(String, ParameterValue)], name: &str) -> Result<&'a [(usize, usize, f64)], HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -190,10 +187,11 @@ pub fn get_edges<'a>(p: &'a Params, name: &str) -> HubResult<&'a [(usize, usize,
     Err(HubError::InvalidInput(format!("missing parameter: {name}")))
 }
 
-type SparseData<'a> = (usize, usize, &'a [usize], &'a [usize], &'a [f64]);
+
+type SparseParts<'a> = (usize, usize, &'a [usize], &'a [usize], &'a [f64]);
 
 /// Extracts a CSR sparse matrix parameter by name.
-pub fn get_sparse<'a>(p: &'a Params, name: &str) -> HubResult<SparseData<'a>> {
+pub fn get_sparse<'a>(p: &'a [(String, ParameterValue)], name: &str) -> Result<SparseParts<'a>, HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -218,7 +216,7 @@ pub fn get_sparse<'a>(p: &'a Params, name: &str) -> HubResult<SparseData<'a>> {
 }
 
 /// Extracts a tensor (data + shape) parameter by name.
-pub fn get_tensor<'a>(p: &'a Params, name: &str) -> HubResult<(&'a [f64], &'a [usize])> {
+pub fn get_tensor<'a>(p: &'a [(String, ParameterValue)], name: &str) -> Result<(&'a [f64], &'a [usize]), HubError> {
     for (k, v) in p {
         if k == name {
             return match v {
@@ -228,4 +226,31 @@ pub fn get_tensor<'a>(p: &'a Params, name: &str) -> HubResult<(&'a [f64], &'a [u
         }
     }
     Err(HubError::InvalidInput(format!("missing parameter: {name}")))
+}
+
+#[cfg(any(feature = "meteorology", feature = "geology"))]
+pub(super) fn bytes(p: &[(String, ParameterValue)]) -> Result<Vec<u8>, HubError> {
+    let invalid = || HubError::InvalidInput("bytes must be integers in 0..=255".into());
+    match p.iter().find(|(key, _)| key == "bytes").map(|(_, value)| value) {
+        Some(ParameterValue::IntVector(values)) => values.iter()
+            .map(|&n| u8::try_from(n).map_err(|_| invalid())).collect(),
+        Some(ParameterValue::Vector(values)) => values.iter()
+            .map(|&n| {
+                if (0.0..=255.0).contains(&n) && n.fract() == 0.0 {
+                    Ok(n as u8)
+                } else {
+                    Err(invalid())
+                }
+            }).collect(),
+        Some(_) => Err(invalid()),
+        None => Err(HubError::InvalidInput("missing parameter: bytes".into())),
+    }
+}
+
+#[cfg(any(feature = "meteorology", feature = "geology"))]
+pub(super) fn samples(p: &[(String, ParameterValue)]) -> Result<Vec<sciforge_lib::maths::interpolation::spatial::Sample>, HubError> {
+    get_m(p, "samples")?.iter().map(|row| match row.as_slice() {
+        &[x, y, value] => Ok(sciforge_lib::maths::interpolation::spatial::Sample { x, y, value }),
+        _ => Err(HubError::InvalidInput("expected rows [x, y, value]".into())),
+    }).collect()
 }

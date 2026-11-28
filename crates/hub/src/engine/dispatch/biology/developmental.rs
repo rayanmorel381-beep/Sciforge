@@ -1,26 +1,26 @@
 //! Dispatch handler for developmental biology functions.
 
+use crate::engine::experience::experiment::ParameterValue;
 use super::super::params::*;
-use crate::domain::biology as bio;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::engine::experience::runner::RunOutput;
 
-pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub(super) fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<Option<RunOutput>, HubError> {
     match func {
         "waddington_landscape" => Ok(RunOutput::Scalar(
-            bio::developmental::differentiation::waddington_landscape(
+            crate::domain::biology::developmental::differentiation::waddington_landscape(
                 get_f(p, "x")?,
                 get_f(p, "param")?,
             ),
         )),
         "differentiation_potential" => Ok(RunOutput::Scalar(
-            bio::developmental::differentiation::differentiation_potential(
+            crate::domain::biology::developmental::differentiation::differentiation_potential(
                 get_f(p, "x")?,
                 get_f(p, "param")?,
             ),
         )),
         "differentiation_simulate" => Ok(RunOutput::PairVec(
-            bio::developmental::differentiation::differentiation_simulate(
+            crate::domain::biology::developmental::differentiation::differentiation_simulate(
                 get_f(p, "x0")?,
                 get_f(p, "param_start")?,
                 get_f(p, "param_end")?,
@@ -30,7 +30,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "devel_somitogenesis_clock" => Ok(RunOutput::Scalar(
-            bio::developmental::differentiation::somitogenesis_clock(
+            crate::domain::biology::developmental::differentiation::somitogenesis_clock(
                 get_f(p, "phase")?,
                 get_f(p, "omega")?,
                 get_f(p, "coupling")?,
@@ -38,7 +38,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "lateral_inhibition_step" => {
-            let (a, b) = bio::developmental::differentiation::lateral_inhibition_step(
+            let (a, b) = crate::domain::biology::developmental::differentiation::lateral_inhibition_step(
                 get_f(p, "signal")?,
                 get_f(p, "neighbor_signal")?,
                 get_f(p, "delta")?,
@@ -48,14 +48,14 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             Ok(RunOutput::Pair(a, b))
         }
         "devel_cell_fate_probability" => Ok(RunOutput::Scalar(
-            bio::developmental::differentiation::cell_fate_probability(
+            crate::domain::biology::developmental::differentiation::cell_fate_probability(
                 get_f(p, "signal")?,
                 get_f(p, "threshold")?,
                 get_f(p, "steepness")?,
             ),
         )),
         "devel_toggle_switch" => {
-            let (a, b) = bio::developmental::gene_regulation::toggle_switch(
+            let (a, b) = crate::domain::biology::developmental::gene_regulation::toggle_switch(
                 get_f(p, "a")?,
                 get_f(p, "b")?,
                 get_f(p, "alpha")?,
@@ -65,7 +65,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             Ok(RunOutput::Pair(a, b))
         }
         "apical_basal_polarity" => Ok(RunOutput::Scalar(
-            bio::developmental::gene_regulation::apical_basal_polarity(
+            crate::domain::biology::developmental::gene_regulation::apical_basal_polarity(
                 get_f(p, "par3")?,
                 get_f(p, "par6")?,
                 get_f(p, "atypical_pkc")?,
@@ -73,7 +73,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "planar_cell_polarity" => {
-            let (a, b) = bio::developmental::gene_regulation::planar_cell_polarity(
+            let (a, b) = crate::domain::biology::developmental::gene_regulation::planar_cell_polarity(
                 get_f(p, "frizzled")?,
                 get_f(p, "vang")?,
                 get_f(p, "coupling")?,
@@ -83,7 +83,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             Ok(RunOutput::Pair(a, b))
         }
         "notch_delta_lateral_inhibition_ode" => {
-            let (a, b) = bio::developmental::gene_regulation::notch_delta_lateral_inhibition_ode(
+            let (a, b) = crate::domain::biology::developmental::gene_regulation::notch_delta_lateral_inhibition_ode(
                 get_f(p, "notch")?,
                 get_f(p, "delta")?,
                 get_f(p, "neighbor_delta")?,
@@ -95,7 +95,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             Ok(RunOutput::Pair(a, b))
         }
         "induction_competence" => Ok(RunOutput::Scalar(
-            bio::developmental::gene_regulation::induction_competence(
+            crate::domain::biology::developmental::gene_regulation::induction_competence(
                 get_f(p, "signal")?,
                 get_f(p, "competence_window")?,
                 get_f(p, "time")?,
@@ -104,7 +104,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         )),
         "reaction_diffusion_activator_inhibitor" => {
             let (a, b) =
-                bio::developmental::gene_regulation::reaction_diffusion_activator_inhibitor(
+                crate::domain::biology::developmental::gene_regulation::reaction_diffusion_activator_inhibitor(
                     get_f(p, "a")?,
                     get_f(p, "h")?,
                     get_f(p, "da")?,
@@ -119,7 +119,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             Ok(RunOutput::Pair(a, b))
         }
         "morphogen_gradient_steady" => Ok(RunOutput::Scalar(
-            bio::developmental::morphogens::morphogen_gradient_steady(
+            crate::domain::biology::developmental::morphogens::morphogen_gradient_steady(
                 get_f(p, "source")?,
                 get_f(p, "decay")?,
                 get_f(p, "diffusion")?,
@@ -127,14 +127,14 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "french_flag_model" => Ok(RunOutput::Integer(
-            bio::developmental::morphogens::french_flag_model(
+            crate::domain::biology::developmental::morphogens::french_flag_model(
                 get_f(p, "concentration")?,
                 get_f(p, "t1")?,
                 get_f(p, "t2")?,
             ) as i64,
         )),
         "bicoid_gradient" => Ok(RunOutput::Scalar(
-            bio::developmental::morphogens::bicoid_gradient(
+            crate::domain::biology::developmental::morphogens::bicoid_gradient(
                 get_f(p, "c0")?,
                 get_f(p, "length")?,
                 get_f(p, "lambda")?,
@@ -142,33 +142,33 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "positional_information" => Ok(RunOutput::Text(
-            String::from_utf8_lossy(&bio::developmental::morphogens::positional_information(
+            String::from_utf8_lossy(&crate::domain::biology::developmental::morphogens::positional_information(
                 get_v(p, "thresholds")?,
                 get_v(p, "gradient")?,
             ))
             .into_owned(),
         )),
         "morphogen_noise_filtering" => Ok(RunOutput::Vector(
-            bio::developmental::morphogens::morphogen_noise_filtering(
+            crate::domain::biology::developmental::morphogens::morphogen_noise_filtering(
                 get_v(p, "signal")?,
                 get_u(p, "window")?,
             ),
         )),
         "interpretation_delay" => Ok(RunOutput::Scalar(
-            bio::developmental::morphogens::interpretation_delay(
+            crate::domain::biology::developmental::morphogens::interpretation_delay(
                 get_v(p, "concentration_history")?,
                 get_u(p, "delay")?,
             ),
         )),
         "wnt_gradient" => Ok(RunOutput::Vector(
-            bio::developmental::morphogens::wnt_gradient(
+            crate::domain::biology::developmental::morphogens::wnt_gradient(
                 get_f(p, "source_strength")?,
                 get_f(p, "decay_rate")?,
                 get_v(p, "positions")?,
             ),
         )),
         "turing_instability_condition" => Ok(RunOutput::Boolean(
-            bio::developmental::patterns::turing_instability_condition(
+            crate::domain::biology::developmental::patterns::turing_instability_condition(
                 get_f(p, "du")?,
                 get_f(p, "dv")?,
                 get_f(p, "fu")?,
@@ -177,7 +177,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "french_flag_positional" => Ok(RunOutput::Integer(
-            bio::developmental::patterns::french_flag_positional(
+            crate::domain::biology::developmental::patterns::french_flag_positional(
                 get_f(p, "position")?,
                 get_f(p, "threshold_high")?,
                 get_f(p, "threshold_low")?,
@@ -186,7 +186,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ) as i64,
         )),
         "clock_and_wavefront" => Ok(RunOutput::Boolean(
-            bio::developmental::patterns::clock_and_wavefront(
+            crate::domain::biology::developmental::patterns::clock_and_wavefront(
                 get_f(p, "position")?,
                 get_f(p, "wavefront_speed")?,
                 get_f(p, "frequency")?,
@@ -195,7 +195,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "morphogenetic_field_potential" => Ok(RunOutput::Scalar(
-            bio::developmental::gene_regulation::morphogenetic_field_potential(
+            crate::domain::biology::developmental::gene_regulation::morphogenetic_field_potential(
                 (get_f(p, "cx")?, get_f(p, "cy")?),
                 (get_f(p, "fx")?, get_f(p, "fy")?),
                 get_f(p, "field_strength")?,
@@ -203,7 +203,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ),
         )),
         "toggle_switch" => {
-            let (a, b) = bio::developmental::gene_regulation::toggle_switch(
+            let (a, b) = crate::domain::biology::developmental::gene_regulation::toggle_switch(
                 get_f(p, "a")?,
                 get_f(p, "b")?,
                 get_f(p, "alpha")?,
@@ -215,7 +215,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         "hox_gene_expression" => {
             let v = get_v(p, "boundaries")?;
             let bounds: Vec<(f64, f64)> = v.chunks(2).map(|c| (c[0], c[1])).collect();
-            let result = bio::developmental::gene_regulation::hox_gene_expression(
+            let result = crate::domain::biology::developmental::gene_regulation::hox_gene_expression(
                 get_f(p, "position")?,
                 &bounds,
             );
@@ -226,7 +226,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let v = get_v(p, "thresholds")?;
             let th: Vec<(f64, u8)> = v.chunks(2).map(|c| (c[0], c[1] as u8)).collect();
             Ok(RunOutput::Integer(
-                bio::developmental::morphogens::shh_patterning(
+                crate::domain::biology::developmental::morphogens::shh_patterning(
                     get_f(p, "distance")?,
                     get_f(p, "concentration")?,
                     &th,
@@ -235,7 +235,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         }
         "morphogen_diffusion_1d" => {
             let mut conc = get_v(p, "conc")?.to_vec();
-            bio::developmental::morphogens::morphogen_diffusion_1d(
+            crate::domain::biology::developmental::morphogens::morphogen_diffusion_1d(
                 &mut conc,
                 get_f(p, "d")?,
                 get_f(p, "decay")?,
@@ -250,7 +250,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         "morphogen_gradient_reaction" => {
             let mut conc = get_v(p, "conc")?.to_vec();
             let production = get_v(p, "production")?;
-            bio::developmental::morphogens::morphogen_gradient_reaction(
+            crate::domain::biology::developmental::morphogens::morphogen_gradient_reaction(
                 &mut conc,
                 production,
                 get_f(p, "degradation")?,
@@ -264,7 +264,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         "turing_reaction_diffusion" => {
             let mut u = get_v(p, "u")?.to_vec();
             let mut v = get_v(p, "v")?.to_vec();
-            bio::developmental::patterns::turing_reaction_diffusion(
+            crate::domain::biology::developmental::patterns::turing_reaction_diffusion(
                 &mut u,
                 &mut v,
                 get_f(p, "du")?,
@@ -282,7 +282,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         "gierer_meinhardt" => {
             let mut a = get_v(p, "activator")?.to_vec();
             let mut i = get_v(p, "inhibitor")?.to_vec();
-            bio::developmental::patterns::gierer_meinhardt(
+            crate::domain::biology::developmental::patterns::gierer_meinhardt(
                 &mut a,
                 &mut i,
                 get_f(p, "da")?,
@@ -302,7 +302,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         "schnakenberg" => {
             let mut u = get_v(p, "u")?.to_vec();
             let mut v = get_v(p, "v")?.to_vec();
-            bio::developmental::patterns::schnakenberg(
+            crate::domain::biology::developmental::patterns::schnakenberg(
                 &mut u,
                 &mut v,
                 get_f(p, "du")?,
@@ -321,7 +321,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         "wave_pinning" => {
             let mut u = get_v(p, "u")?.to_vec();
             let mut v = get_v(p, "v")?.to_vec();
-            bio::developmental::patterns::wave_pinning(
+            crate::domain::biology::developmental::patterns::wave_pinning(
                 &mut u,
                 &mut v,
                 get_f(p, "d")?,
@@ -341,7 +341,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let mut cells = get_v(p, "cells")?.to_vec();
             let mut notch = get_v(p, "notch")?.to_vec();
             let mut delta = get_v(p, "delta")?.to_vec();
-            bio::developmental::patterns::lateral_inhibition(
+            crate::domain::biology::developmental::patterns::lateral_inhibition(
                 &mut cells,
                 &mut notch,
                 &mut delta,
@@ -359,7 +359,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         }
         "somite_clock_simulate" => {
             let mut phases = get_v(p, "phases")?.to_vec();
-            let result = bio::developmental::differentiation::somite_clock_simulate(
+            let result = crate::domain::biology::developmental::differentiation::somite_clock_simulate(
                 &mut phases,
                 get_f(p, "omega")?,
                 get_f(p, "coupling")?,
@@ -374,7 +374,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let positions: Vec<(f64, f64)> = pv.chunks(2).map(|c| (c[0], c[1])).collect();
             let tv = get_v(p, "types")?;
             let types: Vec<u8> = tv.iter().map(|&x| x as u8).collect();
-            let result = bio::developmental::patterns::voronoi_cell_sorting(
+            let result = crate::domain::biology::developmental::patterns::voronoi_cell_sorting(
                 &positions,
                 &types,
                 get_f(p, "adhesion_same")?,
@@ -388,7 +388,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             let interactions = get_m(p, "interactions")?;
             let basal = get_v(p, "basal_rates")?;
             let degradation = get_v(p, "degradation")?;
-            bio::developmental::gene_regulation::gene_regulatory_network_step(
+            crate::domain::biology::developmental::gene_regulation::gene_regulatory_network_step(
                 &mut expr,
                 interactions,
                 basal,
@@ -398,6 +398,7 @@ pub(super) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             Ok(RunOutput::Vector(expr))
         }
 
-        _ => Err(HubError::InvalidInput(format!("unknown function: {func}"))),
+        _ => return Ok(None),
     }
+    .map(Some)
 }

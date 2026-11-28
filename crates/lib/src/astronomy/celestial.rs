@@ -169,131 +169,258 @@ pub fn lunar_orbital_period() -> f64 {
     LUNAR_ORBITAL_PERIOD
 }
 
+#[derive(Clone, Copy)]
 pub struct MoonData {
     pub mass: f64,
     pub radius: f64,
 }
 
-pub fn moon_data(name: &str) -> Option<MoonData> {
-    match name.to_ascii_lowercase().as_str() {
-        "moon" | "luna" => Some(MoonData {
+/// Canonical satellite name, parent body and physical properties.
+pub const MOONS: &[(&str, &str, MoonData)] = &[
+    (
+        "Moon",
+        "Earth",
+        MoonData {
             mass: LUNAR_MASS,
             radius: LUNAR_RADIUS,
-        }),
-        "io" => Some(MoonData {
+        },
+    ),
+    (
+        "Io",
+        "Jupiter",
+        MoonData {
             mass: IO_MASS,
             radius: IO_RADIUS,
-        }),
-        "europa" => Some(MoonData {
+        },
+    ),
+    (
+        "Europa",
+        "Jupiter",
+        MoonData {
             mass: EUROPA_MASS,
             radius: EUROPA_RADIUS,
-        }),
-        "ganymede" => Some(MoonData {
+        },
+    ),
+    (
+        "Ganymede",
+        "Jupiter",
+        MoonData {
             mass: GANYMEDE_MASS,
             radius: GANYMEDE_RADIUS,
-        }),
-        "callisto" => Some(MoonData {
+        },
+    ),
+    (
+        "Callisto",
+        "Jupiter",
+        MoonData {
             mass: CALLISTO_MASS,
             radius: CALLISTO_RADIUS,
-        }),
-        "titan" => Some(MoonData {
+        },
+    ),
+    (
+        "Titan",
+        "Saturn",
+        MoonData {
             mass: TITAN_MASS,
             radius: TITAN_RADIUS,
-        }),
-        "enceladus" => Some(MoonData {
+        },
+    ),
+    (
+        "Enceladus",
+        "Saturn",
+        MoonData {
             mass: ENCELADUS_MASS,
             radius: ENCELADUS_RADIUS,
-        }),
-        "triton" => Some(MoonData {
+        },
+    ),
+    (
+        "Triton",
+        "Neptune",
+        MoonData {
             mass: TRITON_MASS,
             radius: TRITON_RADIUS,
-        }),
-        "phobos" => Some(MoonData {
+        },
+    ),
+    (
+        "Phobos",
+        "Mars",
+        MoonData {
             mass: PHOBOS_MASS,
             radius: PHOBOS_RADIUS,
-        }),
-        "deimos" => Some(MoonData {
+        },
+    ),
+    (
+        "Deimos",
+        "Mars",
+        MoonData {
             mass: DEIMOS_MASS,
             radius: DEIMOS_RADIUS,
-        }),
-        "oberon" => Some(MoonData {
+        },
+    ),
+    (
+        "Oberon",
+        "Uranus",
+        MoonData {
             mass: OBERON_MASS,
             radius: OBERON_RADIUS,
-        }),
-        "titania" => Some(MoonData {
+        },
+    ),
+    (
+        "Titania",
+        "Uranus",
+        MoonData {
             mass: TITANIA_MASS,
             radius: TITANIA_RADIUS,
-        }),
-        "tethys" => Some(MoonData {
+        },
+    ),
+    (
+        "Tethys",
+        "Saturn",
+        MoonData {
             mass: TETHYS_MASS,
             radius: TETHYS_RADIUS,
-        }),
-        "dione" => Some(MoonData {
+        },
+    ),
+    (
+        "Dione",
+        "Saturn",
+        MoonData {
             mass: DIONE_MASS,
             radius: DIONE_RADIUS,
-        }),
-        "rhea" => Some(MoonData {
+        },
+    ),
+    (
+        "Rhea",
+        "Saturn",
+        MoonData {
             mass: RHEA_MASS,
             radius: RHEA_RADIUS,
-        }),
-        "iapetus" => Some(MoonData {
+        },
+    ),
+    (
+        "Iapetus",
+        "Saturn",
+        MoonData {
             mass: IAPETUS_MASS,
             radius: IAPETUS_RADIUS,
-        }),
-        "hyperion" => Some(MoonData {
+        },
+    ),
+    (
+        "Hyperion",
+        "Saturn",
+        MoonData {
             mass: HYPERION_MASS,
             radius: HYPERION_RADIUS,
-        }),
-        "mimas" => Some(MoonData {
+        },
+    ),
+    (
+        "Mimas",
+        "Saturn",
+        MoonData {
             mass: MIMAS_MASS,
             radius: MIMAS_RADIUS,
-        }),
-        "prometheus" => Some(MoonData {
+        },
+    ),
+    (
+        "Prometheus",
+        "Saturn",
+        MoonData {
             mass: PROMETHEUS_MASS,
             radius: PROMETHEUS_RADIUS,
-        }),
-        "pandora" => Some(MoonData {
+        },
+    ),
+    (
+        "Pandora",
+        "Saturn",
+        MoonData {
             mass: PANDORA_MASS,
             radius: PANDORA_RADIUS,
-        }),
-        "atlas" => Some(MoonData {
+        },
+    ),
+    (
+        "Atlas",
+        "Saturn",
+        MoonData {
             mass: ATLAS_MASS,
             radius: ATLAS_RADIUS,
-        }),
-        "pan" => Some(MoonData {
+        },
+    ),
+    (
+        "Pan",
+        "Saturn",
+        MoonData {
             mass: PAN_MASS,
             radius: PAN_RADIUS,
-        }),
-        "epimetheus" => Some(MoonData {
+        },
+    ),
+    (
+        "Epimetheus",
+        "Saturn",
+        MoonData {
             mass: EPIMETHEUS_MASS,
             radius: EPIMETHEUS_RADIUS,
-        }),
-        "janus" => Some(MoonData {
+        },
+    ),
+    (
+        "Janus",
+        "Saturn",
+        MoonData {
             mass: JANUS_MASS,
             radius: JANUS_RADIUS,
-        }),
-        "amalthea" => Some(MoonData {
+        },
+    ),
+    (
+        "Amalthea",
+        "Jupiter",
+        MoonData {
             mass: AMALTHEA_MASS,
             radius: AMALTHEA_RADIUS,
-        }),
-        "thebe" => Some(MoonData {
+        },
+    ),
+    (
+        "Thebe",
+        "Jupiter",
+        MoonData {
             mass: THEBE_MASS,
             radius: THEBE_RADIUS,
-        }),
-        "himalia" => Some(MoonData {
+        },
+    ),
+    (
+        "Himalia",
+        "Jupiter",
+        MoonData {
             mass: HIMALIA_MASS,
             radius: HIMALIA_RADIUS,
-        }),
-        "metis" => Some(MoonData {
+        },
+    ),
+    (
+        "Metis",
+        "Jupiter",
+        MoonData {
             mass: METIS_MASS,
             radius: METIS_RADIUS,
-        }),
-        "adrastea" => Some(MoonData {
+        },
+    ),
+    (
+        "Adrastea",
+        "Jupiter",
+        MoonData {
             mass: ADRASTEA_MASS,
             radius: ADRASTEA_RADIUS,
-        }),
-        _ => None,
-    }
+        },
+    ),
+];
+
+pub fn moon_data(name: &str) -> Option<MoonData> {
+    let name = if name.eq_ignore_ascii_case("luna") {
+        "Moon"
+    } else {
+        name
+    };
+    MOONS
+        .iter()
+        .find(|entry| entry.0.eq_ignore_ascii_case(name))
+        .map(|entry| entry.2)
 }
 
 pub fn moon_mass(name: &str) -> Option<f64> {
@@ -318,4 +445,9 @@ pub fn moon_volume(name: &str) -> Option<f64> {
 
 pub fn moon_mean_density(name: &str) -> Option<f64> {
     moon_data(name).map(|m| m.mass / (4.0 / 3.0 * std::f64::consts::PI * m.radius.powi(3)))
+}
+
+/// Trigonometric parallax in milliarcseconds at the specified distance in parsecs.
+pub fn parallax_mas(distance_pc: f64) -> f64 {
+    1000. / distance_pc
 }

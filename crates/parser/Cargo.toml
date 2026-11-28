@@ -2,7 +2,8 @@
 name = "sciforge-parser"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+readme = "README.md"
+license-file = "LICENSE"
 description = "Hand-written parsers and writers for CSV, HTML, JSON, Markdown, TOML, YAML."
 documentation.workspace = true
 homepage.workspace = true
@@ -10,5 +11,3 @@ repository.workspace = true
 
 [lib]
 path = "src/lib.rs"
-
-[dependencies]

@@ -1,5 +1,3 @@
-use super::Molecule;
-
 pub mod amino_acids;
 pub mod lipids;
 pub mod nucleobases;
@@ -8,6 +6,9 @@ pub mod signaling;
 pub mod sugars;
 pub mod urea;
 pub mod vitamins;
+
+use super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     let mut v = vec![urea::molecule()];

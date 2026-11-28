@@ -1,4 +1,4 @@
-use sciforge_hub::parser::toml::{TomlValue, parse_toml, parse_toml_with_max_depth, validate_toml};
+use sciforge_parser::toml::{TomlValue, parse_toml, parse_toml_with_max_depth, validate_toml};
 
 #[test]
 fn toml_string() {
@@ -61,7 +61,7 @@ fn toml_empty_is_valid() {
 
 #[test]
 fn toml_max_depth_exceeded() {
-    use sciforge_hub::parser::toml::TomlErrorKind;
+    use sciforge_parser::toml::TomlErrorKind;
     assert_eq!(
         parse_toml_with_max_depth(b"[a]\nk = [1]", 2)
             .unwrap_err()

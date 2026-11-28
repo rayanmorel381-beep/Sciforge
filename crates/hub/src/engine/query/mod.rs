@@ -4,35 +4,35 @@
 //! [`FunctionInfo`] metadata (name, domain, parameter list). Used by the
 //! CLI `list-functions` command and the HTTP introspection endpoint.
 
-#[cfg(feature = "cross_domain")]
+#[cfg(feature = "astrobiology")]
 mod astrobiology;
-#[cfg(feature = "cross_domain")]
+#[cfg(feature = "astrochemistry")]
 mod astrochemistry;
 #[cfg(feature = "astronomy")]
 mod astronomy;
-#[cfg(feature = "cross_domain")]
+#[cfg(feature = "astrophysics")]
 mod astrophysics;
-#[cfg(feature = "cross_domain")]
+#[cfg(feature = "atmospheric_chemistry")]
 mod atmospheric_chemistry;
-#[cfg(feature = "cross_domain")]
+#[cfg(feature = "atmospheric_physics")]
 mod atmospheric_physics;
-#[cfg(feature = "cross_domain")]
+#[cfg(feature = "biochemistry")]
 mod biochemistry;
 #[cfg(feature = "biology")]
 mod biology;
-#[cfg(feature = "cross_domain")]
+#[cfg(feature = "biomathematics")]
 mod biomathematics;
-#[cfg(feature = "cross_domain")]
+#[cfg(feature = "biophysics")]
 mod biophysics;
 #[cfg(feature = "chemistry")]
 mod chemistry;
-#[cfg(feature = "cross_domain")]
+#[cfg(feature = "geochemistry")]
 mod geochemistry;
 #[cfg(feature = "geology")]
 mod geology;
-#[cfg(feature = "cross_domain")]
+#[cfg(feature = "geophysics")]
 mod geophysics;
-#[cfg(feature = "cross_domain")]
+#[cfg(feature = "mathematical_physics")]
 mod mathematical_physics;
 #[cfg(feature = "maths")]
 mod maths;
@@ -40,7 +40,7 @@ mod maths;
 mod meteorology;
 #[cfg(feature = "physics")]
 mod physics;
-#[cfg(feature = "cross_domain")]
+#[cfg(feature = "planetary_geology")]
 mod planetary_geology;
 
 use crate::engine::experience::experiment::DomainType;
@@ -81,29 +81,29 @@ impl Catalog {
             { let mut v = Vec::new(); biology::register(&mut v); v },
             #[cfg(feature = "maths")]
             { let mut v = Vec::new(); maths::register(&mut v); v },
-            #[cfg(feature = "cross_domain")]
+            #[cfg(feature = "astrochemistry")]
             { let mut v = Vec::new(); astrochemistry::register(&mut v); v },
-            #[cfg(feature = "cross_domain")]
+            #[cfg(feature = "geophysics")]
             { let mut v = Vec::new(); geophysics::register(&mut v); v },
-            #[cfg(feature = "cross_domain")]
+            #[cfg(feature = "astrophysics")]
             { let mut v = Vec::new(); astrophysics::register(&mut v); v },
-            #[cfg(feature = "cross_domain")]
+            #[cfg(feature = "biochemistry")]
             { let mut v = Vec::new(); biochemistry::register(&mut v); v },
-            #[cfg(feature = "cross_domain")]
+            #[cfg(feature = "biophysics")]
             { let mut v = Vec::new(); biophysics::register(&mut v); v },
-            #[cfg(feature = "cross_domain")]
+            #[cfg(feature = "geochemistry")]
             { let mut v = Vec::new(); geochemistry::register(&mut v); v },
-            #[cfg(feature = "cross_domain")]
+            #[cfg(feature = "astrobiology")]
             { let mut v = Vec::new(); astrobiology::register(&mut v); v },
-            #[cfg(feature = "cross_domain")]
+            #[cfg(feature = "atmospheric_chemistry")]
             { let mut v = Vec::new(); atmospheric_chemistry::register(&mut v); v },
-            #[cfg(feature = "cross_domain")]
+            #[cfg(feature = "atmospheric_physics")]
             { let mut v = Vec::new(); atmospheric_physics::register(&mut v); v },
-            #[cfg(feature = "cross_domain")]
+            #[cfg(feature = "planetary_geology")]
             { let mut v = Vec::new(); planetary_geology::register(&mut v); v },
-            #[cfg(feature = "cross_domain")]
+            #[cfg(feature = "biomathematics")]
             { let mut v = Vec::new(); biomathematics::register(&mut v); v },
-            #[cfg(feature = "cross_domain")]
+            #[cfg(feature = "mathematical_physics")]
             { let mut v = Vec::new(); mathematical_physics::register(&mut v); v },
         ];
         let entries: Vec<FunctionInfo> = chunks.into_iter().flatten().collect();
@@ -227,7 +227,6 @@ impl Default for Catalog {
     feature = "maths",
     feature = "meteorology",
     feature = "physics",
-    feature = "cross_domain",
 ))]
 pub(super) fn reg(
     entries: &mut Vec<FunctionInfo>,

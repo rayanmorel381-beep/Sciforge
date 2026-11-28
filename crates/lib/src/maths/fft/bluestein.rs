@@ -2,6 +2,8 @@ use super::radix2::{fft, ifft};
 use crate::maths::complex::Complex;
 use std::f64::consts::PI;
 
+#[inline]
+#[must_use]
 pub fn bluestein_fft(input: &[Complex]) -> Vec<Complex> {
     let n = input.len();
     if n <= 1 {
@@ -38,6 +40,8 @@ pub fn bluestein_fft(input: &[Complex]) -> Vec<Complex> {
     (0..n).map(|k| conv[k] * chirp[k]).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn bluestein_ifft(input: &[Complex]) -> Vec<Complex> {
     let n = input.len();
     let conj_input: Vec<Complex> = input.iter().map(|c| c.conj()).collect();
@@ -46,6 +50,8 @@ pub fn bluestein_ifft(input: &[Complex]) -> Vec<Complex> {
     result.iter().map(|c| c.conj().scale(scale)).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn fft_arbitrary(input: &[Complex]) -> Vec<Complex> {
     let n = input.len();
     if n.is_power_of_two() {
@@ -55,6 +61,8 @@ pub fn fft_arbitrary(input: &[Complex]) -> Vec<Complex> {
     }
 }
 
+#[inline]
+#[must_use]
 pub fn ifft_arbitrary(input: &[Complex]) -> Vec<Complex> {
     let n = input.len();
     if n.is_power_of_two() {
@@ -64,6 +72,8 @@ pub fn ifft_arbitrary(input: &[Complex]) -> Vec<Complex> {
     }
 }
 
+#[inline]
+#[must_use]
 pub fn goertzel(input: &[f64], freq_bin: f64) -> Complex {
     let n = input.len();
     let w = 2.0 * PI * freq_bin / n as f64;
@@ -79,10 +89,14 @@ pub fn goertzel(input: &[f64], freq_bin: f64) -> Complex {
     Complex::new(s0 - s1 * w.cos(), s1 * w.sin())
 }
 
+#[inline]
+#[must_use]
 pub fn goertzel_mag(input: &[f64], freq_bin: f64) -> f64 {
     goertzel(input, freq_bin).norm()
 }
 
+#[inline]
+#[must_use]
 pub fn chirp_z_transform(input: &[Complex], m: usize, w: Complex, a: Complex) -> Vec<Complex> {
     let n = input.len();
     let l = (n + m - 1).next_power_of_two();
@@ -125,6 +139,8 @@ pub fn chirp_z_transform(input: &[Complex], m: usize, w: Complex, a: Complex) ->
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn fft_shift(input: &[Complex]) -> Vec<Complex> {
     let n = input.len();
     let half = n / 2;
@@ -135,6 +151,8 @@ pub fn fft_shift(input: &[Complex]) -> Vec<Complex> {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn ifft_shift(input: &[Complex]) -> Vec<Complex> {
     let n = input.len();
     let half = n.div_ceil(2);
@@ -145,6 +163,8 @@ pub fn ifft_shift(input: &[Complex]) -> Vec<Complex> {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn hilbert_transform(input: &[f64]) -> Vec<Complex> {
     let n = input.len().next_power_of_two();
     let mut c: Vec<Complex> = input.iter().map(|&x| Complex::new(x, 0.0)).collect();
@@ -161,10 +181,14 @@ pub fn hilbert_transform(input: &[f64]) -> Vec<Complex> {
     result[..input.len()].to_vec()
 }
 
+#[inline]
+#[must_use]
 pub fn analytic_signal(input: &[f64]) -> Vec<Complex> {
     hilbert_transform(input)
 }
 
+#[inline]
+#[must_use]
 pub fn instantaneous_frequency(input: &[f64], sample_rate: f64) -> Vec<f64> {
     let analytic = hilbert_transform(input);
     let phases: Vec<f64> = analytic.iter().map(|c| c.im.atan2(c.re)).collect();
@@ -182,6 +206,8 @@ pub fn instantaneous_frequency(input: &[f64], sample_rate: f64) -> Vec<f64> {
     freq
 }
 
+#[inline]
+#[must_use]
 pub fn sliding_dft(input: &[f64], k: usize, window: usize) -> Vec<Complex> {
     let n = window;
     let w = Complex::from_polar(1.0, 2.0 * PI * k as f64 / n as f64);

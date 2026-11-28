@@ -4,6 +4,8 @@
 //! fluid mechanics, nuclear, optics, quantum, relativity,
 //! solid mechanics, and thermodynamics.
 
+use crate::engine::dispatch::dispatch_handlers;
+use crate::engine::experience::experiment::ParameterValue;
 mod acoustics;
 mod electrodynamics;
 mod electronics;
@@ -15,20 +17,25 @@ mod relativity;
 mod solid_mechanics;
 mod thermodynamics;
 
-use super::params::Params;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::engine::experience::runner::RunOutput;
 
-pub fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
-    acoustics::dispatch(func, p)
-        .or_else(|_| electrodynamics::dispatch(func, p))
-        .or_else(|_| electronics::dispatch(func, p))
-        .or_else(|_| fluid_mechanics::dispatch(func, p))
-        .or_else(|_| nuclear::dispatch(func, p))
-        .or_else(|_| optics::dispatch(func, p))
-        .or_else(|_| quantum::dispatch(func, p))
-        .or_else(|_| relativity::dispatch(func, p))
-        .or_else(|_| solid_mechanics::dispatch(func, p))
-        .or_else(|_| thermodynamics::dispatch(func, p))
-        .map_err(|_| HubError::InvalidInput(format!("physics: unknown function: {func}")))
+pub fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<RunOutput, HubError> {
+    dispatch_handlers(
+        func,
+        p,
+        &[
+            acoustics::dispatch,
+            electrodynamics::dispatch,
+            electronics::dispatch,
+            fluid_mechanics::dispatch,
+            nuclear::dispatch,
+            optics::dispatch,
+            quantum::dispatch,
+            relativity::dispatch,
+            solid_mechanics::dispatch,
+            thermodynamics::dispatch,
+        ],
+    )?
+    .ok_or_else(|| HubError::InvalidInput(format!("physics: unknown function: {func}")))
 }

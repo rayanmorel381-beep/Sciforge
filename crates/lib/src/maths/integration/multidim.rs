@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn monte_carlo_integrate(
     f: impl Fn(&[f64]) -> f64,
     bounds: &[(f64, f64)],
@@ -20,6 +22,8 @@ pub fn monte_carlo_integrate(
     volume * sum / samples as f64
 }
 
+#[inline]
+#[must_use]
 pub fn double_integral(
     f: impl Fn(f64, f64) -> f64,
     x_range: (f64, f64),
@@ -45,6 +49,8 @@ pub fn double_integral(
     total * hx
 }
 
+#[inline]
+#[must_use]
 pub fn triple_integral(
     f: impl Fn(f64, f64, f64) -> f64,
     x_range: (f64, f64),
@@ -80,6 +86,8 @@ pub fn triple_integral(
     total * hx
 }
 
+#[inline]
+#[must_use]
 pub fn stratified_monte_carlo(
     f: impl Fn(&[f64]) -> f64,
     bounds: &[(f64, f64)],
@@ -117,6 +125,8 @@ pub fn stratified_monte_carlo(
     volume * sum / count as f64
 }
 
+#[inline]
+#[must_use]
 pub fn halton_sequence(index: usize, base: usize) -> f64 {
     let mut result = 0.0;
     let mut f = 1.0 / base as f64;
@@ -129,6 +139,8 @@ pub fn halton_sequence(index: usize, base: usize) -> f64 {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn quasi_monte_carlo_halton(
     f: impl Fn(&[f64]) -> f64,
     bounds: &[(f64, f64)],
@@ -155,6 +167,8 @@ pub fn quasi_monte_carlo_halton(
     volume * sum / samples as f64
 }
 
+#[inline]
+#[must_use]
 pub fn polar_integral(
     f: impl Fn(f64, f64) -> f64,
     r_range: (f64, f64),
@@ -177,6 +191,8 @@ pub fn polar_integral(
     total * hr * ht
 }
 
+#[inline]
+#[must_use]
 pub fn spherical_integral(
     f: impl Fn(f64, f64, f64) -> f64,
     r_range: (f64, f64),
@@ -205,6 +221,8 @@ pub fn spherical_integral(
     total * hr * ht * hp
 }
 
+#[inline]
+#[must_use]
 pub fn cylindrical_integral(
     f: impl Fn(f64, f64, f64) -> f64,
     r_range: (f64, f64),
@@ -234,6 +252,8 @@ pub fn cylindrical_integral(
     total * hr * ht * hz
 }
 
+#[inline]
+#[must_use]
 pub fn line_integral(
     f: impl Fn(f64, f64) -> f64,
     x: impl Fn(f64) -> f64,
@@ -254,6 +274,8 @@ pub fn line_integral(
     sum * h
 }
 
+#[inline]
+#[must_use]
 pub fn surface_integral_parametric(
     f: impl Fn(f64, f64, f64) -> f64,
     x: impl Fn(f64, f64) -> f64,
@@ -290,6 +312,8 @@ pub fn surface_integral_parametric(
     total * hu * hv
 }
 
+#[inline]
+#[must_use]
 pub fn importance_sampling(
     f: impl Fn(f64) -> f64,
     pdf: impl Fn(f64) -> f64,

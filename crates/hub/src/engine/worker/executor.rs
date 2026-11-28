@@ -1,5 +1,5 @@
-use crate::domain::common::errors::HubResult;
 
+use crate::domain::common::errors::HubError;
 /// Task execution status.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TaskStatus {
@@ -43,7 +43,7 @@ impl Executor {
     /// Executes a closure as a named task, retrying on failure.
     pub fn execute<F>(&self, task_id: &str, f: F) -> TaskResult
     where
-        F: Fn() -> HubResult<String>,
+        F: Fn() -> Result<String, HubError>,
     {
         let start = std::time::Instant::now();
         let mut last_err = None;

@@ -1,6 +1,6 @@
-mod adaptive;
-mod multidim;
-mod quadrature;
+pub mod adaptive;
+pub mod multidim;
+pub mod quadrature;
 
 pub use adaptive::*;
 pub use multidim::*;

@@ -1,10 +1,17 @@
 pub mod dating;
+pub mod drainage;
 pub mod erosion;
+pub mod fdsn;
 pub mod geomorphology;
 pub mod glaciology;
 pub mod hydrology;
+pub mod kriging;
 pub mod mantle;
+pub mod miniseed;
 pub mod petrology;
+pub mod seismic_rays;
 pub mod seismology;
+pub mod stationxml;
 pub mod tectonics;
 pub mod volcanism;
+pub mod waveform;

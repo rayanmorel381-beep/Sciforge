@@ -1,3 +1,15 @@
+pub mod actinides;
+pub mod alkali_metals;
+pub mod alkaline_earth_metals;
+pub mod halogens;
+pub mod lanthanides;
+pub mod metalloids;
+pub mod noble_gases;
+pub mod nonmetals;
+pub mod post_transition_metals;
+pub mod superheavy_elements;
+pub mod transition_metals;
+
 use std::sync::OnceLock;
 
 #[derive(Clone, Debug)]
@@ -36,17 +48,6 @@ pub struct Element {
     pub isotopes: Vec<Isotope>,
 }
 
-mod actinides;
-mod alkali_metals;
-mod alkaline_earth_metals;
-mod halogens;
-mod lanthanides;
-mod metalloids;
-mod noble_gases;
-mod nonmetals;
-mod post_transition_metals;
-mod superheavy_elements;
-mod transition_metals;
 
 fn init_elements() -> Vec<Element> {
     vec![

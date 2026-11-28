@@ -1,0 +1,185 @@
+[
+  {
+    "trial": "synthetic-horizontal-impulse",
+    "instant": {
+      "epoch": "0",
+      "scale": "elapsed seconds",
+      "origin": "trial start"
+    },
+    "frame": {
+      "name": "lab",
+      "origin": "platform centre",
+      "axes": [
+        "forward",
+        "left",
+        "up"
+      ]
+    },
+    "force": {
+      "components": [
+        2,
+        0,
+        19.6133
+      ],
+      "unit": {
+        "symbol": "N",
+        "quantity_kind": "force"
+      }
+    },
+    "moment": {
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "unit": {
+        "symbol": "N.m",
+        "quantity_kind": "moment"
+      }
+    },
+    "centre_of_pressure": {
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "unit": {
+        "symbol": "m",
+        "quantity_kind": "length"
+      }
+    },
+    "moment_origin": {
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "unit": {
+        "symbol": "m",
+        "quantity_kind": "length"
+      }
+    }
+  },
+  {
+    "trial": "synthetic-horizontal-impulse",
+    "instant": {
+      "epoch": "1",
+      "scale": "elapsed seconds",
+      "origin": "trial start"
+    },
+    "frame": {
+      "name": "lab",
+      "origin": "platform centre",
+      "axes": [
+        "forward",
+        "left",
+        "up"
+      ]
+    },
+    "force": {
+      "components": [
+        2,
+        0,
+        19.6133
+      ],
+      "unit": {
+        "symbol": "N",
+        "quantity_kind": "force"
+      }
+    },
+    "moment": {
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "unit": {
+        "symbol": "N.m",
+        "quantity_kind": "moment"
+      }
+    },
+    "centre_of_pressure": {
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "unit": {
+        "symbol": "m",
+        "quantity_kind": "length"
+      }
+    },
+    "moment_origin": {
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "unit": {
+        "symbol": "m",
+        "quantity_kind": "length"
+      }
+    }
+  },
+  {
+    "trial": "synthetic-horizontal-impulse",
+    "instant": {
+      "epoch": "2",
+      "scale": "elapsed seconds",
+      "origin": "trial start"
+    },
+    "frame": {
+      "name": "lab",
+      "origin": "platform centre",
+      "axes": [
+        "forward",
+        "left",
+        "up"
+      ]
+    },
+    "force": {
+      "components": [
+        2,
+        0,
+        19.6133
+      ],
+      "unit": {
+        "symbol": "N",
+        "quantity_kind": "force"
+      }
+    },
+    "moment": {
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "unit": {
+        "symbol": "N.m",
+        "quantity_kind": "moment"
+      }
+    },
+    "centre_of_pressure": {
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "unit": {
+        "symbol": "m",
+        "quantity_kind": "length"
+      }
+    },
+    "moment_origin": {
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "unit": {
+        "symbol": "m",
+        "quantity_kind": "length"
+      }
+    }
+  }
+]

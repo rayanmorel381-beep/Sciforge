@@ -1,4 +1,4 @@
-use sciforge_hub::benchmark::simulation::{RenderSink, SimConfig, SimState, StepFn, run, run_headless};
+use sciforge_benchmark::simulation::{RenderSink, SimConfig, SimState, StepFn, run, run_headless};
 
 struct ConstVel;
 

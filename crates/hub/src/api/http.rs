@@ -95,7 +95,7 @@ impl HttpResponse {
             status_code: 500,
             status_text: "Internal Server Error".into(),
             content_type: "application/json".into(),
-            body: format!(r#"{{"error":"{msg}"}}"#),
+            body: format!(r#"{{"error":{}}}"#, super::json::quote(msg)),
         }
     }
 }

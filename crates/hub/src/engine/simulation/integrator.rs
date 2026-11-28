@@ -1,5 +1,5 @@
 use super::model::DynamicalSystem;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 
 /// Available numerical integration methods.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -42,7 +42,7 @@ pub fn integrate(
     y0: &[f64],
     t0: f64,
     tf: f64,
-) -> HubResult<(Vec<f64>, Vec<Vec<f64>>)> {
+) -> Result<(Vec<f64>, Vec<Vec<f64>>), HubError> {
     if config.dt <= 0.0 {
         return Err(HubError::InvalidInput("dt must be positive".into()));
     }

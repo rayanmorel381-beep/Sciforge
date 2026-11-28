@@ -1,6 +1,6 @@
-mod csr;
-mod ops;
-mod solvers;
+pub mod csr;
+pub mod ops;
+pub mod solvers;
 
 pub use csr::SparseMatrix;
 pub use ops::*;

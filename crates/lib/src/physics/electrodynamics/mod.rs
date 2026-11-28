@@ -2,6 +2,7 @@ pub mod antennas;
 pub mod circuits;
 pub mod conduction;
 pub mod dielectrics;
+pub mod fdtd;
 pub mod fields;
 pub mod magnetism;
 pub mod relativistic_em;

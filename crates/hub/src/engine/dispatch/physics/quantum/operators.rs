@@ -1,12 +1,12 @@
 //! Dispatch handler for quantum operator functions.
 
-use crate::domain::common::errors::{HubError, HubResult};
-use crate::domain::physics as phys;
+use crate::engine::experience::experiment::ParameterValue;
+use crate::domain::common::errors::HubError;
 use crate::engine::dispatch::params::*;
 use crate::engine::experience::runner::RunOutput;
 use sciforge_lib::maths::complex::Complex;
 
-pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
+pub(crate) fn dispatch(func: &str, p: &[(String, ParameterValue)]) -> Result<Option<RunOutput>, HubError> {
     match func {
         "anticommutator" => {
             let a: Vec<Vec<Complex>> = get_m(p, "a")?
@@ -17,7 +17,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            let r = phys::quantum::anticommutator(&a, &b);
+            let r = crate::domain::physics::quantum::anticommutator(&a, &b);
             Ok(RunOutput::ComplexMatrix(
                 r.iter()
                     .map(|row| row.iter().map(|c| (c.re, c.im)).collect())
@@ -33,7 +33,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            let r = phys::quantum::commutator(&a, &b);
+            let r = crate::domain::physics::quantum::commutator(&a, &b);
             Ok(RunOutput::ComplexMatrix(
                 r.iter()
                     .map(|row| row.iter().map(|c| (c.re, c.im)).collect())
@@ -45,11 +45,11 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            Ok(RunOutput::Scalar(phys::quantum::concurrence_2qubit(&rho)))
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::concurrence_2qubit(&rho)))
         }
         "density_matrix" => {
             let state = get_cv(p, "state")?;
-            let r = phys::quantum::density_matrix(&state);
+            let r = crate::domain::physics::quantum::density_matrix(&state);
             Ok(RunOutput::ComplexMatrix(
                 r.iter()
                     .map(|row| row.iter().map(|c| (c.re, c.im)).collect())
@@ -57,7 +57,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ))
         }
         "dirac_gamma0" => {
-            let r = phys::quantum::dirac_gamma0();
+            let r = crate::domain::physics::quantum::dirac_gamma0();
             Ok(RunOutput::ComplexMatrix(
                 r.iter()
                     .map(|row| row.iter().map(|c| (c.re, c.im)).collect())
@@ -65,7 +65,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ))
         }
         "dirac_gamma1" => {
-            let r = phys::quantum::dirac_gamma1();
+            let r = crate::domain::physics::quantum::dirac_gamma1();
             Ok(RunOutput::ComplexMatrix(
                 r.iter()
                     .map(|row| row.iter().map(|c| (c.re, c.im)).collect())
@@ -73,7 +73,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ))
         }
         "dirac_gamma2" => {
-            let r = phys::quantum::dirac_gamma2();
+            let r = crate::domain::physics::quantum::dirac_gamma2();
             Ok(RunOutput::ComplexMatrix(
                 r.iter()
                     .map(|row| row.iter().map(|c| (c.re, c.im)).collect())
@@ -81,7 +81,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ))
         }
         "dirac_gamma3" => {
-            let r = phys::quantum::dirac_gamma3();
+            let r = crate::domain::physics::quantum::dirac_gamma3();
             Ok(RunOutput::ComplexMatrix(
                 r.iter()
                     .map(|row| row.iter().map(|c| (c.re, c.im)).collect())
@@ -90,7 +90,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
         }
         "entanglement_entropy" => {
             let state = get_cv(p, "state")?;
-            Ok(RunOutput::Scalar(phys::quantum::entanglement_entropy(
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::entanglement_entropy(
                 &state,
                 get_u(p, "dim_a")?,
             )))
@@ -101,7 +101,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
             let state = get_cv(p, "state")?;
-            let r = phys::quantum::expectation_value(&op, &state);
+            let r = crate::domain::physics::quantum::expectation_value(&op, &state);
             Ok(RunOutput::Complex(r.re, r.im))
         }
         "fermi_golden_rule" => {
@@ -114,7 +114,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            Ok(RunOutput::Scalar(phys::quantum::fermi_golden_rule(
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::fermi_golden_rule(
                 &vm,
                 &initial,
                 &finals,
@@ -130,14 +130,14 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            Ok(RunOutput::Scalar(phys::quantum::fidelity_mixed(
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::fidelity_mixed(
                 &rho, &sigma,
             )))
         }
         "fidelity_pure" => {
             let psi = get_cv(p, "psi")?;
             let phi = get_cv(p, "phi")?;
-            Ok(RunOutput::Scalar(phys::quantum::fidelity_pure(&psi, &phi)))
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::fidelity_pure(&psi, &phi)))
         }
         "first_order_energy" => {
             let vm: Vec<Vec<Complex>> = get_m(p, "v_matrix")?
@@ -145,7 +145,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
             let state = get_cv(p, "state")?;
-            Ok(RunOutput::Scalar(phys::quantum::first_order_energy(
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::first_order_energy(
                 &vm, &state,
             )))
         }
@@ -158,7 +158,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            let r = phys::quantum::first_order_state(
+            let r = crate::domain::physics::quantum::first_order_state(
                 get_v(p, "h0_energies")?,
                 &vm,
                 &states,
@@ -169,7 +169,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ))
         }
         "gamma5" => {
-            let r = phys::quantum::gamma5();
+            let r = crate::domain::physics::quantum::gamma5();
             Ok(RunOutput::ComplexMatrix(
                 r.iter()
                     .map(|row| row.iter().map(|c| (c.re, c.im)).collect())
@@ -181,17 +181,17 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            Ok(RunOutput::Boolean(phys::quantum::is_hermitian(&m)))
+            Ok(RunOutput::Boolean(crate::domain::physics::quantum::is_hermitian(&m)))
         }
         "is_unitary" => {
             let m: Vec<Vec<Complex>> = get_m(p, "m")?
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            Ok(RunOutput::Boolean(phys::quantum::is_unitary(&m)))
+            Ok(RunOutput::Boolean(crate::domain::physics::quantum::is_unitary(&m)))
         }
         "jz_operator" => {
-            let r = phys::quantum::jz_operator(get_f(p, "j")?);
+            let r = crate::domain::physics::quantum::jz_operator(get_f(p, "j")?);
             Ok(RunOutput::ComplexMatrix(
                 r.iter()
                     .map(|row| row.iter().map(|c| (c.re, c.im)).collect())
@@ -199,7 +199,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ))
         }
         "ladder_operator_minus" => {
-            let r = phys::quantum::ladder_operator_minus(get_f(p, "j")?);
+            let r = crate::domain::physics::quantum::ladder_operator_minus(get_f(p, "j")?);
             Ok(RunOutput::ComplexMatrix(
                 r.iter()
                     .map(|row| row.iter().map(|c| (c.re, c.im)).collect())
@@ -207,7 +207,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
             ))
         }
         "ladder_operator_plus" => {
-            let r = phys::quantum::ladder_operator_plus(get_f(p, "j")?);
+            let r = crate::domain::physics::quantum::ladder_operator_plus(get_f(p, "j")?);
             Ok(RunOutput::ComplexMatrix(
                 r.iter()
                     .map(|row| row.iter().map(|c| (c.re, c.im)).collect())
@@ -219,7 +219,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            let r = phys::quantum::partial_trace_b(&rho, get_u(p, "dim_a")?, get_u(p, "dim_b")?);
+            let r = crate::domain::physics::quantum::partial_trace_b(&rho, get_u(p, "dim_a")?, get_u(p, "dim_b")?);
             Ok(RunOutput::ComplexMatrix(
                 r.iter()
                     .map(|row| row.iter().map(|c| (c.re, c.im)).collect())
@@ -231,7 +231,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            Ok(RunOutput::Scalar(phys::quantum::purity(&rho)))
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::purity(&rho)))
         }
         "second_order_energy" => {
             let vm: Vec<Vec<Complex>> = get_m(p, "v_matrix")?
@@ -242,7 +242,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            Ok(RunOutput::Scalar(phys::quantum::second_order_energy(
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::second_order_energy(
                 get_v(p, "h0_energies")?,
                 &vm,
                 &states,
@@ -258,7 +258,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            let r = phys::quantum::tensor_product(&a, &b);
+            let r = crate::domain::physics::quantum::tensor_product(&a, &b);
             Ok(RunOutput::ComplexMatrix(
                 r.iter()
                     .map(|row| row.iter().map(|c| (c.re, c.im)).collect())
@@ -270,7 +270,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            let r = phys::quantum::trace_complex(&m);
+            let r = crate::domain::physics::quantum::trace_complex(&m);
             Ok(RunOutput::Complex(r.re, r.im))
         }
         "uncertainty_product" => {
@@ -283,7 +283,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
             let state = get_cv(p, "state")?;
-            Ok(RunOutput::Scalar(phys::quantum::uncertainty_product(
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::uncertainty_product(
                 &a, &b, &state,
             )))
         }
@@ -293,7 +293,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
             let state = get_cv(p, "state")?;
-            Ok(RunOutput::Scalar(phys::quantum::variance(&op, &state)))
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::variance(&op, &state)))
         }
         "variational_energy" => {
             let h: Vec<Vec<Complex>> = get_m(p, "hamiltonian")?
@@ -301,7 +301,7 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
             let trial = get_cv(p, "trial")?;
-            Ok(RunOutput::Scalar(phys::quantum::variational_energy(
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::variational_energy(
                 &h, &trial,
             )))
         }
@@ -310,8 +310,9 @@ pub(crate) fn dispatch(func: &str, p: &Params) -> HubResult<RunOutput> {
                 .iter()
                 .map(|row| row.chunks(2).map(|c| Complex::new(c[0], c[1])).collect())
                 .collect();
-            Ok(RunOutput::Scalar(phys::quantum::von_neumann_entropy(&rho)))
+            Ok(RunOutput::Scalar(crate::domain::physics::quantum::von_neumann_entropy(&rho)))
         }
-        _ => Err(HubError::InvalidInput(format!("unknown function: {func}"))),
+        _ => return Ok(None),
     }
+    .map(Some)
 }

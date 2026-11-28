@@ -129,10 +129,7 @@ impl<'a> YamlParser<'a> {
     ) -> Result<YamlValue<'a>, YamlError> {
         let mut items = Vec::new();
 
-        loop {
-            let Some(line) = self.cursor.peek()? else {
-                break;
-            };
+        while let Some(line) = self.cursor.peek()? {
             if line.indent < base_indent {
                 break;
             }
@@ -174,10 +171,7 @@ impl<'a> YamlParser<'a> {
                         parse_scalar(value_part, line.offset)?
                     };
                     entries.push((key, val));
-                    loop {
-                        let Some(next) = self.cursor.peek()? else {
-                            break;
-                        };
+                    while let Some(next) = self.cursor.peek()? {
                         if next.indent <= base_indent || is_sequence_entry(next.content) {
                             break;
                         }
@@ -245,10 +239,7 @@ impl<'a> YamlParser<'a> {
     ) -> Result<YamlValue<'a>, YamlError> {
         let mut entries = Vec::new();
 
-        loop {
-            let Some(line) = self.cursor.peek()? else {
-                break;
-            };
+        while let Some(line) = self.cursor.peek()? {
             if line.indent < base_indent {
                 break;
             }

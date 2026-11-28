@@ -1,4 +1,4 @@
-use sciforge_hub::benchmark::engine::{
+use sciforge_benchmark::engine::{
     BENCHMARK_HEADER_SIZE, BENCHMARK_MAGIC, BENCHMARK_VERSION, CSV_HEADER, bench,
 };
 

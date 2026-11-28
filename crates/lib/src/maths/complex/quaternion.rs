@@ -10,9 +10,13 @@ pub struct Quaternion {
 }
 
 impl Quaternion {
+    #[inline]
+    #[must_use]
     pub fn new(w: f64, x: f64, y: f64, z: f64) -> Self {
         Self { w, x, y, z }
     }
+    #[inline]
+    #[must_use]
     pub fn identity() -> Self {
         Self {
             w: 1.0,
@@ -21,6 +25,8 @@ impl Quaternion {
             z: 0.0,
         }
     }
+    #[inline]
+    #[must_use]
     pub fn zero() -> Self {
         Self {
             w: 0.0,
@@ -29,10 +35,14 @@ impl Quaternion {
             z: 0.0,
         }
     }
+    #[inline]
+    #[must_use]
     pub fn pure(x: f64, y: f64, z: f64) -> Self {
         Self { w: 0.0, x, y, z }
     }
 
+    #[inline]
+    #[must_use]
     pub fn from_axis_angle(axis: [f64; 3], angle: f64) -> Self {
         let half = angle * 0.5;
         let s = half.sin();
@@ -48,6 +58,8 @@ impl Quaternion {
         }
     }
 
+    #[inline]
+    #[must_use]
     pub fn from_euler(roll: f64, pitch: f64, yaw: f64) -> Self {
         let (sr, cr) = (roll * 0.5).sin_cos();
         let (sp, cp) = (pitch * 0.5).sin_cos();
@@ -60,6 +72,8 @@ impl Quaternion {
         }
     }
 
+    #[inline]
+    #[must_use]
     pub fn to_axis_angle(&self) -> ([f64; 3], f64) {
         let n = (self.x * self.x + self.y * self.y + self.z * self.z).sqrt();
         let angle = 2.0 * n.atan2(self.w);
@@ -70,6 +84,8 @@ impl Quaternion {
         }
     }
 
+    #[inline]
+    #[must_use]
     pub fn to_rotation_matrix(&self) -> [[f64; 3]; 3] {
         let (w, x, y, z) = (self.w, self.x, self.y, self.z);
         [
@@ -91,6 +107,8 @@ impl Quaternion {
         ]
     }
 
+    #[inline]
+    #[must_use]
     pub fn conj(&self) -> Self {
         Self {
             w: self.w,
@@ -99,13 +117,19 @@ impl Quaternion {
             z: -self.z,
         }
     }
+    #[inline]
+    #[must_use]
     pub fn norm_sq(&self) -> f64 {
         self.w * self.w + self.x * self.x + self.y * self.y + self.z * self.z
     }
+    #[inline]
+    #[must_use]
     pub fn norm(&self) -> f64 {
         self.norm_sq().sqrt()
     }
 
+    #[inline]
+    #[must_use]
     pub fn normalize(&self) -> Self {
         let n = self.norm();
         if n < 1e-30 {
@@ -119,6 +143,8 @@ impl Quaternion {
         }
     }
 
+    #[inline]
+    #[must_use]
     pub fn inv(&self) -> Self {
         let n = self.norm_sq();
         let c = self.conj();
@@ -130,16 +156,22 @@ impl Quaternion {
         }
     }
 
+    #[inline]
+    #[must_use]
     pub fn rotate_vector(&self, v: [f64; 3]) -> [f64; 3] {
         let p = Quaternion::pure(v[0], v[1], v[2]);
         let rotated = *self * p * self.conj();
         [rotated.x, rotated.y, rotated.z]
     }
 
+    #[inline]
+    #[must_use]
     pub fn dot(&self, other: &Self) -> f64 {
         self.w * other.w + self.x * other.x + self.y * other.y + self.z * other.z
     }
 
+    #[inline]
+    #[must_use]
     pub fn slerp(&self, other: &Self, t: f64) -> Self {
         let mut dot = self.dot(other);
         let mut other = *other;
@@ -168,6 +200,8 @@ impl Quaternion {
         }
     }
 
+    #[inline]
+    #[must_use]
     pub fn scale(&self, s: f64) -> Self {
         Self {
             w: self.w * s,
@@ -177,6 +211,8 @@ impl Quaternion {
         }
     }
 
+    #[inline]
+    #[must_use]
     pub fn exp(&self) -> Self {
         let vec_norm = (self.x * self.x + self.y * self.y + self.z * self.z).sqrt();
         let ew = self.w.exp();
@@ -197,6 +233,8 @@ impl Quaternion {
         }
     }
 
+    #[inline]
+    #[must_use]
     pub fn ln(&self) -> Self {
         let n = self.norm();
         let vec_norm = (self.x * self.x + self.y * self.y + self.z * self.z).sqrt();

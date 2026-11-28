@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod albite;
 pub mod almandine;
 pub mod anorthite;
@@ -21,6 +19,9 @@ pub mod siderite;
 pub mod talc;
 pub mod tremolite;
 pub mod zircon;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

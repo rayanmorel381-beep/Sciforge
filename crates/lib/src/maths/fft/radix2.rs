@@ -1,6 +1,8 @@
 use crate::maths::complex::Complex;
 use std::f64::consts::PI;
 
+#[inline]
+#[must_use]
 pub fn fft(input: &[Complex]) -> Vec<Complex> {
     let n = input.len();
     if n <= 1 {
@@ -14,6 +16,8 @@ pub fn fft(input: &[Complex]) -> Vec<Complex> {
     buf
 }
 
+#[inline]
+#[must_use]
 pub fn ifft(input: &[Complex]) -> Vec<Complex> {
     let n = input.len();
     if n <= 1 {
@@ -54,6 +58,8 @@ fn fft_recursive(buf: &mut [Complex], tmp: &mut [Complex], n: usize, inverse: bo
     }
 }
 
+#[inline]
+#[must_use]
 pub fn fft_real(input: &[f64]) -> Vec<Complex> {
     let complex_input: Vec<Complex> = input.iter().map(|&x| Complex::new(x, 0.0)).collect();
     let n = complex_input.len().next_power_of_two();
@@ -62,14 +68,20 @@ pub fn fft_real(input: &[f64]) -> Vec<Complex> {
     fft(&padded)
 }
 
+#[inline]
+#[must_use]
 pub fn power_spectrum(input: &[f64]) -> Vec<f64> {
     fft_real(input).iter().map(|c| c.norm_sq()).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn frequency_bins(n: usize, sample_rate: f64) -> Vec<f64> {
     (0..n).map(|k| k as f64 * sample_rate / n as f64).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn convolve(a: &[f64], b: &[f64]) -> Vec<f64> {
     let n = (a.len() + b.len() - 1).next_power_of_two();
     let mut fa: Vec<Complex> = a.iter().map(|&x| Complex::new(x, 0.0)).collect();
@@ -87,6 +99,8 @@ pub fn convolve(a: &[f64], b: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn cross_correlate(a: &[f64], b: &[f64]) -> Vec<f64> {
     let n = (a.len() + b.len() - 1).next_power_of_two();
     let mut fa: Vec<Complex> = a.iter().map(|&x| Complex::new(x, 0.0)).collect();
@@ -104,18 +118,26 @@ pub fn cross_correlate(a: &[f64], b: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn autocorrelation(input: &[f64]) -> Vec<f64> {
     cross_correlate(input, input)
 }
 
+#[inline]
+#[must_use]
 pub fn magnitude_spectrum(input: &[f64]) -> Vec<f64> {
     fft_real(input).iter().map(|c| c.norm()).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn phase_spectrum(input: &[f64]) -> Vec<f64> {
     fft_real(input).iter().map(|c| c.im.atan2(c.re)).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn cepstrum(input: &[f64]) -> Vec<f64> {
     let spectrum = fft_real(input);
     let log_mag: Vec<Complex> = spectrum
@@ -127,6 +149,8 @@ pub fn cepstrum(input: &[f64]) -> Vec<f64> {
     result.iter().take(n).map(|c| c.re).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn spectral_centroid(magnitudes: &[f64], sample_rate: f64) -> f64 {
     let n = magnitudes.len();
     let total: f64 = magnitudes.iter().sum();
@@ -141,6 +165,8 @@ pub fn spectral_centroid(magnitudes: &[f64], sample_rate: f64) -> f64 {
     weighted / total
 }
 
+#[inline]
+#[must_use]
 pub fn spectral_rolloff(magnitudes: &[f64], threshold: f64) -> usize {
     let total: f64 = magnitudes.iter().sum();
     let target = total * threshold;
@@ -154,6 +180,8 @@ pub fn spectral_rolloff(magnitudes: &[f64], threshold: f64) -> usize {
     magnitudes.len() - 1
 }
 
+#[inline]
+#[must_use]
 pub fn spectral_flatness(magnitudes: &[f64]) -> f64 {
     let n = magnitudes.len() as f64;
     if n < 1.0 {
@@ -168,18 +196,24 @@ pub fn spectral_flatness(magnitudes: &[f64]) -> f64 {
     geo_mean / arith_mean
 }
 
+#[inline]
+#[must_use]
 pub fn hann_window(n: usize) -> Vec<f64> {
     (0..n)
         .map(|i| 0.5 * (1.0 - (2.0 * PI * i as f64 / (n - 1) as f64).cos()))
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn hamming_window(n: usize) -> Vec<f64> {
     (0..n)
         .map(|i| 0.54 - 0.46 * (2.0 * PI * i as f64 / (n - 1) as f64).cos())
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn blackman_window(n: usize) -> Vec<f64> {
     (0..n)
         .map(|i| {
@@ -189,6 +223,8 @@ pub fn blackman_window(n: usize) -> Vec<f64> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn kaiser_window(n: usize, beta: f64) -> Vec<f64> {
     let denom = bessel_i0(beta);
     (0..n)
@@ -209,6 +245,8 @@ fn bessel_i0(x: f64) -> f64 {
     sum
 }
 
+#[inline]
+#[must_use]
 pub fn windowed_fft(input: &[f64], window: &[f64]) -> Vec<Complex> {
     let windowed: Vec<Complex> = input
         .iter()
@@ -221,6 +259,8 @@ pub fn windowed_fft(input: &[f64], window: &[f64]) -> Vec<Complex> {
     fft(&padded)
 }
 
+#[inline]
+#[must_use]
 pub fn stft(input: &[f64], window_size: usize, hop_size: usize) -> Vec<Vec<Complex>> {
     let window = hann_window(window_size);
     let mut frames = Vec::new();
@@ -233,12 +273,16 @@ pub fn stft(input: &[f64], window_size: usize, hop_size: usize) -> Vec<Vec<Compl
     frames
 }
 
+#[inline]
+#[must_use]
 pub fn zero_pad(input: &[f64], target_len: usize) -> Vec<f64> {
     let mut result = input.to_vec();
     result.resize(target_len, 0.0);
     result
 }
 
+#[inline]
+#[must_use]
 pub fn deconvolve(signal: &[f64], kernel: &[f64], reg: f64) -> Vec<f64> {
     let n = (signal.len().max(kernel.len()) * 2).next_power_of_two();
     let mut fs: Vec<Complex> = signal.iter().map(|&x| Complex::new(x, 0.0)).collect();
@@ -263,6 +307,8 @@ pub fn deconvolve(signal: &[f64], kernel: &[f64], reg: f64) -> Vec<f64> {
     out.iter().map(|c| c.re).take(signal.len()).collect()
 }
 
+#[inline]
+#[must_use]
 pub fn spectral_bandwidth(magnitudes: &[f64], sample_rate: f64) -> f64 {
     let centroid = spectral_centroid(magnitudes, sample_rate);
     let n = magnitudes.len();
@@ -281,6 +327,8 @@ pub fn spectral_bandwidth(magnitudes: &[f64], sample_rate: f64) -> f64 {
     (variance / total).sqrt()
 }
 
+#[inline]
+#[must_use]
 pub fn spectral_entropy(magnitudes: &[f64]) -> f64 {
     let total: f64 = magnitudes.iter().sum();
     if total < 1e-30 {

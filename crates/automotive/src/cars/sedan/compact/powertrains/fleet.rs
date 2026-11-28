@@ -1,20 +1,19 @@
-use crate::components::powertrain::{
+use sciforge_components::powertrain::{
     engines::{
         electrics::{BatteryPack, CellFormat, EMotor, Inverter},
         thermals::assemblies::{bloc::Bloc, engine::Engine, fuel::Fuel},
     },
-    powerpacks::{
-        driveline::{DrivelineSpec, EngineOrientation},
-        hev::{assemble as assemble_hev, HevPosition, HevPowerpack, HevSpec},
-        IcePowerpack,
-    },
-    transmissions::{
-        assemblies::{automatics::AutomaticGearbox, manuals::ManualGearbox, robotized::{RobotizedManual, with_latency}},
-        clutches::{Clutch, DryCutch},
-        drivelines::hubs::WheelBoltPattern,
-        drivingwheels::{front::{Fwd, Longitudinal, Transverse}, DriveLayout},
-    },
 };
+use crate::cars::blocs::powerpacks::{
+    driveline::{DrivelineSpec, EngineOrientation},
+    hev::{assemble as assemble_hev, HevPosition, HevPowerpack, HevSpec},
+    IcePowerpack,
+};
+use crate::cars::blocs::gearboxes::{AutomaticGearbox, ManualGearbox, RobotizedManual};
+use sciforge_components::powertrain::transmissions::assemblies::robotized::with_latency;
+use crate::cars::blocs::clutches::{Clutch, DryCutch};
+use crate::cars::blocs::drivelines::hubs::WheelBoltPattern;
+use crate::cars::blocs::drivingwheels::{front::{Fwd, Longitudinal, Transverse}, DriveLayout};
 use crate::cars::blocs::engines::{
     diesels::{
         i4::turbo as diesel_i4_turbo,

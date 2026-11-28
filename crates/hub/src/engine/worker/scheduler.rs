@@ -48,7 +48,7 @@ impl Scheduler {
     /// Computes a topologically-sorted execution order respecting priorities.
     pub fn schedule(&mut self) -> Vec<String> {
         self.tasks
-            .sort_by(|a, b| b.priority.weight().cmp(&a.priority.weight()));
+            .sort_by_key(|task| std::cmp::Reverse(task.priority.weight()));
 
         let mut order = Vec::new();
         let mut completed: Vec<String> = Vec::new();

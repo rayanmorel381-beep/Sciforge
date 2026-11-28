@@ -1,8 +1,8 @@
-use sciforge_hub::parser::csv::{validate_csv, write_csv};
-use sciforge_hub::parser::html::validate_html;
-use sciforge_hub::parser::json::validate_json;
-use sciforge_hub::parser::markdown::validate_md;
-use sciforge_hub::parser::yaml::validate_yaml;
+use sciforge_parser::csv::{validate_csv, write_csv};
+use sciforge_parser::html::validate_html;
+use sciforge_parser::json::validate_json;
+use sciforge_parser::markdown::validate_md;
+use sciforge_parser::yaml::validate_yaml;
 use std::fs;
 use std::path::Path;
 

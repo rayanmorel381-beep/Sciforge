@@ -1,12 +1,16 @@
 use super::descriptive::{mean, sample_variance};
 use super::distributions::{chi_squared_pdf, normal_cdf, student_t_pdf};
 
+#[inline]
+#[must_use]
 pub fn z_test(sample_mean: f64, pop_mean: f64, pop_std: f64, n: usize) -> (f64, f64) {
     let z = (sample_mean - pop_mean) / (pop_std / (n as f64).sqrt());
     let p = 2.0 * (1.0 - normal_cdf(z.abs(), 0.0, 1.0));
     (z, p)
 }
 
+#[inline]
+#[must_use]
 pub fn t_test_one_sample(data: &[f64], mu0: f64) -> (f64, f64) {
     let n = data.len() as f64;
     let m = mean(data);
@@ -17,6 +21,8 @@ pub fn t_test_one_sample(data: &[f64], mu0: f64) -> (f64, f64) {
     (t, p)
 }
 
+#[inline]
+#[must_use]
 pub fn t_test_two_sample(a: &[f64], b: &[f64]) -> (f64, f64) {
     let na = a.len() as f64;
     let nb = b.len() as f64;
@@ -33,6 +39,8 @@ pub fn t_test_two_sample(a: &[f64], b: &[f64]) -> (f64, f64) {
     (t, p)
 }
 
+#[inline]
+#[must_use]
 pub fn chi_squared_test(observed: &[f64], expected: &[f64]) -> (f64, f64) {
     let chi2: f64 = observed
         .iter()
@@ -44,6 +52,8 @@ pub fn chi_squared_test(observed: &[f64], expected: &[f64]) -> (f64, f64) {
     (chi2, p)
 }
 
+#[inline]
+#[must_use]
 pub fn anova_one_way(groups: &[&[f64]]) -> (f64, f64) {
     let k = groups.len() as f64;
     let all: Vec<f64> = groups.iter().flat_map(|g| g.iter().cloned()).collect();
@@ -70,6 +80,8 @@ pub fn anova_one_way(groups: &[&[f64]]) -> (f64, f64) {
     (f_stat, df_between)
 }
 
+#[inline]
+#[must_use]
 pub fn mann_whitney_u(a: &[f64], b: &[f64]) -> (f64, f64) {
     let na = a.len() as f64;
     let nb = b.len() as f64;
@@ -119,6 +131,8 @@ fn chi2_cdf_approx(x: f64, k: f64) -> f64 {
     sum * h / 3.0
 }
 
+#[inline]
+#[must_use]
 pub fn regularized_incomplete_beta(a: f64, b: f64, x: f64) -> f64 {
     if !(0.0..=1.0).contains(&x) {
         return 0.0;
@@ -142,6 +156,8 @@ pub fn regularized_incomplete_beta(a: f64, b: f64, x: f64) -> f64 {
     }
 }
 
+#[inline]
+#[must_use]
 pub fn cf_beta(a: f64, b: f64, x: f64) -> f64 {
     let max_iter = 200;
     let eps = 1e-14;
@@ -184,6 +200,8 @@ pub fn cf_beta(a: f64, b: f64, x: f64) -> f64 {
     h
 }
 
+#[inline]
+#[must_use]
 pub fn regularized_gamma_lower(a: f64, x: f64) -> f64 {
     if x < 0.0 {
         return 0.0;
@@ -201,23 +219,32 @@ pub fn regularized_gamma_lower(a: f64, x: f64) -> f64 {
     sum * x.powf(a) * (-x).exp() / super::distributions::gamma(a)
 }
 
+#[inline]
+#[must_use]
 pub fn paired_t_test(a: &[f64], b: &[f64]) -> (f64, f64) {
     let diffs: Vec<f64> = a.iter().zip(b).map(|(x, y)| x - y).collect();
     t_test_one_sample(&diffs, 0.0)
 }
 
+#[inline]
+#[must_use]
 pub fn welch_t_test(a: &[f64], b: &[f64]) -> (f64, f64) {
     t_test_two_sample(a, b)
 }
 
+#[inline]
+#[must_use]
 pub fn kruskal_wallis(groups: &[&[f64]]) -> f64 {
+    if groups.is_empty() || groups.iter().any(|g| g.is_empty() || g.iter().any(|v| !v.is_finite())) {
+        return f64::NAN;
+    }
     let mut all: Vec<(f64, usize)> = Vec::new();
     for (g, group) in groups.iter().enumerate() {
         for &val in *group {
             all.push((val, g));
         }
     }
-    all.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+    all.sort_by(|a, b| a.0.total_cmp(&b.0));
     let n = all.len() as f64;
     let mut ranks = vec![0.0; all.len()];
     let mut i = 0;
@@ -250,10 +277,15 @@ pub fn kruskal_wallis(groups: &[&[f64]]) -> f64 {
     (12.0 / (n * (n + 1.0))) * h - 3.0 * (n + 1.0)
 }
 
+#[inline]
+#[must_use]
 pub fn kolmogorov_smirnov_statistic(data: &[f64], cdf: impl Fn(f64) -> f64) -> f64 {
+    if data.is_empty() || data.iter().any(|v| v.is_nan()) {
+        return f64::NAN;
+    }
     let n = data.len() as f64;
     let mut sorted = data.to_vec();
-    sorted.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    sorted.sort_by(|a, b| a.total_cmp(b));
     let mut d = 0.0_f64;
     for (i, &x) in sorted.iter().enumerate() {
         let fn_val = (i + 1) as f64 / n;
@@ -265,13 +297,18 @@ pub fn kolmogorov_smirnov_statistic(data: &[f64], cdf: impl Fn(f64) -> f64) -> f
     d
 }
 
+#[inline]
+#[must_use]
 pub fn levene_test(groups: &[&[f64]]) -> f64 {
+    if groups.is_empty() || groups.iter().any(|g| g.is_empty() || g.iter().any(|v| !v.is_finite())) {
+        return f64::NAN;
+    }
     let k = groups.len();
     let medians: Vec<f64> = groups
         .iter()
         .map(|g| {
             let mut s = g.to_vec();
-            s.sort_by(|a, b| a.partial_cmp(b).unwrap());
+            s.sort_by(|a, b| a.total_cmp(b));
             let mid = s.len() / 2;
             if s.len() % 2 == 0 {
                 (s[mid - 1] + s[mid]) / 2.0
@@ -308,6 +345,8 @@ pub fn levene_test(groups: &[&[f64]]) -> f64 {
     (ss_between / df1) / (ss_within / df2)
 }
 
+#[inline]
+#[must_use]
 pub fn fisher_exact_2x2(a: u64, b: u64, c: u64, d: u64) -> f64 {
     let n = a + b + c + d;
     let r1 = a + b;
@@ -333,7 +372,12 @@ fn ln_factorial(n: u64) -> f64 {
     (2..=n).map(|i| (i as f64).ln()).sum()
 }
 
+#[inline]
+#[must_use]
 pub fn spearman_rank_correlation(x: &[f64], y: &[f64]) -> f64 {
+    if x.len() != y.len() || x.len() < 2 || x.iter().chain(y).any(|v| !v.is_finite()) {
+        return f64::NAN;
+    }
     let n = x.len() as f64;
     let rx = ranks(x);
     let ry = ranks(y);
@@ -344,7 +388,7 @@ pub fn spearman_rank_correlation(x: &[f64], y: &[f64]) -> f64 {
 fn ranks(data: &[f64]) -> Vec<f64> {
     let n = data.len();
     let mut indexed: Vec<(usize, f64)> = data.iter().enumerate().map(|(i, &v)| (i, v)).collect();
-    indexed.sort_by(|a, b| a.1.partial_cmp(&b.1).unwrap());
+    indexed.sort_by(|a, b| a.1.total_cmp(&b.1));
     let mut result = vec![0.0; n];
     let mut i = 0;
     while i < n {
@@ -361,6 +405,8 @@ fn ranks(data: &[f64]) -> Vec<f64> {
     result
 }
 
+#[inline]
+#[must_use]
 pub fn kendall_tau(x: &[f64], y: &[f64]) -> f64 {
     let n = x.len();
     let mut concordant = 0i64;

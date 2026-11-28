@@ -230,3 +230,8 @@ pub fn haline_contraction_coefficient(salinity_psu: f64) -> f64 {
 pub fn thermal_expansion_coefficient_sw(temperature_c: f64) -> f64 {
     (THERMAL_EXPANSION_0 + THERMAL_EXPANSION_1 * temperature_c).max(0.0)
 }
+
+/// Exponential thermocline with depth positive downward. Temperatures share a unit.
+pub fn thermocline_temperature(depth: f64, scale_depth: f64, deep: f64, surface_excess: f64) -> f64 {
+    deep + surface_excess * (-depth / scale_depth).exp()
+}

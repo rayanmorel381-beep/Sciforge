@@ -1,3 +1,5 @@
+#[inline]
+#[must_use]
 pub fn dijkstra(adj: &[Vec<(usize, f64)>], start: usize) -> Vec<f64> {
     let n = adj.len();
     let mut dist = vec![f64::INFINITY; n];
@@ -25,6 +27,8 @@ pub fn dijkstra(adj: &[Vec<(usize, f64)>], start: usize) -> Vec<f64> {
     dist
 }
 
+#[inline]
+#[must_use]
 pub fn bellman_ford(edges: &[(usize, usize, f64)], n: usize, start: usize) -> Option<Vec<f64>> {
     let mut dist = vec![f64::INFINITY; n];
     dist[start] = 0.0;
@@ -43,6 +47,7 @@ pub fn bellman_ford(edges: &[(usize, usize, f64)], n: usize, start: usize) -> Op
     Some(dist)
 }
 
+#[inline]
 pub fn floyd_warshall(dist: &mut [Vec<f64>]) {
     let n = dist.len();
     for k in 0..n {
@@ -56,6 +61,8 @@ pub fn floyd_warshall(dist: &mut [Vec<f64>]) {
     }
 }
 
+#[inline]
+#[must_use]
 pub fn dijkstra_path(adj: &[Vec<(usize, f64)>], start: usize, end: usize) -> (f64, Vec<usize>) {
     let n = adj.len();
     let mut dist = vec![f64::INFINITY; n];
@@ -92,6 +99,8 @@ pub fn dijkstra_path(adj: &[Vec<(usize, f64)>], start: usize, end: usize) -> (f6
     (dist[end], path)
 }
 
+#[inline]
+#[must_use]
 pub fn a_star(
     adj: &[Vec<(usize, f64)>],
     start: usize,
@@ -137,6 +146,8 @@ pub fn a_star(
     (g_score[goal], path)
 }
 
+#[inline]
+#[must_use]
 pub fn johnson(adj: &[Vec<(usize, f64)>]) -> Option<Vec<Vec<f64>>> {
     let n = adj.len();
     let mut edges = Vec::new();
@@ -211,6 +222,8 @@ fn dijkstra_internal(adj: &[Vec<(usize, f64)>], start: usize) -> Vec<f64> {
     dist
 }
 
+#[inline]
+#[must_use]
 pub fn spfa(adj: &[Vec<(usize, f64)>], start: usize) -> Option<Vec<f64>> {
     let n = adj.len();
     let mut dist = vec![f64::INFINITY; n];
@@ -239,6 +252,8 @@ pub fn spfa(adj: &[Vec<(usize, f64)>], start: usize) -> Option<Vec<f64>> {
     Some(dist)
 }
 
+#[inline]
+#[must_use]
 pub fn dag_shortest_path(adj: &[Vec<(usize, f64)>], start: usize) -> Vec<f64> {
     let n = adj.len();
     let plain: Vec<Vec<usize>> = adj
@@ -288,6 +303,8 @@ fn topo_sort_internal(adj: &[Vec<usize>]) -> Vec<usize> {
     order
 }
 
+#[inline]
+#[must_use]
 pub fn k_shortest_paths(
     adj: &[Vec<(usize, f64)>],
     start: usize,
@@ -327,6 +344,8 @@ pub fn k_shortest_paths(
     results
 }
 
+#[inline]
+#[must_use]
 pub fn closeness_centrality(adj: &[Vec<(usize, f64)>], node: usize) -> f64 {
     let dist = dijkstra_internal(adj, node);
     let n = adj.len();
@@ -345,6 +364,8 @@ pub fn closeness_centrality(adj: &[Vec<(usize, f64)>], node: usize) -> f64 {
     norm * reachable as f64 / total
 }
 
+#[inline]
+#[must_use]
 pub fn betweenness_centrality(adj: &[Vec<(usize, f64)>]) -> Vec<f64> {
     let n = adj.len();
     let mut cb = vec![0.0; n];
@@ -389,6 +410,8 @@ pub fn betweenness_centrality(adj: &[Vec<(usize, f64)>]) -> Vec<f64> {
     cb
 }
 
+#[inline]
+#[must_use]
 pub fn all_pairs_unweighted(adj: &[Vec<usize>]) -> Vec<Vec<i64>> {
     let n = adj.len();
     (0..n)
@@ -410,6 +433,8 @@ pub fn all_pairs_unweighted(adj: &[Vec<usize>]) -> Vec<Vec<i64>> {
         .collect()
 }
 
+#[inline]
+#[must_use]
 pub fn diameter_weighted(adj: &[Vec<(usize, f64)>]) -> f64 {
     let n = adj.len();
     let mut diam = 0.0f64;
@@ -424,6 +449,8 @@ pub fn diameter_weighted(adj: &[Vec<(usize, f64)>]) -> f64 {
     diam
 }
 
+#[inline]
+#[must_use]
 pub fn negative_cycle_exists(edges: &[(usize, usize, f64)], n: usize) -> bool {
     let mut dist = vec![0.0; n];
     for _ in 0..n - 1 {

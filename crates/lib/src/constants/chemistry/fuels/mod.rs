@@ -1,3 +1,10 @@
+pub mod aviation;
+pub mod biofuels;
+pub mod gaseous;
+pub mod marine;
+pub mod petroleum;
+pub mod rocket;
+
 use std::sync::OnceLock;
 
 #[derive(Clone, Debug)]
@@ -15,12 +22,6 @@ pub struct Fuel {
     pub state_at_stp: &'static str,
 }
 
-pub mod aviation;
-pub mod biofuels;
-pub mod gaseous;
-pub mod marine;
-pub mod petroleum;
-pub mod rocket;
 
 fn init_fuels() -> Vec<Fuel> {
     let mut all = Vec::new();

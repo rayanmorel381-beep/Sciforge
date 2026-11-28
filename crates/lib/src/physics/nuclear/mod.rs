@@ -1,9 +1,9 @@
-mod decay;
-mod fusion;
-mod nuclide;
-mod processes;
-mod reactions;
-mod stellar;
+pub mod decay;
+pub mod fusion;
+pub mod nuclide;
+pub mod processes;
+pub mod reactions;
+pub mod stellar;
 
 pub use decay::*;
 pub use fusion::*;

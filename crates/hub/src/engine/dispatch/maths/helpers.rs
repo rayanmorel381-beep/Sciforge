@@ -1,7 +1,8 @@
 //! Shared helpers for maths dispatch handlers.
 
+use crate::engine::experience::experiment::ParameterValue;
 use super::super::params::*;
-use crate::domain::common::errors::{HubError, HubResult};
+use crate::domain::common::errors::HubError;
 use crate::engine::experience::runner::RunOutput;
 pub use sciforge_lib::maths::complex::Complex;
 pub use sciforge_lib::maths::complex::Quaternion;
@@ -10,7 +11,7 @@ pub use sciforge_lib::maths::sparse::SparseMatrix;
 pub use sciforge_lib::maths::tensor::Tensor;
 pub use sciforge_lib::maths::vector::Vec3;
 
-pub fn mk_vec3(p: &Params, name: &str) -> HubResult<Vec3> {
+pub fn mk_vec3(p: &[(String, ParameterValue)], name: &str) -> Result<Vec3, HubError> {
     let v = get_v(p, name)?;
     if v.len() < 3 {
         return Err(HubError::InvalidInput(format!("{name}: need 3 components")));
@@ -18,16 +19,16 @@ pub fn mk_vec3(p: &Params, name: &str) -> HubResult<Vec3> {
     Ok(Vec3::new(v[0], v[1], v[2]))
 }
 
-pub fn mk_poly(p: &Params, name: &str) -> HubResult<Polynomial> {
+pub fn mk_poly(p: &[(String, ParameterValue)], name: &str) -> Result<Polynomial, HubError> {
     Ok(Polynomial::new(get_poly(p, name)?.to_vec()))
 }
 
-pub fn mk_tensor(p: &Params, name: &str) -> HubResult<Tensor> {
+pub fn mk_tensor(p: &[(String, ParameterValue)], name: &str) -> Result<Tensor, HubError> {
     let (data, shape) = get_tensor(p, name)?;
     Ok(Tensor::from_vec(shape, data.to_vec()))
 }
 
-pub fn mk_sparse(p: &Params, name: &str) -> HubResult<SparseMatrix> {
+pub fn mk_sparse(p: &[(String, ParameterValue)], name: &str) -> Result<SparseMatrix, HubError> {
     let (rows, cols, row_ptr, col_idx, values) = get_sparse(p, name)?;
     Ok(SparseMatrix {
         rows,

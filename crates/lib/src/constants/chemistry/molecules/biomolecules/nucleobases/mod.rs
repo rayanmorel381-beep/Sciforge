@@ -1,5 +1,3 @@
-use super::super::Molecule;
-
 pub mod adenine;
 pub mod cytosine;
 pub mod guanine;
@@ -8,6 +6,9 @@ pub mod methylcytosine_5;
 pub mod thymine;
 pub mod uracil;
 pub mod xanthine;
+
+use super::super::Molecule;
+
 
 pub fn all() -> Vec<Molecule> {
     vec![

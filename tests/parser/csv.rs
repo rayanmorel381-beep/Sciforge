@@ -1,4 +1,4 @@
-use sciforge_hub::parser::csv::{
+use sciforge_parser::csv::{
     CsvErrorKind, CsvLimits, CsvValue, DEFAULT_CSV_LIMITS, parse_csv, parse_csv_with_limits,
     validate_csv, write_csv,
 };

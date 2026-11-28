@@ -10,19 +10,18 @@ pub trait DynamicalSystem {
     fn time_span(&self) -> (f64, f64);
 }
 
-/// Boxed derivative function signature.
-pub type SystemFn = Box<dyn Fn(f64, &[f64], &mut [f64])>;
+type DerivativeFunction = Box<dyn Fn(f64, &[f64], &mut [f64])>;
 
 /// Generic model built from a closure.
 pub struct SimpleModel {
     y0: Vec<f64>,
     t_span: (f64, f64),
-    f: SystemFn,
+    f: DerivativeFunction,
 }
 
 impl SimpleModel {
     /// Creates a model from initial state, time span, and derivative function.
-    pub fn new(y0: Vec<f64>, t_span: (f64, f64), f: SystemFn) -> Self {
+    pub fn new(y0: Vec<f64>, t_span: (f64, f64), f: DerivativeFunction) -> Self {
         Self { y0, t_span, f }
     }
 }

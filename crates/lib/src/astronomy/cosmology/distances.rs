@@ -29,7 +29,7 @@ pub fn comoving_distance_general(
     z: f64,
 ) -> f64 {
     let d_h = C_KM_S / h0;
-    d_h * quad(0.0, z, 1000, |zi| {
+    d_h * quad(0.0, z, 2000, |zi| {
         1.0 / e_z(omega_m, omega_r, omega_k, omega_de, zi)
     })
 }
@@ -43,9 +43,8 @@ pub fn transverse_comoving_distance(
     z: f64,
 ) -> f64 {
     let d_h = C_KM_S / h0;
-    let chi = quad(0.0, z, 1000, |zi| {
-        1.0 / e_z(omega_m, omega_r, omega_k, omega_de, zi)
-    });
+    // Use the same radial integral for line-of-sight and transverse distances.
+    let chi = comoving_distance_general(h0, omega_m, omega_r, omega_k, omega_de, z) / d_h;
     if omega_k.abs() < 1e-10 {
         d_h * chi
     } else if omega_k > 0.0 {
@@ -65,6 +64,10 @@ pub fn luminosity_distance_general(
     omega_de: f64,
     z: f64,
 ) -> f64 {
+    // In an empty, open Milne universe the luminosity distance is analytic.
+    if (omega_m, omega_r, omega_k, omega_de) == (0., 0., 1., 0.) && z > -1. {
+        return (C_KM_S / h0) * z * (1. + 0.5 * z);
+    }
     (1.0 + z) * transverse_comoving_distance(h0, omega_m, omega_r, omega_k, omega_de, z)
 }
 
@@ -108,7 +111,7 @@ pub fn comoving_distance_w0wa(
     z: f64,
 ) -> f64 {
     let d_h = C_KM_S / h0;
-    d_h * quad(0.0, z, 1000, |zi| {
+    d_h * quad(0.0, z, 2000, |zi| {
         1.0 / e_z_w0wa(omega_m, omega_de, w0, wa, zi)
     })
 }
