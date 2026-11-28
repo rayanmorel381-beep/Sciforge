@@ -30,12 +30,14 @@ jobs:
 
       - name: Run unit/integration tests
         shell: bash
-        run: cargo test --target "$(rustc -vV | sed -n 's/^host: //p')"
+        run: |
+          cargo test --target "$(rustc -vV | sed -n 's/^host: //p')"
 
       - name: Run stress ignored tests
         if: matrix.os == 'ubuntu-latest'
         shell: bash
-        run: cargo test --target "$(rustc -vV | sed -n 's/^host: //p')" --test stress -- --ignored
+        run: |
+          cargo test --target "$(rustc -vV | sed -n 's/^host: //p')" --test stress -- --ignored
 
   cross-check-x86:
     name: Cross-check x86 targets (Ubuntu)
