@@ -21,13 +21,13 @@ jobs:
       CARGO_INCREMENTAL: '0'
       CARGO_PROFILE_DEV_DEBUG: '0'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: refs/heads/main
           path: sciforge
           persist-credentials: false
       - name: Check out generator and references from datasets
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         id: generator
         with:
           ref: ${{ github.sha }}
@@ -61,7 +61,7 @@ jobs:
           git -C dataset rev-parse HEAD > "$RUNNER_TEMP/publication/generator-revision.txt"
           cp -R dataset/generated "$RUNNER_TEMP/publication/"
           cp -R dataset/{schemas,references,reports} "$RUNNER_TEMP/publication/"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: candidate
         if: github.ref == 'refs/heads/datasets'
         with:
@@ -78,19 +78,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: refs/heads/main
           path: sciforge
           persist-credentials: false
       - name: Check out generator and references from datasets
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         id: generator
         with:
           ref: ${{ github.sha }}
           path: dataset
           persist-credentials: false
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: baseline
         with:
           path: .dataset-headers.json
@@ -105,7 +105,7 @@ jobs:
       - name: Observe source headers and compare them in Rust
         shell: bash
         run: '"$RUNNER_TEMP/target/debug/sciforge-dataset" monitor-sources .dataset-headers.json | tee -a "$GITHUB_STEP_SUMMARY"'
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: success() && steps.baseline.outputs.cache-hit != 'true'
         with:
           path: .dataset-headers.json
